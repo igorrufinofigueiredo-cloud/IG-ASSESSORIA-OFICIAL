@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha de Interesse | Método Episteme</title>
+<meta name="description" content="Responda à ficha do Método Episteme e descubra qual módulo a sua marca precisa agora. IG Assessoria.">
+<meta property="og:title" content="Ficha de Interesse | Método Episteme">
+<meta property="og:description" content="Descubra qual módulo do Método Episteme a sua marca precisa agora.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://igassessoria.com.br/episteme/">
+<link rel="canonical" href="https://igassessoria.com.br/episteme/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fontes/archivo.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fontes/inter.woff2) format("woff2")}
+:root{
+  --preto:#000000;
+  --branco:#ffffff;
+  --cinza-claro:#f4f4f2;
+  --cinza-texto:#8a8a8a;
+  --cinza-escuro:#141414;
+  --linha-clara:rgba(0,0,0,.08);
+  --linha-escura:rgba(255,255,255,.12);
+  --dourado:#dfc19a;
+  --radius:22px;
+  --radius-op:18px;
+  --sombra:0 18px 40px rgba(0,0,0,.08);
+  --titulo:"Archivo",Inter,sans-serif;
+  --corpo:Inter,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--corpo);background:var(--preto);color:var(--branco);line-height:1.65;min-height:100svh}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.tela{display:none;min-height:100svh;padding:0 22px}
+.tela.ativa{display:flex;flex-direction:column}
+.tela--clara{background:var(--cinza-claro);color:var(--preto)}
+.tela--escura{background:var(--preto);color:var(--branco)}
+.miolo{width:100%;max-width:620px;margin:0 auto;padding:28px 0 56px;flex:1;display:flex;flex-direction:column}
+
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:28px}
+.marca{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.marca svg{width:22px;height:auto;display:block}
+.marca span{font-family:var(--titulo);font-variation-settings:"wdth" 80;font-weight:400;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.passo{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza-texto)}
+.barra{height:2px;background:var(--linha-clara);border-radius:2px;overflow:hidden;margin-bottom:36px}
+.tela--escura .barra{background:var(--linha-escura)}
+.barra i{display:block;height:100%;width:0;background:var(--dourado);transition:width .6s var(--ease)}
+
+.rotulo{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dourado);margin-bottom:14px}
+.tela--clara .rotulo{color:#9a7b52}
+h1,h2{font-family:var(--titulo);font-weight:300;text-transform:uppercase;letter-spacing:-.02em;font-variation-settings:"wdth" 72;line-height:.98}
+h1{font-size:clamp(2.9rem,11vw,5.2rem);margin-bottom:22px}
+h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
+.grad{background:linear-gradient(100deg,var(--dourado) 0%,var(--branco) 55%,var(--dourado) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.02rem;max-width:34em;color:inherit;opacity:.82;margin-bottom:28px}
+.tela--clara .lead{opacity:1;color:#3a3a3a}
+
+.modulos{list-style:none;border-top:1px solid var(--linha-escura);margin-bottom:36px}
+.modulos li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0;border-bottom:1px solid var(--linha-escura)}
+.modulos b{font-family:var(--titulo);font-weight:400;font-variation-settings:"wdth" 80;text-transform:uppercase;letter-spacing:.04em;font-size:1.02rem}
+.modulos span{font-size:.9rem;color:var(--cinza-texto)}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;font-weight:500;font-size:1rem;letter-spacing:.01em;text-decoration:none;transition:transform .25s var(--ease),background .25s var(--ease),opacity .25s}
+.cta--claro{background:var(--branco);color:var(--preto)}
+.cta--escuro{background:var(--preto);color:var(--branco)}
+.cta:active{transform:scale(.98)}
+.cta[aria-busy="true"]{opacity:.6;pointer-events:none}
+.cta svg{width:18px;height:18px;flex:none}
+.acoes{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:14px}
+.voltar{background:none;border:0;cursor:pointer;font-size:.88rem;color:var(--cinza-texto);padding:8px;align-self:center}
+.voltar:hover{color:inherit}
+
+.cartao-mod{background:var(--preto);color:var(--branco);border-radius:var(--radius);padding:24px 22px;margin-bottom:34px}
+.cartao-mod .rotulo{color:var(--dourado);margin-bottom:10px}
+.cartao-mod h2{font-size:clamp(1.9rem,7vw,2.8rem);margin-bottom:12px}
+.cartao-mod p{font-size:.95rem;color:rgba(255,255,255,.74)}
+
+.pergunta{border:0;margin-bottom:34px}
+.pergunta legend,.campo>span{display:block;font-weight:500;font-size:1.05rem;line-height:1.45;margin-bottom:14px}
+.ops{display:grid;gap:10px}
+.ops--grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{position:relative;display:block;cursor:pointer;height:100%}
+.op input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.op span{display:flex;align-items:center;height:100%;min-height:56px;padding:14px 18px 14px 46px;border-radius:var(--radius-op);background:var(--branco);border:1px solid var(--linha-clara);font-size:.96rem;line-height:1.4;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.op span::before{content:"";position:absolute;left:18px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:1px solid rgba(0,0,0,.25);transition:border-color .25s,background .25s,box-shadow .25s}
+.op input:checked+span{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+.op input:checked+span::before{border-color:var(--dourado);background:var(--dourado);box-shadow:inset 0 0 0 3px var(--preto)}
+.op input:focus-visible+span{outline:2px solid var(--dourado);outline-offset:2px}
+.tela--escura .op span{background:var(--cinza-escuro);border-color:var(--linha-escura);color:var(--branco)}
+.tela--escura .op span::before{border-color:rgba(255,255,255,.35)}
+.tela--escura .op input:checked+span{background:var(--branco);color:var(--preto);border-color:var(--branco)}
+.tela--escura .op input:checked+span::before{box-shadow:inset 0 0 0 3px var(--branco)}
+
+.campo{display:block;margin-bottom:22px}
+.campo input,.campo textarea{width:100%;min-height:56px;padding:15px 18px;border-radius:var(--radius-op);border:1px solid var(--linha-clara);background:var(--branco);font-size:1rem;outline:none;transition:border-color .25s}
+.campo textarea{min-height:130px;resize:vertical;line-height:1.55}
+.campo input:focus,.campo textarea:focus{border-color:var(--preto)}
+.campo small{display:block;margin-top:8px;font-size:.82rem;color:var(--cinza-texto)}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:#3a3a3a;cursor:pointer;margin:6px 0 4px}
+.aceite input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--preto)}
+.erro{display:none;font-size:.86rem;color:#b3261e;margin-top:10px}
+.erro.mostra{display:block}
+.tela--escura .erro{color:#ff9b93}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.priv{font-size:.82rem;color:var(--cinza-texto);margin-top:18px}
+.priv summary{cursor:pointer;list-style:none;display:inline}
+.priv summary::-webkit-details-marker{display:none}
+.priv summary span{border-bottom:1px solid currentColor}
+.priv p{margin-top:10px;line-height:1.6}
+
+.notas{display:grid;gap:18px;margin:6px 0 34px}
+.nota header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.nota b{font-family:var(--titulo);font-weight:400;font-variation-settings:"wdth" 80;text-transform:uppercase;letter-spacing:.04em;font-size:.98rem}
+.nota em{font-style:normal;font-size:.82rem;color:var(--cinza-texto);white-space:nowrap}
+.trilho{height:6px;background:var(--linha-escura);border-radius:6px;overflow:hidden}
+.trilho i{display:block;height:100%;width:0;border-radius:6px;background:rgba(255,255,255,.55);transition:width 1s var(--ease)}
+.nota.foco .trilho i{background:var(--dourado)}
+.nota.foco b{color:var(--dourado)}
+.legenda{font-size:.8rem;color:var(--cinza-texto);margin:-18px 0 30px}
+.porque{list-style:none;display:grid;gap:12px;margin-bottom:12px}
+.porque li{background:var(--cinza-escuro);border:1px solid var(--linha-escura);border-radius:var(--radius);padding:20px}
+.porque b{display:block;font-family:var(--titulo);font-weight:400;font-variation-settings:"wdth" 80;text-transform:uppercase;letter-spacing:.04em;color:var(--dourado);margin-bottom:6px}
+.porque p{font-size:.94rem;color:rgba(255,255,255,.78)}
+.fio{height:1px;background:var(--dourado);opacity:.5;width:56px;margin:8px 0 26px}
+
+.rodape{padding:20px 0 28px;text-align:center;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-texto)}
+.rodape a{color:inherit;text-decoration:none}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.ativa .rv{opacity:1;transform:none}
+.ativa .rv:nth-child(2){transition-delay:.06s}
+.ativa .rv:nth-child(3){transition-delay:.12s}
+.ativa .rv:nth-child(4){transition-delay:.18s}
+.ativa .rv:nth-child(5){transition-delay:.24s}
+@media (min-width:720px){
+  .miolo{padding-top:40px}
+  .ops--grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:360px){.ops--grade{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-ig" viewBox="0 0 278 345"><g transform="translate(0,345) scale(0.1,-0.1)" fill="currentColor"><path d="M805 3285 c54 -153 69 -409 31 -544 -9 -35 -21 -98 -26 -140 -5 -42 -19 -98 -31 -126 l-22 -50 -7 51 c-9 62 -29 124 -40 124 -4 0 -11 -18 -15 -39 -14 -82 -133 -249 -297 -416 -104 -106 -132 -158 -149 -277 -18 -128 -17 -129 98 -56 354 226 498 352 575 503 12 22 23 35 25 28 6 -17 -44 -110 -96 -178 -75 -99 -176 -190 -376 -340 -199 -149 -276 -221 -302 -283 -24 -56 -21 -147 7 -207 l24 -50 6 80 c13 153 73 208 281 260 150 37 284 104 407 203 44 36 51 56 10 30 -28 -18 -127 -52 -134 -46 -2 3 19 21 48 40 176 117 326 307 393 499 17 47 15 46 -29 -14 -28 -39 -125 -121 -133 -113 -2 2 7 26 20 53 152 298 70 668 -211 961 -35 37 -60 58 -57 47z M350 790 l0 -640 115 0 115 0 0 640 0 640 -115 0 -115 0 0 -640z M1545 1423 c-224 -26 -369 -65 -506 -134 -332 -167 -461 -432 -336 -693 197 -412 1028 -580 1557 -316 250 125 370 313 370 581 l0 49 -425 0 -425 0 0 -115 0 -115 290 0 c160 0 290 -3 290 -7 0 -53 -159 -177 -290 -226 -453 -169 -1150 23 -1177 323 -34 376 894 569 1384 289 63 -36 55 -40 129 66 l59 87 -25 20 c-151 125 -617 225 -895 191z"/></g></symbol>
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<main id="app">
+
+<!-- Abertura -->
+<section class="tela tela--escura ativa" id="t-abertura" aria-labelledby="h-abertura">
+  <div class="miolo">
+    <div class="topo">
+      <a class="marca" href="/" aria-label="IG Assessoria"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Assessoria</span></a>
+      <span class="passo">Ficha de interesse</span>
+    </div>
+    <p class="rotulo rv">Método</p>
+    <h1 id="h-abertura" class="rv"><span class="grad">Episteme</span></h1>
+    <p class="lead rv">Antes de falar de preço, a gente entende a sua marca. Responda com sinceridade: no fim, você vê qual módulo ela precisa agora ou se o caminho é o método inteiro.</p>
+    <ul class="modulos rv" aria-label="Os quatro módulos do Método Episteme">
+      <li><b>Fundamento</b><span>O que a sua marca é, por que existe e no que acredita.</span></li>
+      <li><b>Posicionamento</b><span>O lugar que só você ocupa e o motivo de escolherem você.</span></li>
+      <li><b>Arquitetura de Comunicação</b><span>O que dizer, como dizer e com que cara.</span></li>
+      <li><b>Engenharia de Desejo</b><span>A oferta e o caminho até a decisão de compra.</span></li>
+    </ul>
+    <div class="acoes">
+      <button class="cta cta--claro" type="button" data-ir="idade">Quero Começar</button>
+    </div>
+  </div>
+  <footer class="rodape"><a href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener">Desenvolvido por IG Assessoria</a></footer>
+</section>
+
+<!-- Peneira de idade -->
+<section class="tela tela--escura" id="t-idade" aria-labelledby="h-idade">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="passo">Antes de tudo</span>
+    </div>
+    <p class="rotulo rv">Uma condição</p>
+    <h2 id="h-idade" class="rv">Você tem 18 anos ou mais?</h2>
+    <p class="lead rv">Esta ficha é feita para adultos que respondem por uma marca ou um negócio.</p>
+    <fieldset class="pergunta rv" data-campo="maioridade">
+      <legend class="sr">Você tem 18 anos ou mais?</legend>
+      <div class="ops">
+        <label class="op"><input type="radio" name="maioridade" value="Sim"><span>Sim, tenho 18 anos ou mais</span></label>
+        <label class="op"><input type="radio" name="maioridade" value="Não"><span>Não, tenho menos de 18</span></label>
+      </div>
+      <p class="erro" role="alert">Marque uma das opções para continuar.</p>
+    </fieldset>
+    <div class="acoes">
+      <button class="cta cta--claro" type="button" data-avancar="idade">Continuar</button>
+      <button class="voltar" type="button" data-ir="abertura">Voltar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Encerramento para menores -->
+<section class="tela tela--escura" id="t-menor" aria-labelledby="h-menor">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+    </div>
+    <p class="rotulo rv">Obrigado pelo interesse</p>
+    <h2 id="h-menor" class="rv">Esta ficha é para maiores de idade</h2>
+    <div class="fio rv"></div>
+    <p class="lead rv">Nenhuma informação sua foi registrada. Quando chegar o momento de construir a sua marca, a gente vai estar aqui.</p>
+    <div class="acoes">
+      <a class="cta cta--claro" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener">Conhecer a IG Assessoria</a>
+    </div>
+  </div>
+</section>
+
+<!-- Dados -->
+<section class="tela tela--clara" id="t-dados" aria-labelledby="h-dados">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="passo" data-passo></span>
+    </div>
+    <div class="barra" aria-hidden="true"><i></i></div>
+    <p class="rotulo rv">Quem é você</p>
+    <h2 id="h-dados" class="rv">Seus dados</h2>
+    <div class="rv">
+      <label class="campo" data-campo="nome"><span>Seu nome</span><input name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Maria Souza"><p class="erro" role="alert">Escreva o seu nome.</p></label>
+      <label class="campo" data-campo="whatsapp"><span>Seu WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(83) 99999-0000"><p class="erro" role="alert">Coloque um WhatsApp com DDD.</p></label>
+      <label class="campo" data-campo="instagram"><span>Instagram ou site da marca</span><input name="instagram" type="text" maxlength="120" placeholder="@suamarca"><p class="erro" role="alert">Coloque o @ ou o site da sua marca.</p></label>
+      <label class="campo" data-campo="cidade"><span>Sua cidade</span><input name="cidade" type="text" autocomplete="address-level2" maxlength="60" placeholder="João Pessoa, PB"><p class="erro" role="alert">Escreva a sua cidade.</p></label>
+    </div>
+    <fieldset class="pergunta rv" data-campo="area">
+      <legend>Sua área de atuação</legend>
+      <div class="ops ops--grade">
+        <label class="op"><input type="radio" name="area" value="Saúde"><span>Saúde</span></label>
+        <label class="op"><input type="radio" name="area" value="Estética e beleza"><span>Estética e beleza</span></label>
+        <label class="op"><input type="radio" name="area" value="Direito"><span>Direito</span></label>
+        <label class="op"><input type="radio" name="area" value="Contabilidade e finanças"><span>Contabilidade e finanças</span></label>
+        <label class="op"><input type="radio" name="area" value="Educação e consultoria"><span>Educação e consultoria</span></label>
+        <label class="op"><input type="radio" name="area" value="Comércio"><span>Comércio</span></label>
+        <label class="op"><input type="radio" name="area" value="Alimentação"><span>Alimentação</span></label>
+        <label class="op"><input type="radio" name="area" value="Outra"><span>Outra</span></label>
+      </div>
+      <p class="erro" role="alert">Marque a sua área.</p>
+    </fieldset>
+    <div class="isca" aria-hidden="true"><label>Empresa<input name="empresa_site" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div data-campo="aceite">
+      <label class="aceite"><input type="checkbox" name="aceite" value="Sim"><span>Concordo que a IG Assessoria use estes dados para analisar a minha marca e falar comigo sobre o Método Episteme.</span></label>
+      <p class="erro" role="alert">Para continuar, marque a concordância.</p>
+      <details class="priv"><summary><span>Como os seus dados são usados</span></summary><p>As respostas ficam guardadas no banco de dados privado da IG Assessoria e servem só para estudar a sua marca e entrar em contato com você sobre o Episteme. Nada é vendido nem repassado. Para pedir a exclusão, fale com a IG pelo WhatsApp (83) 9872-8515 ou no e-mail igorrufinofigueiredo@gmail.com.</p></details>
+    </div>
+    <div class="acoes">
+      <button class="cta cta--escuro" type="button" data-avancar="dados">Continuar</button>
+      <button class="voltar" type="button" data-ir="idade">Voltar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Módulos (gerados) -->
+<div id="modulos"></div>
+
+<!-- Sobre a marca -->
+<section class="tela tela--clara" id="t-marca" aria-labelledby="h-marca">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="passo" data-passo></span>
+    </div>
+    <div class="barra" aria-hidden="true"><i></i></div>
+    <p class="rotulo rv">Só você sabe</p>
+    <h2 id="h-marca" class="rv">Sobre a sua marca</h2>
+    <p class="lead rv">Escreva do seu jeito, sem se preocupar com a forma. É aqui que a gente começa a entender o que os números não mostram.</p>
+    <div class="rv">
+      <label class="campo" data-campo="historia"><span>Qual é a história por trás da sua marca? Por que ela existe?</span><textarea name="historia" maxlength="1500" placeholder="Comecei porque..."></textarea><p class="erro" role="alert">Conte um pouco da história da sua marca.</p></label>
+      <label class="campo" data-campo="invisivel"><span>O que você sente que as pessoas ainda não enxergam na sua marca?</span><textarea name="invisivel" maxlength="1500" placeholder="As pessoas ainda não percebem que..."></textarea><p class="erro" role="alert">Escreva o que ainda não enxergam na sua marca.</p></label>
+    </div>
+    <div class="acoes">
+      <button class="cta cta--escuro" type="button" data-avancar="marca">Continuar</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Momento financeiro -->
+<section class="tela tela--clara" id="t-financeiro" aria-labelledby="h-fin">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="passo" data-passo></span>
+    </div>
+    <div class="barra" aria-hidden="true"><i></i></div>
+    <p class="rotulo rv">Último passo</p>
+    <h2 id="h-fin" class="rv">O seu momento</h2>
+    <p class="lead rv">Estas respostas ficam só com a IG e servem para indicar o caminho que cabe no seu momento.</p>
+    <div class="rv" id="perguntas-fin"></div>
+    <div class="acoes">
+      <button class="cta cta--escuro" type="button" data-avancar="financeiro">Ver Meu Resultado</button>
+      <p class="erro" id="erro-envio" role="alert">Não foi possível enviar agora. Confira a sua internet e toque de novo.</p>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Resultado -->
+<section class="tela tela--escura" id="t-resultado" aria-labelledby="h-res">
+  <div class="miolo">
+    <div class="topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="passo">Seu resultado</span>
+    </div>
+    <p class="rotulo rv" id="res-rotulo">O seu ponto de partida</p>
+    <h2 id="h-res" class="rv"></h2>
+    <div class="fio rv"></div>
+    <p class="lead rv" id="res-texto"></p>
+    <div class="notas rv" id="res-notas" role="list" aria-label="Nota das suas respostas em cada módulo"></div>
+    <p class="legenda rv">Nota calculada a partir das suas respostas em cada módulo, de 0 a 100.</p>
+    <ul class="porque rv" id="res-porque"></ul>
+    <p class="lead rv">Próximo passo: o Igor lê as suas respostas com calma e conversa com você sobre o caminho da sua marca.</p>
+    <div class="acoes">
+      <a class="cta cta--claro" id="res-whats" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg>Quero Conversar Sobre o Meu Episteme</a>
+    </div>
+  </div>
+  <footer class="rodape"><a href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener">Desenvolvido por IG Assessoria</a></footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* Banco da IG (Supabase do CRM): a página só consegue gravar, nunca ler */
+var SUPA_URL = "https://mkgmvupvmadvrtoqrycz.supabase.co/rest/v1/episteme_fichas";
+var SUPA_KEY = "sb_publishable_hlqLSgv8iO0Uw-uUYuObtg_9Gc11s2a";
+var WHATS = "558398728515";
+
+var MODULOS = [
+  {id:"fundamento", nome:"Fundamento", rotulo:"Módulo I",
+   resolve:"Define o que a sua marca é, por que existe e no que acredita. É a base de tudo o que vem depois.",
+   porque:"A marca ainda depende de você para ser explicada. O Fundamento define o que ela é, por que existe e no que acredita, e sustenta todos os outros módulos.",
+   perguntas:[
+    {campo:"f1", texto:"Quando perguntam o que a sua marca é, você:", ops:[["Explico em uma frase e a pessoa entende",3],["Explico, mas preciso de muito contexto",2],["Falo do serviço, não da marca",1],["Não sei bem por onde começar",0]]},
+    {campo:"f2", texto:"A crença e os valores da sua marca:", ops:[["Estão claros e guiam as minhas decisões",3],["Existem, mas só na minha cabeça",1.5],["Nunca parei para pensar nisso",0]]}
+   ]},
+  {id:"posicionamento", nome:"Posicionamento", rotulo:"Módulo II",
+   resolve:"Define o lugar que só você ocupa na cabeça do cliente e o motivo de ele escolher você.",
+   porque:"Hoje o cliente ainda compara você com os outros. O Posicionamento define o lugar que só você ocupa e o motivo de escolherem você antes de olhar o preço.",
+   perguntas:[
+    {campo:"p1", texto:"O cliente escolhe você principalmente:", ops:[["Por eu ser referência no que faço",3],["Por indicação",2],["Pelo preço",1],["Não sei dizer",0]]},
+    {campo:"p2", texto:"Em relação ao concorrente, a sua diferença:", ops:[["É clara e difícil de copiar",3],["Existe, mas o cliente não percebe",1.5],["Quase não existe, somos parecidos",0]]}
+   ]},
+  {id:"comunicacao", nome:"Arquitetura de Comunicação", rotulo:"Módulo III",
+   resolve:"Organiza o que você diz, como diz e com que cara: Instagram, site, cores, letras e tom.",
+   porque:"O valor do seu trabalho ainda não aparece onde as pessoas encontram você. A Arquitetura de Comunicação organiza o que dizer, como dizer e com que cara.",
+   perguntas:[
+    {campo:"c1", texto:"O seu Instagram ou site hoje:", ops:[["Mostra o valor do que eu entrego",3],["É bonito, mas não explica",1.5],["Está parado ou confuso",0.5],["Não tenho",0]]},
+    {campo:"c2", texto:"Cores, letras e jeito de falar da sua marca:", ops:[["Seguem um padrão",3],["Mudam a cada post",1],["Ainda não estão definidos",0]]}
+   ]},
+  {id:"desejo", nome:"Engenharia de Desejo", rotulo:"Módulo IV",
+   resolve:"Constrói a oferta e o caminho que levam a pessoa da curiosidade à decisão de compra.",
+   porque:"As pessoas chegam, mas não chegam querendo comprar. A Engenharia de Desejo constrói a oferta e o caminho que levam da curiosidade à decisão.",
+   perguntas:[
+    {campo:"d1", texto:"Quem chega até você:", ops:[["Já chega querendo comprar",3],["Pede preço e some",1],["Quase ninguém chega",0]]},
+    {campo:"d2", texto:"A sua oferta:", ops:[["É clara e tem um caminho até a compra",3],["Existe, mas o cliente não entende",1.5],["Vendo no improviso",0]]}
+   ]}
+];
+
+var FINANCEIRO = [
+  {campo:"faturamento", texto:"Faturamento mensal do seu negócio", ops:["Até R$ 5 mil","De R$ 5 mil a R$ 15 mil","De R$ 15 mil a R$ 30 mil","De R$ 30 mil a R$ 100 mil","Acima de R$ 100 mil"]},
+  {campo:"renda", texto:"A sua renda pessoal por mês", ops:["Até R$ 3 mil","De R$ 3 mil a R$ 7 mil","De R$ 7 mil a R$ 15 mil","De R$ 15 mil a R$ 30 mil","Acima de R$ 30 mil"]},
+  {campo:"investimento", texto:"Quanto você está disposto a investir na sua marca", ops:["Até R$ 500","De R$ 500 a R$ 1.500","De R$ 1.500 a R$ 3.000","Acima de R$ 3.000","Não posso investir agora"]},
+  {campo:"inicio", texto:"Quando você quer começar", ops:["Agora","Em até 30 dias","Em até 90 dias","Estou só conhecendo"]}
+];
+
+var ORDEM = ["abertura","idade","dados","fundamento","posicionamento","comunicacao","desejo","marca","financeiro","resultado"];
+var PROGRESSO = ["dados","fundamento","posicionamento","comunicacao","desejo","marca","financeiro"];
+var inicio = Date.now();
+var atual = "abertura";
+
+function el(tag, attrs, html){var e=document.createElement(tag); for(var k in attrs){e.setAttribute(k, attrs[k]);} if(html!=null){e.innerHTML=html;} return e;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+
+function opcoesHTML(campo, ops){
+  return ops.map(function(o){
+    var t = Array.isArray(o) ? o[0] : o;
+    return '<label class="op"><input type="radio" name="'+campo+'" value="'+esc(t)+'"><span>'+esc(t)+'</span></label>';
+  }).join("");
+}
+
+/* Telas de módulo */
+var box = document.getElementById("modulos");
+MODULOS.forEach(function(m){
+  var perg = m.perguntas.map(function(p){
+    return '<fieldset class="pergunta" data-campo="'+p.campo+'"><legend>'+esc(p.texto)+'</legend><div class="ops">'+opcoesHTML(p.campo,p.ops)+'</div><p class="erro" role="alert">Marque uma opção.</p></fieldset>';
+  }).join("");
+  var s = el("section",{"class":"tela tela--clara","id":"t-"+m.id,"aria-labelledby":"h-"+m.id},
+    '<div class="miolo"><div class="topo"><span class="marca"><svg aria-hidden="true"><use href="#logo-ig"/></svg><span>Episteme</span></span><span class="passo" data-passo></span></div>'+
+    '<div class="barra" aria-hidden="true"><i></i></div>'+
+    '<div class="cartao-mod rv"><p class="rotulo">'+m.rotulo+'</p><h2 id="h-'+m.id+'">'+esc(m.nome)+'</h2><p>'+esc(m.resolve)+'</p></div>'+
+    '<div class="rv">'+perg+'</div>'+
+    '<div class="acoes"><button class="cta cta--escuro" type="button" data-avancar="'+m.id+'">Continuar</button><button class="voltar" type="button" data-voltar>Voltar</button></div></div>');
+  box.parentNode.insertBefore(s, box);
+});
+box.remove();
+
+document.getElementById("perguntas-fin").innerHTML = FINANCEIRO.map(function(p){
+  return '<fieldset class="pergunta" data-campo="'+p.campo+'"><legend>'+esc(p.texto)+'</legend><div class="ops">'+opcoesHTML(p.campo,p.ops)+'</div><p class="erro" role="alert">Marque uma opção.</p></fieldset>';
+}).join("");
+
+/* Navegação */
+function ir(nome){
+  var a = document.getElementById("t-"+atual), b = document.getElementById("t-"+nome);
+  if(!b) return;
+  if(a) a.classList.remove("ativa");
+  b.classList.add("ativa");
+  atual = nome;
+  var i = PROGRESSO.indexOf(nome);
+  if(i > -1){
+    var tag = b.querySelector("[data-passo]"); if(tag) tag.textContent = "Etapa "+(i+1)+" de "+PROGRESSO.length;
+    var bar = b.querySelector(".barra i"); if(bar){ bar.style.width = (i/PROGRESSO.length*100)+"%"; requestAnimationFrame(function(){ setTimeout(function(){ bar.style.width = ((i+1)/PROGRESSO.length*100)+"%"; },60); }); }
+  }
+  window.scrollTo(0,0);
+  var h = b.querySelector("h1,h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+
+function valor(nome){
+  var r = document.querySelector('[name="'+nome+'"]:checked'); if(r) return r.value;
+  var c = document.querySelector('[name="'+nome+'"]:not([type=radio]):not([type=checkbox])');
+  return c ? c.value.trim() : "";
+}
+function erro(campo, mostra){
+  var w = document.querySelector('[data-campo="'+campo+'"]'); if(!w) return;
+  var e = w.querySelector(".erro"); if(e) e.classList.toggle("mostra", !!mostra);
+}
+function validar(tela){
+  var ok = true, primeiro = null;
+  var w = document.getElementById("t-"+tela);
+  w.querySelectorAll("[data-campo]").forEach(function(c){
+    var campo = c.getAttribute("data-campo"), v;
+    if(campo === "aceite"){ v = document.querySelector('[name="aceite"]').checked ? "Sim" : ""; }
+    else { v = valor(campo); }
+    var bom = v !== "";
+    if(campo === "whatsapp") bom = v.replace(/\D/g,"").length >= 10;
+    if(campo === "nome" || campo === "cidade") bom = v.length >= 2;
+    if(campo === "instagram") bom = v.length >= 3;
+    if(campo === "historia" || campo === "invisivel") bom = v.length >= 5;
+    erro(campo, !bom);
+    if(!bom){ ok = false; if(!primeiro) primeiro = c; }
+  });
+  if(primeiro) primeiro.scrollIntoView({behavior:"smooth", block:"center"});
+  return ok;
+}
+
+document.addEventListener("change", function(ev){
+  var n = ev.target.name; if(!n) return;
+  var w = ev.target.closest("[data-campo]"); if(w) erro(w.getAttribute("data-campo"), false);
+});
+document.addEventListener("input", function(ev){
+  var w = ev.target.closest && ev.target.closest("[data-campo]"); if(w) erro(w.getAttribute("data-campo"), false);
+});
+
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-ir")){ ir(t.getAttribute("data-ir")); return; }
+  if(t.hasAttribute("data-voltar")){ ir(ORDEM[ORDEM.indexOf(atual)-1]); return; }
+  if(t.hasAttribute("data-avancar")){
+    var tela = t.getAttribute("data-avancar");
+    if(!validar(tela)) return;
+    if(tela === "idade"){ ir(valor("maioridade") === "Sim" ? "dados" : "menor"); return; }
+    if(tela === "financeiro"){ enviar(t); return; }
+    ir(ORDEM[ORDEM.indexOf(tela)+1]);
+  }
+});
+
+/* Notas e recomendação */
+function calcular(){
+  return MODULOS.map(function(m){
+    var soma = 0, max = 0;
+    m.perguntas.forEach(function(p){
+      var v = valor(p.campo), alto = 0;
+      p.ops.forEach(function(o){ if(o[1] > alto) alto = o[1]; if(o[0] === v) soma += o[1]; });
+      max += alto;
+    });
+    return {m:m, nota:Math.round(soma/max*100)};
+  });
+}
+function recomendar(notas){
+  var fracos = notas.filter(function(n){ return n.nota < 60; });
+  if(fracos.length >= 3) return {tipo:"completo", foco:notas.map(function(n){return n.m.id;})};
+  if(fracos.length === 0){
+    var menor = notas.slice().sort(function(a,b){ return a.nota - b.nota; })[0];
+    return {tipo:"forte", foco:[menor.m.id]};
+  }
+  return {tipo:"modulos", foco:fracos.map(function(n){return n.m.id;})};
+}
+function nomes(ids){
+  var n = MODULOS.filter(function(m){ return ids.indexOf(m.id) > -1; }).map(function(m){ return m.nome; });
+  return n.length > 1 ? n.slice(0,-1).join(", ")+" e "+n[n.length-1] : n[0];
+}
+function textoRecomendacao(r){
+  if(r.tipo === "completo") return "Episteme completo";
+  return (r.foco.length > 1 ? "Módulos " : "Módulo ") + nomes(r.foco);
+}
+
+function enviar(botao){
+  var notas = calcular(), rec = recomendar(notas);
+  var erroEnvio = document.getElementById("erro-envio");
+  erroEnvio.classList.remove("mostra");
+  var robo = valor("empresa_site") !== "" || (Date.now() - inicio) < 15000;
+  var dados = {
+    maioridade:"Sim", aceite:"Sim", nome:valor("nome"), whatsapp:valor("whatsapp"), instagram:valor("instagram"),
+    cidade:valor("cidade"), area:valor("area"), f1:valor("f1"), f2:valor("f2"), p1:valor("p1"), p2:valor("p2"),
+    c1:valor("c1"), c2:valor("c2"), d1:valor("d1"), d2:valor("d2"), historia:valor("historia"), invisivel:valor("invisivel"),
+    faturamento:valor("faturamento"), renda:valor("renda"), investimento:valor("investimento"), inicio:valor("inicio"),
+    n_fundamento:notas[0].nota, n_posicionamento:notas[1].nota, n_comunicacao:notas[2].nota, n_desejo:notas[3].nota,
+    recomendacao:textoRecomendacao(rec)
+  };
+  mostrarResultado(notas, rec, dados);
+  if(robo){ ir("resultado"); return; }
+  var registro = {
+    maioridade:"Sim", aceite:"Sim", nome:dados.nome, whatsapp:dados.whatsapp, instagram:dados.instagram,
+    cidade:dados.cidade, area:dados.area,
+    respostas:{f1:dados.f1, f2:dados.f2, p1:dados.p1, p2:dados.p2, c1:dados.c1, c2:dados.c2, d1:dados.d1, d2:dados.d2},
+    historia:dados.historia, invisivel:dados.invisivel, faturamento:dados.faturamento, renda:dados.renda,
+    investimento:dados.investimento, inicio:dados.inicio,
+    nota_fundamento:dados.n_fundamento, nota_posicionamento:dados.n_posicionamento,
+    nota_comunicacao:dados.n_comunicacao, nota_desejo:dados.n_desejo, recomendacao:dados.recomendacao
+  };
+  botao.setAttribute("aria-busy","true");
+  fetch(SUPA_URL, {method:"POST", headers:{"apikey":SUPA_KEY, "Content-Type":"application/json", "Prefer":"return=minimal"}, body:JSON.stringify(registro)})
+    .then(function(r){
+      botao.removeAttribute("aria-busy");
+      if(r.ok){ ir("resultado"); return; }
+      erroEnvio.textContent = r.status === 400 || r.status === 409
+        ? "Recebemos fichas demais deste WhatsApp hoje. Fale direto com a IG pelo WhatsApp (83) 9872-8515."
+        : "Não foi possível enviar agora. Confira a sua internet e toque de novo.";
+      erroEnvio.classList.add("mostra");
+    })
+    .catch(function(){ botao.removeAttribute("aria-busy"); erroEnvio.classList.add("mostra"); });
+}
+
+function mostrarResultado(notas, rec, d){
+  var h = document.getElementById("h-res"), txt = document.getElementById("res-texto"), rot = document.getElementById("res-rotulo");
+  if(rec.tipo === "completo"){
+    rot.textContent = "O seu caminho";
+    h.innerHTML = 'O Método <span class="grad">Episteme</span> completo';
+    txt.textContent = "Três ou mais módulos pedem atenção ao mesmo tempo. Fazer só um deixaria os outros puxando a marca para trás. O Episteme completo trabalha os quatro em sequência, cada um sustentando o próximo.";
+  } else if(rec.tipo === "forte"){
+    rot.textContent = "O seu próximo passo";
+    h.textContent = nomes(rec.foco);
+    txt.textContent = "A base da sua marca está bem construída. Pelas suas respostas, este é o módulo que mais pode elevar a marca agora.";
+  } else {
+    rot.textContent = "O seu ponto de partida";
+    h.textContent = nomes(rec.foco);
+    txt.textContent = rec.foco.length > 1
+      ? "Estes são os módulos que mais pedem atenção agora. Começar por eles resolve o que hoje mais segura a sua marca."
+      : "Este é o módulo que mais pede atenção agora. Começar por ele resolve o que hoje mais segura a sua marca.";
+  }
+  var foco = rec.tipo === "completo" ? notas.filter(function(n){return n.nota < 60;}).map(function(n){return n.m.id;}) : rec.foco;
+  document.getElementById("res-notas").innerHTML = notas.map(function(n){
+    var f = foco.indexOf(n.m.id) > -1;
+    return '<div class="nota'+(f?' foco':'')+'" role="listitem"><header><b>'+esc(n.m.nome)+'</b><em>'+n.nota+' de 100</em></header><div class="trilho"><i data-w="'+n.nota+'"></i></div></div>';
+  }).join("");
+  document.getElementById("res-porque").innerHTML = MODULOS.filter(function(m){ return foco.indexOf(m.id) > -1; }).map(function(m){
+    return '<li><b>'+esc(m.nome)+'</b><p>'+esc(m.porque)+'</p></li>';
+  }).join("");
+  setTimeout(function(){ document.querySelectorAll("#res-notas .trilho i").forEach(function(i){ i.style.width = i.getAttribute("data-w")+"%"; }); }, 350);
+  var msg = "Olá, Igor. Preenchi a ficha do Método Episteme.\nNome: "+d.nome+"\nMarca: "+d.instagram+"\nRecomendação: "+d.recomendacao+"\nQuero conversar sobre o meu Episteme.";
+  document.getElementById("res-whats").href = "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg);
+}
+
+})();
+</script>
+</body>
+</html>
