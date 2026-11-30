@@ -45,14 +45,16 @@ button,input,textarea{font:inherit;color:inherit}
 .tela.ativa{display:flex;flex-direction:column}
 .tela--clara{background:var(--cinza-claro);color:var(--preto)}
 .tela--escura{background:var(--preto);color:var(--branco)}
-.miolo{width:100%;max-width:620px;margin:0 auto;padding:28px 0 56px;flex:1;display:flex;flex-direction:column}
+.miolo{width:100%;max-width:620px;margin:0 auto;padding:0 0 56px;flex:1;display:flex;flex-direction:column}
 
-.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:28px}
-.marca{display:inline-flex;align-items:baseline;gap:4px;color:inherit;text-decoration:none;line-height:1}
-.marca svg{height:22px;width:auto;display:block;flex:none}
-.marca span{font-family:var(--titulo);font-weight:700;font-size:11.8px;line-height:1;letter-spacing:.04em;text-transform:uppercase}
-.passo{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza-texto)}
-.barra{height:2px;background:var(--linha-clara);border-radius:2px;overflow:hidden;margin-bottom:36px}
+.topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:19px 0 16px;margin:0 0 40px;border-bottom:1px solid var(--linha-escura)}
+.topo:has(+ .barra){border-bottom:0;margin-bottom:0}
+.tela--clara .topo{border-bottom-color:var(--linha-clara)}
+.marca{display:inline-flex;align-items:baseline;gap:4px;text-decoration:none;line-height:1;color:inherit}
+.marca svg{width:17.7px;height:22px;flex:0 0 auto;position:relative;top:.99px}
+.marca__nome{font-family:"Archivo","Inter",sans-serif;font-size:11.8px;line-height:1;letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:block}
+.passo{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza-texto);font-weight:500}
+.barra{height:2px;background:var(--linha-clara);border-radius:2px;overflow:hidden;margin-bottom:40px}
 .tela--escura .barra{background:var(--linha-escura)}
 .barra i{display:block;height:100%;width:0;background:var(--dourado);transition:width .6s var(--ease)}
 
@@ -134,8 +136,11 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 .porque p{font-size:.94rem;color:rgba(255,255,255,.78)}
 .fio{height:1px;background:var(--dourado);opacity:.5;width:56px;margin:8px 0 26px}
 
-.rodape{padding:20px 0 28px;text-align:center;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-texto)}
-.rodape a{color:inherit;text-decoration:none}
+.rodape{padding:26px 0 30px;border-top:1px solid var(--linha-escura);display:flex;justify-content:center}
+.credito{display:inline-flex;align-items:baseline;margin:0;color:#c4c4cc;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;line-height:1;white-space:nowrap}
+.credito__marca{display:inline-flex;align-items:baseline;color:var(--branco);text-decoration:none;transition:opacity .2s ease}
+.credito__marca:hover,.credito__marca:focus-visible{opacity:.72}
+.credito__logo{width:18px;height:22.3px;flex:0 0 auto;margin:0 2.4px 0 3.1px;position:relative;top:1.4px}
 
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .ativa .rv{opacity:1;transform:none}
@@ -144,7 +149,6 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 .ativa .rv:nth-child(4){transition-delay:.18s}
 .ativa .rv:nth-child(5){transition-delay:.24s}
 @media (min-width:720px){
-  .miolo{padding-top:40px}
   .ops--grade{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:360px){.ops--grade{grid-template-columns:minmax(0,1fr)}}
@@ -164,7 +168,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura ativa" id="t-abertura" aria-labelledby="h-abertura">
   <div class="miolo">
     <div class="topo">
-      <a class="marca" href="/" aria-label="Método Episteme da IG Assessoria"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></a>
+      <a class="marca" href="/" aria-label="Método Episteme da IG Assessoria"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></a>
       <span class="passo">Ficha de interesse</span>
     </div>
     <p class="rotulo rv">Método</p>
@@ -180,14 +184,14 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
       <button class="cta cta--claro" type="button" data-ir="idade">Quero Começar</button>
     </div>
   </div>
-  <footer class="rodape"><a href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener">Desenvolvido por IG Assessoria</a></footer>
+  <footer class="rodape"><p class="credito"><span class="credito__rotulo">Desenvolvido por</span><a class="credito__marca" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram"><svg class="credito__logo" aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>assessoria</span></a></p></footer>
 </section>
 
 <!-- Peneira de idade -->
 <section class="tela tela--escura" id="t-idade" aria-labelledby="h-idade">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
       <span class="passo">Antes de tudo</span>
     </div>
     <p class="rotulo rv">Uma condição</p>
@@ -212,7 +216,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura" id="t-menor" aria-labelledby="h-menor">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
     </div>
     <p class="rotulo rv">Obrigado pelo interesse</p>
     <h2 id="h-menor" class="rv">Esta ficha é para maiores de idade</h2>
@@ -228,7 +232,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-dados" aria-labelledby="h-dados">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -274,7 +278,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-marca" aria-labelledby="h-marca">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -296,7 +300,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-financeiro" aria-labelledby="h-fin">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -316,7 +320,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura" id="t-resultado" aria-labelledby="h-res">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span>
       <span class="passo">Seu resultado</span>
     </div>
     <p class="rotulo rv" id="res-rotulo">O seu ponto de partida</p>
@@ -331,7 +335,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
       <a class="cta cta--claro" id="res-whats" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg>Quero Conversar Sobre o Meu Episteme</a>
     </div>
   </div>
-  <footer class="rodape"><a href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener">Desenvolvido por IG Assessoria</a></footer>
+  <footer class="rodape"><p class="credito"><span class="credito__rotulo">Desenvolvido por</span><a class="credito__marca" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram"><svg class="credito__logo" aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>assessoria</span></a></p></footer>
 </section>
 
 </main>
@@ -405,7 +409,7 @@ MODULOS.forEach(function(m){
     return '<fieldset class="pergunta" data-campo="'+p.campo+'"><legend>'+esc(p.texto)+'</legend><div class="ops">'+opcoesHTML(p.campo,p.ops)+'</div><p class="erro" role="alert">Marque uma opção.</p></fieldset>';
   }).join("");
   var s = el("section",{"class":"tela tela--clara","id":"t-"+m.id,"aria-labelledby":"h-"+m.id},
-    '<div class="miolo"><div class="topo"><span class="marca"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>Episteme</span></span><span class="passo" data-passo></span></div>'+
+    '<div class="miolo"><div class="topo"><span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome">Episteme</span></span><span class="passo" data-passo></span></div>'+
     '<div class="barra" aria-hidden="true"><i></i></div>'+
     '<div class="cartao-mod rv"><p class="rotulo">'+m.rotulo+'</p><h2 id="h-'+m.id+'">'+esc(m.nome)+'</h2><p>'+esc(m.resolve)+'</p></div>'+
     '<div class="rv">'+perg+'</div>'+
