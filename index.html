@@ -2697,6 +2697,11 @@ html, body { overflow-x: clip; }
 .ig-tit.ig-tit--esq { transform: translate3d(-84px, 0, 0); }
 .ig-tit.ig-tit--on { opacity: 1; transform: none; filter: none; }
 
+/* ---- Cases: fagulhas finas subindo no preto, atrás das heros ---- */
+.cases-block { position: relative; isolation: isolate; }
+.cases-block > .fagulhas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.cases-block > :not(.fagulhas) { position: relative; z-index: 1; }
+
 /* ---- Cases: heros em espiral 3D, gira sozinha e com o dedo ou o mouse ---- */
 .espiral {
   --card: clamp(230px, 28vw, 420px);
@@ -2731,9 +2736,11 @@ html, body { overflow-x: clip; }
 .espiral .case-card__image img { pointer-events: none; -webkit-user-drag: none; }
 .espiral__dica { display: block; margin-top: 6px; text-align: right; font-size: .76rem; letter-spacing: .02em; color: rgba(255,255,255,.56); }
 @media (max-width: 720px) {
-  .espiral { --card: 64vw; --alto: 440px; margin-top: 26px; perspective: none; }
+  /* leve no celular: sem máscara, sem filtro e sem sombra pesada; o giro só mexe em posição e transparência */
+  .espiral { --card: 70vw; --alto: 500px; margin-top: 26px; perspective: none; -webkit-mask-image: none; mask-image: none; }
+  .espiral.reveal-up.is-visible { filter: none; transform: none; }
   .espiral__eixo { transform-style: flat; }
-  .espiral__item::after { content: ""; position: absolute; inset: 0; border-radius: 18px; background: #000; opacity: var(--sombra, 0); pointer-events: none; }
+  .espiral .case-card { box-shadow: 0 12px 22px -14px rgba(0,0,0,.9); }
   .espiral__dica { margin-top: 2px; }
 }
 
@@ -3054,6 +3061,7 @@ html.mb-aberto .wa-lado { display: none; }
 
   <!-- SECTION 6B: CASES (carousel) -->
   <section class="section-dark cases-block" id="cases">
+    <canvas class="fagulhas" aria-hidden="true"></canvas>
     <header class="cases-block__header">
       <h2 class="reveal-up">O CONCEITO, APLICADO.</h2>
       <p class="cases-block__intro reveal-up">Antes de confiar, você quer ver. Estes já levam a assinatura da IG.</p>
@@ -4667,14 +4675,16 @@ label.igc__item{cursor:pointer}
   dica.textContent = "Arraste para girar"; raiz.parentNode.insertBefore(dica, raiz.nextSibling);
   raiz.tabIndex = 0;
 
-  var R = 500, passo = 44, meio = 0, larg = 0, plano = false, oy = 0, PERSP = 1200;
+  var R = 500, passo = 44, meio = 0, larg = 0, plano = false, oy = 0, PERSP = 1200, hCard = 200, meiaAltura = 250;
   function medir() {
     larg = itens[0].offsetWidth || 400;
     var altCard = itens[0].offsetHeight || larg * 0.45;
+    hCard = altCard; meiaAltura = raiz.clientHeight / 2;
     plano = innerWidth < 720;
-    R = larg * (plano ? 0.78 : 1.1);
+    R = larg * (plano ? 0.45 : 1.1);
     oy = -0.04 * raiz.clientHeight;
-    passo = Math.max((altCard * 1.65) / POR_VOLTA, (raiz.clientHeight + altCard) / N);
+    /* celular: cada card num degrau próprio, um mais alto que o outro, sem nenhum encostar no outro */
+    passo = plano ? altCard + 18 : Math.max((altCard * 1.65) / POR_VOLTA, (raiz.clientHeight + altCard) / N);
     meio = N * passo / 2;
   }
 
@@ -4687,23 +4697,28 @@ label.igc__item{cursor:pointer}
       var rad = a * Math.PI / 180, cos = Math.cos(rad), sen = Math.sin(rad);
       var bordaY = Math.max(0, Math.min(1, (meio - Math.abs(y)) / (passo * 4)));
       var frente = (cos + 1) / 2;
-      var op = bordaY * (0.06 + 0.94 * Math.pow(frente, 2.4));
+      var op;
+      if (plano) {
+        /* celular: some suave perto da borda de cima e de baixo, no lugar da máscara */
+        var borda = Math.max(0, Math.min(1, (meiaAltura + hCard * 0.1 - Math.abs(y)) / (hCard * 0.9)));
+        op = borda;
+        /* o card fica opaco e só a imagem escurece: nada do fundo aparece através dele */
+        var it = itens[i], im = it._img || (it._img = it.querySelector(".case-card__image"));
+        if (im) im.style.opacity = (0.5 + 0.5 * Math.pow(frente, 1.5)).toFixed(3);
+      } else {
+        op = bordaY * (0.06 + 0.94 * Math.pow(frente, 2.4));
+      }
       var el = itens[i];
       if (plano) {
         /* celular: profundidade calculada aqui e ordem pelo z-index; nenhum card atravessa o outro */
         var s = PERSP / (PERSP - (cos - 1) * R);
-        el.style.transform = "translate3d(" + (sen * R * s).toFixed(1) + "px," + (oy + (y - oy) * s).toFixed(1) + "px,0) scale(" + s.toFixed(4) + ") perspective(" + PERSP + "px) rotateY(" + (sen * 28).toFixed(2) + "deg)";
+        el.style.transform = "translate3d(" + (sen * R * s).toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ") perspective(" + PERSP + "px) rotateY(" + (sen * 18).toFixed(2) + "deg)";
       } else {
         el.style.transform = "translate3d(" + (sen * R).toFixed(1) + "px," + y.toFixed(1) + "px," + ((cos - 1) * R).toFixed(1) + "px) rotateY(" + (sen * 28).toFixed(2) + "deg)";
       }
-      if (plano) {
-        /* celular: card sempre opaco, o fundo escurece por cima; um card não aparece através do outro */
-        el.style.opacity = op < 0.015 ? "0" : "1";
-        el.style.setProperty("--sombra", (1 - op).toFixed(3));
-      } else {
-        el.style.opacity = op.toFixed(3);
-      }
-      el.style.zIndex = String(Math.round(cos * 100) + 100);
+      el.style.opacity = op.toFixed(3);
+      if (plano) el.style.visibility = op < 0.02 ? "hidden" : "";
+      if (!plano) el.style.zIndex = String(Math.round(cos * 100) + 100);
     }
   }
 
@@ -4727,7 +4742,7 @@ label.igc__item{cursor:pointer}
   });
   raiz.addEventListener("pointermove", function (e) {
     if (!arrastando) return;
-    var porItem = R * Math.sin(PASSO_ANG * Math.PI / 180);
+    var porItem = plano ? larg * 0.42 : R * Math.sin(PASSO_ANG * Math.PI / 180);
     var nova = fase0 + (x0 - e.clientX) / porItem;
     var agora = performance.now(), dt = Math.max(1, agora - tx) / 1000;
     vx = (nova - fase) / dt; tx = agora; fase = nova;
@@ -4754,6 +4769,74 @@ label.igc__item{cursor:pointer}
     new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) liga2(); }, { rootMargin: "120px 0px" }).observe(raiz);
   } else liga2();
   document.addEventListener("visibilitychange", function () { if (!document.hidden) liga2(); });
+})();
+</script>
+<script id="ig-fagulhas">
+/* fagulhas da dobra de cases: poucas, pequenas, quentes; param quando a dobra sai da tela */
+(function () {
+  var tela = document.querySelector("#cases > .fagulhas"); if (!tela || !tela.getContext) return;
+  var ctx = tela.getContext("2d"), dobra = tela.parentNode;
+  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dpr = 1, L = 0, A = 0, lista = [], visivel = false, rodando = false, antes = 0;
+  /* brilho pronto uma vez só: desenhar uma imagem pequena é mais leve que sombra em cada ponto */
+  var brilho = document.createElement("canvas"); brilho.width = brilho.height = 32;
+  var b = brilho.getContext("2d"), g = b.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, "rgba(255,244,222,1)"); g.addColorStop(.22, "rgba(255,206,140,.75)");
+  g.addColorStop(.55, "rgba(214,150,70,.16)"); g.addColorStop(1, "rgba(214,150,70,0)");
+  b.fillStyle = g; b.fillRect(0, 0, 32, 32);
+
+  function nova(inicio) {
+    return {
+      x: Math.random() * L,
+      y: inicio ? Math.random() * A : A + Math.random() * 40,
+      t: 2.2 + Math.random() * 4.8,                 /* tamanho do brilho em px css */
+      v: 7 + Math.random() * 20,                     /* sobe devagar */
+      o: Math.random() * 6.28, f: .6 + Math.random() * 1.6, /* cintila */
+      d: (Math.random() - .5) * 10,                  /* deriva para o lado */
+      a: .38 + Math.random() * .6
+    };
+  }
+  function medir() {
+    dpr = 1; /* brilho é difuso: resolução normal basta e pesa 4 vezes menos no celular */
+    L = dobra.clientWidth; A = dobra.clientHeight;
+    tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var alvo = Math.max(18, Math.min(innerWidth <= 720 ? 34 : 64, Math.round(L * A / 16000)));
+    while (lista.length < alvo) lista.push(nova(true));
+    lista.length = alvo;
+  }
+  function pinta(tempo, dt) {
+    ctx.clearRect(0, 0, L, A);
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i];
+      p.y -= p.v * dt; p.x += Math.sin(tempo * .0004 * p.f + p.o) * p.d * dt;
+      if (p.y < -20 || p.x < -20 || p.x > L + 20) { lista[i] = p = nova(false); }
+      var pisca = .55 + .45 * Math.sin(tempo * .0018 * p.f + p.o);
+      var topo = Math.min(1, p.y / (A * .22)), base = Math.min(1, (A - p.y) / (A * .12));
+      var alfa = p.a * pisca * Math.max(0, Math.min(topo, base));
+      if (alfa < .02) continue;
+      ctx.globalAlpha = alfa;
+      var s = p.t * 2;
+      ctx.drawImage(brilho, p.x - s / 2, p.y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function quadro(t) {
+    if (!visivel || document.hidden) { rodando = false; antes = 0; return; }
+    /* 30 quadros por segundo bastam para fagulha lenta e deixam o giro com a máquina */
+    if (antes && t - antes < 31) { requestAnimationFrame(quadro); return; }
+    var dt = antes ? Math.min(.08, (t - antes) / 1000) : 0; antes = t;
+    pinta(t, dt);
+    requestAnimationFrame(quadro);
+  }
+  function liga() { if (!rodando && !quieto) { rodando = true; requestAnimationFrame(quadro); } }
+  medir();
+  if (quieto) pinta(0, 0);
+  var espera; addEventListener("resize", function () { clearTimeout(espera); espera = setTimeout(function () { medir(); if (quieto) pinta(0, 0); }, 150); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) liga(); }, { rootMargin: "80px 0px" }).observe(dobra);
+  } else { visivel = true; liga(); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) liga(); });
 })();
 </script>
 </body>
