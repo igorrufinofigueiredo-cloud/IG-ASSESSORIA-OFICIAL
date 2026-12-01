@@ -2617,14 +2617,14 @@ html.mb-cheio .page-shell { visibility: hidden; }
 }
 </style>
 <style id="ig-v12">
-/* ============ v13 (dez/2026): títulos, botões esmeralda com luz, espiral, formulário em abas e WhatsApp lateral ============ */
+/* ============ v14 (dez/2026): títulos, botões preto e branco com luz, espiral, formulário em abas e WhatsApp lateral ============ */
 :root {
   --esm: #0E8A62; --esm-fundo: #07684A; --esm-claro: #17A877; --esm-tinta: #FFFFFF;
   --neon: var(--esm);
 }
 html, body { overflow-x: clip; }
 
-/* ---- Botões: verde esmeralda, com uma luz que passa de tempos em tempos ---- */
+/* ---- Botões: preto e branco, sólidos, com um reflexo de luz que passa de tempos em tempos ---- */
 .button,
 .button--primary,
 .button--comparison,
@@ -2632,36 +2632,57 @@ html, body { overflow-x: clip; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, var(--esm-claro) 0%, var(--esm) 46%, var(--esm-fundo) 100%);
-  color: var(--esm-tinta);
-  border: 1px solid rgba(255,255,255,.16);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.18), 0 16px 34px -18px rgba(7, 104, 74, .75);
-  font-weight: 650;
-  letter-spacing: .005em;
-  text-shadow: 0 1px 0 rgba(0,0,0,.18);
-  transition: transform 220ms cubic-bezier(.16,1,.3,1), filter 220ms ease, box-shadow 220ms ease;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-shadow: none;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+  --luz: rgba(255,255,255,.22);
 }
+/* preto: hero, como funciona, vídeo e confiança */
+.button--primary {
+  background: #0B0B0B;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.55);
+}
+/* branco: sobre o preto (comparativo, cases, oferta, formulário, manual) */
+.button--offer,
+.button--comparison {
+  background: #ECEBE6;
+  color: #0B0B0B;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 14px 30px -20px rgba(0,0,0,.6);
+  --luz: rgba(255,255,255,.95);
+}
+/* Pauta fica em dobra clara: botão preto */
+.frente--sistema .button--offer {
+  background: #0B0B0B; color: #FFFFFF; border-color: rgba(255,255,255,.2);
+  --luz: rgba(255,255,255,.22);
+}
+/* o reflexo: uma faixa fina e suave, como luz batendo numa superfície */
 .button::after {
   content: "";
-  position: absolute; inset: -2px auto -2px 0;
-  width: 46%;
-  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.08) 30%, rgba(255,255,255,.42) 50%, rgba(255,255,255,.08) 70%, transparent 100%);
-  transform: translateX(-130%) skewX(-18deg);
-  animation: igLuz 5.4s cubic-bezier(.4,0,.2,1) infinite;
-  animation-delay: var(--luz-atraso, 1.2s);
+  position: absolute; top: -40%; bottom: -40%; left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent 0%, var(--luz) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: igLuz 6.5s cubic-bezier(.45,0,.2,1) infinite;
+  animation-delay: var(--luz-atraso, 1.4s);
   pointer-events: none;
   z-index: -1;
 }
-.button:nth-of-type(2n)::after { --luz-atraso: 2.6s; }
+.button:nth-of-type(2n)::after { --luz-atraso: 3.2s; }
 @keyframes igLuz {
-  0% { transform: translateX(-130%) skewX(-18deg); }
-  22%, 100% { transform: translateX(330%) skewX(-18deg); }
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  20%, 100% { transform: translateX(420%) skewX(-20deg); }
 }
-.button:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.18), 0 20px 40px -18px rgba(7, 104, 74, .85); }
-.button:hover::after { animation-duration: 1.6s; animation-delay: 0s; }
+.button--primary:hover, .frente--sistema .button--offer:hover { background: #1A1A1A; border-color: rgba(255,255,255,.34); }
+.button--offer:hover, .button--comparison:hover { background: #FFFFFF; }
+.button:hover::after { animation-duration: 1.8s; animation-delay: 0s; }
 .button:active { transform: translateY(0) scale(.985); }
-.button:focus-visible { outline: 2px solid var(--esm-claro); outline-offset: 3px; }
+.button:focus-visible { outline: 2px solid #8C8C8C; outline-offset: 3px; }
 .button--offer { letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .button::after { animation: none; opacity: 0; } }
 ::selection { background: var(--esm); color: #fff; }
 
 /* ---- Títulos das dobras: todos começam da esquerda ---- */
@@ -2697,10 +2718,15 @@ html, body { overflow-x: clip; }
 .ig-tit.ig-tit--esq { transform: translate3d(-84px, 0, 0); }
 .ig-tit.ig-tit--on { opacity: 1; transform: none; filter: none; }
 
-/* ---- Cases: fagulhas finas subindo no preto, atrás das heros ---- */
+/* ---- Cases: o mesmo quadriculado da primeira dobra, em linhas brancas sobre o preto (só nesta dobra) ---- */
 .cases-block { position: relative; isolation: isolate; }
-.cases-block > .fagulhas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.cases-block > :not(.fagulhas) { position: relative; z-index: 1; }
+.cases-block::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 30px);
+}
+.cases-block > * { position: relative; z-index: 1; }
 
 /* ---- Cases: heros em espiral 3D, gira sozinha e com o dedo ou o mouse ---- */
 .espiral {
@@ -2765,7 +2791,7 @@ html, body { overflow-x: clip; }
   .quote-episteme__modulos li { grid-template-columns: 1fr; gap: 2px; }
 }
 
-/* ---- WhatsApp na lateral: aparece, some e volta ---- */
+/* ---- WhatsApp na lateral: sempre à mostra ---- */
 .wa-lado {
   position: fixed; right: 22px; bottom: 22px; z-index: 900;
   display: inline-flex; align-items: center; gap: 10px;
@@ -3061,7 +3087,6 @@ html.mb-aberto .wa-lado { display: none; }
 
   <!-- SECTION 6B: CASES (carousel) -->
   <section class="section-dark cases-block" id="cases">
-    <canvas class="fagulhas" aria-hidden="true"></canvas>
     <header class="cases-block__header">
       <h2 class="reveal-up">O CONCEITO, APLICADO.</h2>
       <p class="cases-block__intro reveal-up">Antes de confiar, você quer ver. Estes já levam a assinatura da IG.</p>
@@ -4474,7 +4499,7 @@ label.igc__item{cursor:pointer}
 .igc__chk:focus-visible,.igc__btn:focus-visible,.igc__link:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .igc__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .igc__btn{appearance:none;flex:1 1 120px;transition:filter .2s,border-color .2s;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.igc__btn--cheio{background:linear-gradient(180deg,#17A877 0%,#0E8A62 46%,#07684A 100%);color:#fff;border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 26px -14px rgba(7,104,74,.8)}
+.igc__btn--cheio{background:#ECEBE6;color:#0b0b0b;border-color:#ECEBE6}.igc__btn--cheio:hover{background:#fff}
 .igc__btn[hidden],.igc__link[hidden]{display:none}
 .igc__btn:hover{filter:brightness(1.08);border-color:#fff}
 .igc__link{appearance:none;background:none;border:0;padding:6px 2px;color:rgba(255,255,255,.78);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -4631,7 +4656,7 @@ label.igc__item{cursor:pointer}
     alvos.forEach(function (a) { io.observe(a.gatilho); });
   }
 
-  /* ---- WhatsApp na lateral: aparece, fica alguns segundos, some e volta ---- */
+  /* ---- WhatsApp na lateral: sempre à mostra ---- */
   (function () {
     var a = document.createElement("a");
     a.className = "wa-lado";
@@ -4640,25 +4665,13 @@ label.igc__item{cursor:pointer}
     a.setAttribute("aria-label", "Falar com o Igor no WhatsApp");
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg><span class="wa-lado__txt">Falar com o Igor</span>';
     document.body.appendChild(a);
-    var VISIVEL = 9000, SUMIDO = 4500, liberado = false, t = null, rodape = false;
-    var fim = document.querySelector(".rodape");
-    if (fim && "IntersectionObserver" in window) new IntersectionObserver(function (es) { rodape = es[0].isIntersecting; if (rodape) a.classList.remove("is-on"); }, { threshold: 0 }).observe(fim);
+    /* fica sempre à mostra durante o site; só sai do caminho enquanto o aviso de privacidade está aberto */
     function consentimentoAberto() {
       return document.documentElement.classList.contains("igc-aberto");
     }
-    function ciclo(ligar) {
-      clearTimeout(t);
-      if (!liberado || rodape || consentimentoAberto() || document.hidden) { a.classList.remove("is-on"); t = setTimeout(function () { ciclo(true); }, 1500); return; }
-      a.classList.toggle("is-on", ligar);
-      t = setTimeout(function () { ciclo(!ligar); }, ligar ? VISIVEL : SUMIDO);
-    }
-    /* só depois que a pessoa sai do topo, para não competir com o primeiro botão */
-    function confere() { if (!liberado && scrollY > innerHeight * 0.6) { liberado = true; ciclo(true); } }
-    addEventListener("scroll", confere, { passive: true });
-    a.addEventListener("mouseenter", function () { clearTimeout(t); a.classList.add("is-on"); });
-    a.addEventListener("mouseleave", function () { ciclo(true); });
-    a.addEventListener("focus", function () { clearTimeout(t); a.classList.add("is-on"); });
-    confere();
+    function confere() { a.classList.toggle("is-on", !consentimentoAberto()); }
+    if ("MutationObserver" in window) new MutationObserver(confere).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(confere, 400);
   })();
 
   /* ---- cases em espiral ---- */
@@ -4769,74 +4782,6 @@ label.igc__item{cursor:pointer}
     new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) liga2(); }, { rootMargin: "120px 0px" }).observe(raiz);
   } else liga2();
   document.addEventListener("visibilitychange", function () { if (!document.hidden) liga2(); });
-})();
-</script>
-<script id="ig-fagulhas">
-/* fagulhas da dobra de cases: poucas, pequenas, quentes; param quando a dobra sai da tela */
-(function () {
-  var tela = document.querySelector("#cases > .fagulhas"); if (!tela || !tela.getContext) return;
-  var ctx = tela.getContext("2d"), dobra = tela.parentNode;
-  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var dpr = 1, L = 0, A = 0, lista = [], visivel = false, rodando = false, antes = 0;
-  /* brilho pronto uma vez só: desenhar uma imagem pequena é mais leve que sombra em cada ponto */
-  var brilho = document.createElement("canvas"); brilho.width = brilho.height = 32;
-  var b = brilho.getContext("2d"), g = b.createRadialGradient(16, 16, 0, 16, 16, 16);
-  g.addColorStop(0, "rgba(255,244,222,1)"); g.addColorStop(.22, "rgba(255,206,140,.75)");
-  g.addColorStop(.55, "rgba(214,150,70,.16)"); g.addColorStop(1, "rgba(214,150,70,0)");
-  b.fillStyle = g; b.fillRect(0, 0, 32, 32);
-
-  function nova(inicio) {
-    return {
-      x: Math.random() * L,
-      y: inicio ? Math.random() * A : A + Math.random() * 40,
-      t: 2.2 + Math.random() * 4.8,                 /* tamanho do brilho em px css */
-      v: 7 + Math.random() * 20,                     /* sobe devagar */
-      o: Math.random() * 6.28, f: .6 + Math.random() * 1.6, /* cintila */
-      d: (Math.random() - .5) * 10,                  /* deriva para o lado */
-      a: .38 + Math.random() * .6
-    };
-  }
-  function medir() {
-    dpr = 1; /* brilho é difuso: resolução normal basta e pesa 4 vezes menos no celular */
-    L = dobra.clientWidth; A = dobra.clientHeight;
-    tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var alvo = Math.max(18, Math.min(innerWidth <= 720 ? 34 : 64, Math.round(L * A / 16000)));
-    while (lista.length < alvo) lista.push(nova(true));
-    lista.length = alvo;
-  }
-  function pinta(tempo, dt) {
-    ctx.clearRect(0, 0, L, A);
-    for (var i = 0; i < lista.length; i++) {
-      var p = lista[i];
-      p.y -= p.v * dt; p.x += Math.sin(tempo * .0004 * p.f + p.o) * p.d * dt;
-      if (p.y < -20 || p.x < -20 || p.x > L + 20) { lista[i] = p = nova(false); }
-      var pisca = .55 + .45 * Math.sin(tempo * .0018 * p.f + p.o);
-      var topo = Math.min(1, p.y / (A * .22)), base = Math.min(1, (A - p.y) / (A * .12));
-      var alfa = p.a * pisca * Math.max(0, Math.min(topo, base));
-      if (alfa < .02) continue;
-      ctx.globalAlpha = alfa;
-      var s = p.t * 2;
-      ctx.drawImage(brilho, p.x - s / 2, p.y - s / 2, s, s);
-    }
-    ctx.globalAlpha = 1;
-  }
-  function quadro(t) {
-    if (!visivel || document.hidden) { rodando = false; antes = 0; return; }
-    /* 30 quadros por segundo bastam para fagulha lenta e deixam o giro com a máquina */
-    if (antes && t - antes < 31) { requestAnimationFrame(quadro); return; }
-    var dt = antes ? Math.min(.08, (t - antes) / 1000) : 0; antes = t;
-    pinta(t, dt);
-    requestAnimationFrame(quadro);
-  }
-  function liga() { if (!rodando && !quieto) { rodando = true; requestAnimationFrame(quadro); } }
-  medir();
-  if (quieto) pinta(0, 0);
-  var espera; addEventListener("resize", function () { clearTimeout(espera); espera = setTimeout(function () { medir(); if (quieto) pinta(0, 0); }, 150); });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) liga(); }, { rootMargin: "80px 0px" }).observe(dobra);
-  } else { visivel = true; liga(); }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) liga(); });
 })();
 </script>
 </body>
