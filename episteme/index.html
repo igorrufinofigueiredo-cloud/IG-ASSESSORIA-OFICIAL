@@ -70,6 +70,14 @@ h1,h2{font-family:var(--titulo);font-weight:300;text-transform:uppercase;letter-
 h1{font-size:clamp(2.9rem,11vw,5.2rem);margin-bottom:22px}
 h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 .grad{background:var(--grad-episteme);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Episteme: assinatura rúnica com o I em coluna grega, em degradê dourado */
+.wm{display:inline-block;overflow:visible;stroke:url(#wm-ouro);fill:url(#wm-ouro);stroke-width:9}
+.tela--clara .wm{stroke:url(#wm-ouro-escuro);fill:url(#wm-ouro-escuro)}
+.marca__nome--episteme{background:none;color:inherit}
+.marca__nome--episteme .wm{height:9.2px;width:auto;aspect-ratio:536/115.5;stroke-width:14;vertical-align:baseline;position:relative;top:-.7px}
+.wm-titulo{display:block;line-height:1}
+.wm-titulo .wm{height:.8em;width:auto;aspect-ratio:536/115.5;max-width:100%;stroke-width:8}
+.wm-linha .wm{height:.72em;width:auto;aspect-ratio:536/115.5;stroke-width:10;vertical-align:baseline}
 .lead{font-size:1.02rem;max-width:34em;color:inherit;opacity:.82;margin-bottom:28px}
 .tela--clara .lead{opacity:1;color:#3a3a3a}
 
@@ -186,6 +194,9 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="wm-ouro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="526" y2="40"><stop offset="0" stop-color="#c49a5e"/><stop offset=".3" stop-color="#dfc19a"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".78" stop-color="#dfc19a"/><stop offset="1" stop-color="#c49a5e"/></linearGradient>
+  <linearGradient id="wm-ouro-escuro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="526" y2="40"><stop offset="0" stop-color="#8a6a3e"/><stop offset=".55" stop-color="#c8a46f"/><stop offset="1" stop-color="#8a6a3e"/></linearGradient>
+  <symbol id="wm-episteme" viewBox="-5 -11 536 115.5"><g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2.5"><path d="M0 0V100M0 0H44M0 50L34 42M0 100H44"/><path d="M70 100V0L114 26L70 52"/><path d="M233.5 6L195.5 32L229.5 68L191.5 94"/><path d="M283.5 0V100M259.5 24L283.5 0L307.5 24"/><path d="M333.5 0V100M333.5 0H377.5M333.5 50L367.5 42M333.5 100H377.5"/><path d="M403.5 100V0L427.5 30L451.5 0V100"/><path d="M477.5 0V100M477.5 0H521.5M477.5 50L511.5 42M477.5 100H521.5"/></g><g stroke="none"><rect x="140" y="-4.5" width="30" height="9.5"/><rect x="148" y="7.5" width="14" height="85"/><rect x="140" y="95" width="30" height="9.5"/></g></symbol>
   <symbol id="logo-ig" viewBox="0 0 278 345"><g transform="translate(0,345) scale(0.1,-0.1)" fill="currentColor"><path d="M805 3285 c54 -153 69 -409 31 -544 -9 -35 -21 -98 -26 -140 -5 -42 -19 -98 -31 -126 l-22 -50 -7 51 c-9 62 -29 124 -40 124 -4 0 -11 -18 -15 -39 -14 -82 -133 -249 -297 -416 -104 -106 -132 -158 -149 -277 -18 -128 -17 -129 98 -56 354 226 498 352 575 503 12 22 23 35 25 28 6 -17 -44 -110 -96 -178 -75 -99 -176 -190 -376 -340 -199 -149 -276 -221 -302 -283 -24 -56 -21 -147 7 -207 l24 -50 6 80 c13 153 73 208 281 260 150 37 284 104 407 203 44 36 51 56 10 30 -28 -18 -127 -52 -134 -46 -2 3 19 21 48 40 176 117 326 307 393 499 17 47 15 46 -29 -14 -28 -39 -125 -121 -133 -113 -2 2 7 26 20 53 152 298 70 668 -211 961 -35 37 -60 58 -57 47z M350 790 l0 -640 115 0 115 0 0 640 0 640 -115 0 -115 0 0 -640z M1545 1423 c-224 -26 -369 -65 -506 -134 -332 -167 -461 -432 -336 -693 197 -412 1028 -580 1557 -316 250 125 370 313 370 581 l0 49 -425 0 -425 0 0 -115 0 -115 290 0 c160 0 290 -3 290 -7 0 -53 -159 -177 -290 -226 -453 -169 -1150 23 -1177 323 -34 376 894 569 1384 289 63 -36 55 -40 129 66 l59 87 -25 20 c-151 125 -617 225 -895 191z"/></g></symbol>
   <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></symbol>
 </svg>
@@ -196,11 +207,11 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura ativa" id="t-abertura" aria-labelledby="h-abertura">
   <div class="miolo">
     <div class="topo">
-      <a class="marca" href="/" aria-label="Método Episteme da IG Assessoria"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></a>
+      <a class="marca" href="/" aria-label="Método Episteme da IG Assessoria"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></a>
       <span class="passo">Ficha de interesse</span>
     </div>
     <p class="rotulo rv">Método</p>
-    <h1 id="h-abertura" class="rv"><span class="grad">Episteme</span></h1>
+    <h1 id="h-abertura" class="rv"><span class="wm-titulo"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></h1>
     <p class="lead rv">Antes de falar de preço, a gente entende a sua marca. Responda com sinceridade: no fim, você vê qual módulo ela precisa agora ou se o caminho é o método inteiro.</p>
     <ul class="modulos rv" aria-label="Os quatro módulos do Método Episteme">
       <li><b>Fundamento</b><span>O que a sua marca é, por que existe e no que acredita.</span></li>
@@ -219,7 +230,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura" id="t-idade" aria-labelledby="h-idade">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
       <span class="passo">Antes de tudo</span>
     </div>
     <p class="rotulo rv">Uma condição</p>
@@ -244,7 +255,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura" id="t-menor" aria-labelledby="h-menor">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
     </div>
     <p class="rotulo rv">Obrigado pelo interesse</p>
     <h2 id="h-menor" class="rv">Esta ficha é para maiores de idade</h2>
@@ -260,7 +271,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-dados" aria-labelledby="h-dados">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -306,7 +317,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-marca" aria-labelledby="h-marca">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -328,7 +339,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--clara" id="t-financeiro" aria-labelledby="h-fin">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
       <span class="passo" data-passo></span>
     </div>
     <div class="barra" aria-hidden="true"><i></i></div>
@@ -348,7 +359,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
 <section class="tela tela--escura" id="t-resultado" aria-labelledby="h-res">
   <div class="miolo">
     <div class="topo">
-      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span>
+      <span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span>
       <span class="passo">Seu resultado</span>
     </div>
     <p class="rotulo rv" id="res-rotulo">O seu ponto de partida</p>
@@ -437,7 +448,7 @@ MODULOS.forEach(function(m){
     return '<fieldset class="pergunta" data-campo="'+p.campo+'"><legend>'+esc(p.texto)+'</legend><div class="ops">'+opcoesHTML(p.campo,p.ops)+'</div><p class="erro" role="alert">Marque uma opção.</p></fieldset>';
   }).join("");
   var s = el("section",{"class":"tela tela--clara","id":"t-"+m.id,"aria-labelledby":"h-"+m.id},
-    '<div class="miolo"><div class="topo"><span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme">Episteme</span></span><span class="passo" data-passo></span></div>'+
+    '<div class="miolo"><div class="topo"><span class="marca"><svg aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span class="marca__nome marca__nome--episteme"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span></span><span class="passo" data-passo></span></div>'+
     '<div class="barra" aria-hidden="true"><i></i></div>'+
     '<div class="cartao-mod rv"><p class="rotulo">'+m.rotulo+'</p><h2 id="h-'+m.id+'">'+esc(m.nome)+'</h2><p>'+esc(m.resolve)+'</p></div>'+
     '<div class="rv">'+perg+'</div>'+
@@ -586,7 +597,7 @@ function mostrarResultado(notas, rec, d){
   var h = document.getElementById("h-res"), txt = document.getElementById("res-texto"), rot = document.getElementById("res-rotulo");
   if(rec.tipo === "completo"){
     rot.textContent = "O seu caminho";
-    h.innerHTML = 'O Método <span class="grad">Episteme</span> completo';
+    h.innerHTML = 'O Método <span class="wm-linha"><svg class="wm" viewBox="-5 -11 536 115.5" aria-hidden="true" focusable="false"><use href="#wm-episteme"/></svg><span class="sr">Episteme</span></span> completo';
     txt.textContent = "Três ou mais módulos pedem atenção ao mesmo tempo. Fazer só um deixaria os outros puxando a marca para trás. O Episteme completo trabalha os quatro em sequência, cada um sustentando o próximo.";
   } else if(rec.tipo === "forte"){
     rot.textContent = "O seu próximo passo";
