@@ -35,3 +35,4 @@ Site institucional da IG Assessoria (marca, sites e sistemas), no ar em https://
 - Antes de publicar: revisar alinhamento, sobreposição e textos no celular, e conferir formulário e botões de WhatsApp.
 - Aviso de privacidade (cookies): botão Aceitar em branco; no celular, botões lado a lado; o WhatsApp lateral fica escondido enquanto o aviso está aberto.
 - Publicar só quando Igor pedir.
+- Segurança (dez/2026): CSP por meta e anti-moldura (ig-antiquadro) em todas as páginas; no Episteme e no contrato a moldura só é liberada para o CRM (https://ig-assessoria-crm.netlify.app). Canal de relato em `.well-known/security.txt` (renovar o Expires antes de 01/12/2027). Nada de chave secreta no front: só a chave publicável do Supabase, segurada pelo RLS.

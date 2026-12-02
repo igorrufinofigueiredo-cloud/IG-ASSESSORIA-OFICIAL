@@ -1,0 +1,6 @@
+# Canal para relatar falhas de segurança nos sites e sistemas da IG Assessoria.
+# Relatos são lidos e respondidos. Não teste invasão em dados de clientes.
+Contact: mailto:igorrufinofigueiredo@gmail.com
+Expires: 2027-12-01T03:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://igassessoria.com.br/.well-known/security.txt
