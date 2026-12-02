@@ -26,8 +26,9 @@ Site institucional da IG Assessoria (marca, sites e sistemas), no ar em https://
 - Todos os botões são preto e branco, sólidos (preto em fundo claro, branco em fundo preto), com um reflexo de luz fino que passa de tempos em tempos (bloco ig-v12). Nada de verde nos botões e abrem o WhatsApp +55 83 9872-8515 com mensagem pronta. Exceções: o botão do vídeo final e a aba Episteme levam para a ficha de inscrição do Episteme (https://igassessoria.com.br/episteme/, endereço completo para funcionar também na prévia); o botão do Pauta abre as telas em tela cheia.
 - Todos os títulos das dobras ficam à esquerda e entram da esquerda para a direita, no computador e no celular.
 - Formulário em abas: Marca (pergunta se é só identidade ou marca com site; a opção Episteme leva para a ficha), Site, Sistema e Episteme. Campo isca e tempo mínimo contra robôs.
-- WhatsApp flutuante na lateral: sempre à mostra durante o site; só sai enquanto o aviso de privacidade ou o manual estão abertos.
+- WhatsApp flutuante na lateral: verde, com a mesma luz que passa nos botões; do topo ao rodapé aparece, fica 9 s, some 4,5 s e volta; escondido com o aviso de privacidade ou o manual abertos.
 - Dobra Cases (heros): fundo preto com o mesmo quadriculado do hero (linhas de 1px a cada 30px), em linhas brancas, sem fagulhas; só nessa dobra.
+- Espiral das heros: cards maiores (computador --card clamp(270px, 33vw, 520px), raio 1.02; celular 80vw, raio 0.4).
 - Copy no ângulo Espelho, com tom de desejo (quem lê se reconhece e quer). O título do topo não muda sem Igor pedir.
 - O site não carrega nada de fora (fonte, imagem, biblioteca): tudo continua embutido.
 - Editar só o trecho que muda. Não reescrever o arquivo inteiro.
