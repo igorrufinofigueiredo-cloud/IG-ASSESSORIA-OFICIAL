@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /wp-admin/
 
 # Robôs das inteligências artificiais: acesso liberado
 User-agent: GPTBot
