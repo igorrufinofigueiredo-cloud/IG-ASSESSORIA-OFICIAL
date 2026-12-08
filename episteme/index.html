@@ -535,7 +535,7 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
       <ul class="garantias" aria-label="Como funciona a compra">
         <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Você aprova cada etapa.</b> Nada vira material final sem o seu sim.</p></li>
         <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Nada do que você paga se perde.</b> Quem começa por um módulo e depois fecha o método completo tem o valor já pago descontado.</p></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>O site vem junto.</b> Comprou um módulo ou o método completo, a IG faz o site da sua marca, pensado a partir do que o Episteme descobrir. Um site por cliente.</p></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Site grátis.</b> Comprou um módulo ou o método completo, a IG faz o site da sua marca de graça, pensado a partir do que o Episteme descobrir. Um site por cliente.</p></li>
         <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Um módulo por semana.</b> A cada módulo, uma conversa pelo Google Meet para a marca sair da sua cabeça e ir para o papel.</p></li>
       </ul>
 
@@ -887,7 +887,7 @@ function cartaoCompleto(selo, alt){
       "Quatro PDFs com a cara da sua marca, nas cores e nas letras dela",
       "Posts, carrosséis, stories e e-mails prontos para publicar",
       "Os números para acompanhar cada passo dos 90 dias",
-      "<b>O site da sua marca, feito pela IG:</b> a frente desenhada para ela e a estrutura por trás pronta para funcionar"
+      "<b>Site grátis:</b> o site da sua marca, feito pela IG, com a frente desenhada para ela e a estrutura por trás pronta para funcionar"
     ])+
     '<div class="preco">'+barrasPreco(soma)+
     '<span class="preco__por"><small>por</small><span class="preco__valor">'+brl(COMPLETO.valor)+'</span></span>'+
@@ -904,12 +904,12 @@ function cartaoModulos(ids, selo, alt){
     html += '<h3>'+m.rotulo+': '+esc(m.nome)+'</h3>'+
       '<p class="pacote__sub">'+esc(m.resolve)+'</p>'+
       trilha(ids[0])+
-      itens([esc(a.recebe), "Uma conversa pelo Google Meet com o Igor para fechar o módulo com você", "<b>O site da sua marca, feito pela IG,</b> já vem nesta compra", "Se depois quiser o método completo, o valor deste módulo é descontado"])+
+      itens([esc(a.recebe), "Uma conversa pelo Google Meet com o Igor para fechar o módulo com você", "<b>Site grátis:</b> o site da sua marca, feito pela IG, já vem nesta compra", "Se depois quiser o método completo, o valor deste módulo é descontado"])+
       '<div class="preco"><span class="preco__por"><span class="preco__valor">'+brl(a.valor)+'</span></span><span class="preco__cond">pelo checkout seguro da Kiwify</span></div>'+
       botaoCompra(a.link, a.botao, !alt);
     return html;
   }
-  html += '<h3>Comece pelo que mais pesa</h3><p class="pacote__sub">Cada módulo tem compra própria e qualquer um deles já traz o site da sua marca, feito pela IG. O valor de cada módulo é descontado se você fechar o método completo depois.</p>';
+  html += '<h3>Comece pelo que mais pesa</h3><p class="pacote__sub">Cada módulo tem compra própria e qualquer um deles já traz um site grátis da sua marca, feito pela IG. O valor de cada módulo é descontado se você fechar o método completo depois.</p>';
   ids.forEach(function(id, i){
     var m = modPor(id), a = AVULSO[id];
     html += '<div class="mod-op"><div class="mod-op__topo"><b>'+esc(m.nome)+'</b><span>'+brl(a.valor)+'</span></div><p>'+esc(a.recebe)+'</p>'+
