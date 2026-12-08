@@ -597,7 +597,7 @@ var AVULSO = {
   fundamento:{botao:"Começar Pelo Fundamento", valor:499, link:"https://pay.kiwify.com.br/ZuYT5GS", recebe:"O PDF do Fundamento, com a história, os valores e a frase que resume a sua marca."},
   posicionamento:{botao:"Começar Pelo Posicionamento", valor:799, link:"https://pay.kiwify.com.br/XbGlV3H", recebe:"O PDF do Posicionamento, com o cliente certo, o inimigo da marca e a frase que diz por que escolher você."},
   comunicacao:{botao:"Começar Pela Comunicação", valor:699, link:"https://pay.kiwify.com.br/LVLI2s4", recebe:"O PDF da Comunicação, com cores, letras e jeito de escrever, e os modelos de post, carrossel, stories e e-mail prontos para publicar."},
-  desejo:{botao:"Começar Pelo Desejo", valor:799, link:"https://pay.kiwify.com.br/g1A4YOZ", recebe:"O PDF da Engenharia de Desejo, com o caminho do primeiro contato até a compra, a oferta de entrada e o plano dos próximos 90 dias."}
+  desejo:{botao:"Começar Pelo Desejo", valor:799, link:"https://pay.kiwify.com.br/g1A4YOZ", recebe:"O PDF da Engenharia de Desejo, com o caminho do primeiro contato até a compra, a oferta de entrada e o plano de ação dos 30 dias seguintes."}
 };
 var ORCAMENTO_CURTO = ["Até R$ 500","De R$ 500 a R$ 1.500","Não posso investir agora"];
 
@@ -855,7 +855,7 @@ function trilha(agora){
     var cls = agora ? (m.id === agora ? "agora" : "apagado") : "";
     return '<li class="'+cls+'">'+ic(m.id)+'<span><small>Semana '+(i+1)+'</small><b>'+esc(m.nome)+'</b></span></li>';
   }).join("");
-  if(!agora) t += '<li class="fim">'+ic("plano")+'<span><small>Depois</small><b>O plano dos próximos 90 dias</b></span></li>';
+  if(!agora) t += '<li class="fim">'+ic("plano")+'<span><small>Depois</small><b>O plano de ação dos 30 dias seguintes</b></span></li>';
   return '<ol class="trilha" aria-label="'+(agora ? "Onde este módulo entra no método" : "O método semana a semana")+'">'+t+'</ol>';
 }
 /* Preço em barras: começa do zero, tamanho proporcional ao valor (nada de gráfico enganoso) */
@@ -874,7 +874,7 @@ function capa(id){ var i = MODULOS.map(function(m){return m.id;}).indexOf(id); r
 function etapas(){
   return '<ol class="etapas" aria-label="O método semana a semana">'+MODULOS.map(function(m,i){
     return '<li><img src="'+IMG[m.id]+'" alt="" decoding="async"><span><small>Semana '+(i+1)+'</small><b>'+esc(m.nome)+'</b><em>'+CURTO[m.id]+'</em></span></li>';
-  }).join("")+'<li class="fim"><span class="fim__ic">90<small>DIAS</small></span><span><small>Depois</small><b>O plano dos próximos 90 dias</b><em>Os passos e os números para acompanhar</em></span></li></ol>';
+  }).join("")+'<li class="fim"><span class="fim__ic">30<small>DIAS</small></span><span><small>Depois</small><b>O plano de ação dos 30 dias seguintes</b><em>Aplicação orientada, com os passos e os números para acompanhar</em></span></li></ol>';
 }
 /* Diagnóstico: índice (média real das quatro notas) num arco com o degradê da marca, e as quatro notas ao lado com a imagem de cada módulo */
 function indice(notas){
@@ -914,7 +914,7 @@ function cartaoCompleto(selo, alt){
       "Uma conversa pelo Google Meet a cada módulo, direto com o Igor",
       "Quatro PDFs com a cara da sua marca, nas cores e nas letras dela",
       "Posts, carrosséis, stories e e-mails prontos para publicar",
-      "Os números para acompanhar cada passo dos 90 dias",
+      "O plano de ação dos 30 dias seguintes, com os números para acompanhar cada semana",
       "<b>Site grátis:</b> o site da sua marca, feito pela IG, com a frente desenhada para ela e a estrutura por trás pronta para funcionar"
     ])+
     '<div class="preco">'+barrasPreco(soma)+
