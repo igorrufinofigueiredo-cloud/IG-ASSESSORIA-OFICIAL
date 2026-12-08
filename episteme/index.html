@@ -64,7 +64,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* Fundo grego: estátua e colunas só no fundo, presas na tela; o texto continua centralizado por cima */
 .tela{position:relative;isolation:isolate}
-.tela::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.tela::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .tela--escura::before{background:
   radial-gradient(ellipse 120% 70% at 50% 30%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.82) 55%,rgba(0,0,0,.6) 100%),
   url(fundos/estatua-540.webp) 62% 100%/cover no-repeat}
@@ -308,7 +308,16 @@ h2{font-size:clamp(2.1rem,8vw,3.4rem);margin-bottom:16px}
   .ops--grade{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:360px){.ops--grade{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+/* imagens dos módulos flutuando, cada uma no seu tempo */
+@keyframes ep-flutua{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+@keyframes ep-deriva{0%,100%{transform:scale(1.1) translate3d(0,0,0)}50%{transform:scale(1.1) translate3d(0,-3.5%,0)}}
+.faixa img,.capa img{animation:ep-deriva 9s ease-in-out infinite;will-change:transform}
+.faixa figure:nth-child(2) img{animation-delay:-2.2s}.faixa figure:nth-child(3) img{animation-delay:-4.5s}.faixa figure:nth-child(4) img{animation-delay:-6.7s}
+.etapas img,.indice__lista img{animation:ep-flutua 5.5s ease-in-out infinite;box-shadow:0 10px 22px -10px rgba(0,0,0,.9);will-change:transform}
+.etapas li:nth-child(2) img,.indice__lista li:nth-child(2) img{animation-delay:-1.4s}
+.etapas li:nth-child(3) img,.indice__lista li:nth-child(3) img{animation-delay:-2.8s}
+.etapas li:nth-child(4) img,.indice__lista li:nth-child(4) img{animation-delay:-4.1s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}.faixa img,.capa img,.etapas img,.indice__lista img{animation:none}.faixa img{transform:scale(1.04)}}
 </style>
 <script type="application/ld+json">
 {
