@@ -6,7 +6,7 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 
 - 4860 linhas. 2602 KB. cerca de 666.117 tokens se lido inteiro
 - 30 linhas pesadas somam 2402 KB: NUNCA ler essas linhas
-- assinatura do arquivo: b9190893fe (se mudar, rodar o mapa de novo)
+- assinatura do arquivo: 4b14018bf2 (se mudar, rodar o mapa de novo)
 
 ### Linhas proibidas (pular na leitura)
 - L291: arquivo embutido (font/woff2), 62 KB
