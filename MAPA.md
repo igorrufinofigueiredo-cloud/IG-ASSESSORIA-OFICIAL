@@ -4,9 +4,9 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 
 ## index.html
 
-- 4862 linhas. 2602 KB. cerca de 666.170 tokens se lido inteiro
+- 4862 linhas. 2602 KB. cerca de 666.248 tokens se lido inteiro
 - 30 linhas pesadas somam 2402 KB: NUNCA ler essas linhas
-- assinatura do arquivo: 667ee0c548 (se mudar, rodar o mapa de novo)
+- assinatura do arquivo: e6b52f95d0 (se mudar, rodar o mapa de novo)
 
 ### Linhas proibidas (pular na leitura)
 - L291: arquivo embutido (font/woff2), 62 KB
