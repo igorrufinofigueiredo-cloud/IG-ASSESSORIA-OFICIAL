@@ -2845,8 +2845,10 @@ html.mb-aberto .wa-lado { display: none; }
 .moenda__tela { position: relative; overflow: hidden; background: #F3EEE6; }
 .moenda__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #F3EEE6; opacity: 0; transition: opacity .6s ease; }
 .moenda__tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; pointer-events: none; }
-.moenda__tela--note { background: #F3EEE6 url("moenda/capa-desktop.webp") center / cover no-repeat; }
-.moenda__tela--cel { background: #F3EEE6 url("moenda/capa-celular.webp") center / cover no-repeat; }
+#moenda .moenda__tela--note { background: #F3EEE6 url("moenda/capa-desktop.webp") center / cover no-repeat; }
+#entrelinhas .moenda__tela { background: #1C1714; }
+#entrelinhas + #moenda { margin-top: 0; padding-top: 0; }
+#moenda .moenda__tela--cel { background: #F3EEE6 url("moenda/capa-celular.webp") center / cover no-repeat; }
 /* notebook */
 .moenda__note { width: min(100%, 980px); }
 .moenda__note-tampa { padding: 1.6% 1.6% 2.2%; background: #0E0E0E; border-radius: 18px 18px 8px 8px; box-shadow: 0 0 0 1px #2a2a2a inset, 0 40px 80px -40px rgba(0,0,0,.35); }
@@ -3157,9 +3159,35 @@ html.mb-aberto .wa-lado { display: none; }
   <section class="section-dark cases-block" id="cases">
     <header class="cases-block__header">
       <h2 class="reveal-up">O CONCEITO, APLICADO.</h2>
-      <p class="cases-block__intro reveal-up">Antes de confiar, você quer ver o trabalho. Estes projetos foram criados pela IG para mostrar o método aplicado do começo ao fim: um site e três marcas.</p>
+      <p class="cases-block__intro reveal-up">Antes de confiar, você quer ver o trabalho. Estes projetos foram criados pela IG para mostrar o método aplicado do começo ao fim: dois sites e três marcas.</p>
     </header>
 
+    <div class="moenda" id="entrelinhas">
+      <div class="moenda__dentro">
+        <header class="moenda__cab reveal-up">
+          <span class="moenda__selo">Case Entrelinhas</span>
+          <h3 class="moenda__frase"><span>Um site de psicanálise</span> que acolhe antes da primeira sessão.</h3>
+        </header>
+        <div class="moenda__palco" data-moenda-palco>
+          <figure class="moenda__note">
+            <div class="moenda__note-tampa"><div class="moenda__tela moenda__tela--note"><video src="cases/entrelinhas/tela-desktop.mp4" poster="cases/entrelinhas/capa-desktop.webp" width="1440" height="900" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Site da Entrelinhas rolando na versão para computador" data-moenda-video></video></div></div>
+            <div class="moenda__note-base" aria-hidden="true"></div>
+            <figcaption>Versão desktop</figcaption>
+          </figure>
+          <figure class="moenda__cel">
+            <div class="moenda__cel-corpo"><span class="moenda__ilha" aria-hidden="true"></span><div class="moenda__tela moenda__tela--cel"><video src="cases/entrelinhas/tela-celular.mp4" poster="cases/entrelinhas/capa-celular.webp" width="780" height="1688" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Site da Entrelinhas rolando na versão para celular" data-moenda-video></video></div></div>
+            <figcaption>Versão mobile</figcaption>
+          </figure>
+        </div>
+        <div class="moenda__pe reveal-up">
+          <p>Projeto autoral da IG para uma psicanalista clínica.</p>
+          <div class="moenda__botoes">
+            <a class="button button--offer" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20o%20case%20da%20Entrelinhas%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20consult%C3%B3rio." target="_blank" rel="noopener" data-cta>Conversar Sobre o Meu Site</a>
+            <a class="moenda__abrir" href="entrelinhas/" target="_blank" rel="noopener">Abrir o site da Entrelinhas</a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="moenda" id="moenda">
       <div class="moenda__dentro">
         <header class="moenda__cab reveal-up">
@@ -3187,10 +3215,9 @@ html.mb-aberto .wa-lado { display: none; }
       </div>
     </div>
     <script>
-    /* Moenda: gravação do site de verdade (computador e celular) tocando nas telas só quando a faixa aparece */
+    /* Cases de site (Entrelinhas e Moenda): gravação do site de verdade (computador e celular) tocando nas telas só quando a faixa aparece */
     (function () {
-      var palco = document.querySelector("[data-moenda-palco]");
-      if (!palco) return;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-moenda-palco]"), function (palco) {
       var vids = Array.prototype.slice.call(palco.querySelectorAll("[data-moenda-video]"));
       function tocar() { vids.forEach(function (v) { if (v.preload !== "auto") v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
       function parar() { vids.forEach(function (v) { v.pause(); }); }
@@ -3198,6 +3225,7 @@ html.mb-aberto .wa-lado { display: none; }
       document.addEventListener("visibilitychange", function () { if (document.hidden) parar(); else if (naTela) tocar(); });
       if (!("IntersectionObserver" in window)) { naTela = true; tocar(); return; }
       new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) tocar(); else parar(); }, { rootMargin: "200px 0px", threshold: 0 }).observe(palco);
+      });
     })();
     </script>
   </section>

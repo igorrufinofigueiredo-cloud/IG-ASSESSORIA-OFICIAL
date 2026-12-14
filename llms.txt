@@ -31,6 +31,7 @@ Profissionais liberais e pequenos negócios que já são bons no que fazem, mas 
 
 Projetos autorais da IG, criados para mostrar o método aplicado:
 
+- Entrelinhas: site de uma psicanalista clínica, com versão para computador e para celular
 - Moenda: site de uma cafeteria que torra o próprio café, com versão para computador e para celular
 - Prumo: marca para clínica de fisioterapia, com manual de 10 seções
 - Folha & Verso: marca para livraria, com manual de 18 páginas
