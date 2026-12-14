@@ -3660,6 +3660,23 @@ html.mb-aberto .wa-lado { display: none; }
     revealTargets.forEach(revealElement);
   }
 
+  /* reforço: nada fica escondido se o observador falhar (moldura, navegador do app, rolagem por script) */
+  (function () {
+    var pendentes = function () { return revealTargets.filter(function (el) { return !el.classList.contains("is-visible"); }); };
+    function conferir() {
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      pendentes().forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < h * 0.92 && r.bottom > 0) revealElement(el);
+      });
+    }
+    window.addEventListener("scroll", conferir, { passive: true });
+    window.addEventListener("resize", conferir);
+    window.addEventListener("load", conferir);
+    var voltas = 0, t = setInterval(function () { conferir(); if (++voltas > 40 || !pendentes().length) clearInterval(t); }, 500);
+    if (window.self !== window.top) document.querySelectorAll(".about-block .reveal-media").forEach(revealElement);
+  })();
+
   /* ============ HERO VIDEO AUTOPLAY RESILIENCE ============ */
   var heroVideos = Array.prototype.slice.call(document.querySelectorAll(".hero__video"));
 
