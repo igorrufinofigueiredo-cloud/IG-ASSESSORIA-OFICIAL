@@ -7,6 +7,14 @@
 <script>/* Demonstração dentro do site da IG: sem rolagem suave própria (quem rola é a IG) e sem sair da tela */
 if(window.self!==window.top){window.__semLenis=true;document.documentElement.classList.add("em-moldura");
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h.charAt(0)!=="#"){e.preventDefault();}},true);}
+else{document.addEventListener("DOMContentLoaded",function(){
+  var st=document.createElement("style");
+  st.textContent=".ig-demo{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:rgba(11,11,11,.92);color:#f3f3f1;font:500 13px/1.3 'Inter Tight',system-ui,sans-serif;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ig-demo a{flex:none;padding:8px 14px;border-radius:999px;background:#f3f3f1;color:#0b0b0b;text-decoration:none;font-weight:600}.ig-demo span{white-space:nowrap}.ig-demo .c{display:none}@media(max-width:560px){.ig-demo{font-size:12px;gap:10px;padding-left:14px;bottom:calc(58px + env(safe-area-inset-bottom))}.ig-demo .l{display:none}.ig-demo .c{display:inline}}";
+  document.head.appendChild(st);
+  var b=document.createElement("div");b.className="ig-demo";b.setAttribute("role","note");
+  b.innerHTML='<span class="l">Site demonstrativo criado pela IG Assessoria</span><span class="c">Site demonstrativo da IG</span><a href="/">Voltar para a IG</a>';
+  document.body.appendChild(b);
+});}
 </script>
 <title>Moenda | Torra e café em João Pessoa</title>
 <meta name="description" content="Moenda, torrefação e café em João Pessoa. Grão torrado em lote pequeno e moído na sua frente.">
@@ -761,12 +769,12 @@ catch(e){document.documentElement.classList.add("sem-abertura")}
 <script>
 document.addEventListener("DOMContentLoaded",function(){
   /* Ação única: troque o número quando houver cliente real */
-  var WHATSAPP="5583900000000";
+  var WHATSAPP="558398728515"; /* demonstração: todo botão de contato chega na IG Assessoria */
   var link="https://wa.me/"+WHATSAPP+"?text=";
-  document.getElementById("acao").href=link+encodeURIComponent("Olá! Quero reservar uma mesa na Moenda.");
-  document.querySelectorAll(".zap").forEach(function(z){z.href=link+encodeURIComponent("Olá! Vim pelo site da Moenda.");});
+  document.getElementById("acao").href=link+encodeURIComponent("Olá, Igor. Vi o site da Moenda e quero um site assim para o meu negócio.");
+  document.querySelectorAll(".zap").forEach(function(z){z.href=link+encodeURIComponent("Olá, Igor. Vi o site da Moenda e quero um site assim para o meu negócio.");});
   document.querySelectorAll(".produto").forEach(function(p){
-    p.querySelector(".pedir").href=link+encodeURIComponent("Olá! Quero pedir: "+p.querySelector("h3").textContent+" da Moenda.");
+    p.querySelector(".pedir").href=link+encodeURIComponent("Olá, Igor. Vi o site da Moenda e quero um site assim para o meu negócio.");
   });
 
   var reduz=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
