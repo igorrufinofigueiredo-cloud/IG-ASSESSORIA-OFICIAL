@@ -4,9 +4,9 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 
 ## index.html
 
-- 4726 linhas. 2377 KB. cerca de 608.658 tokens se lido inteiro
+- 4748 linhas. 2379 KB. cerca de 609.025 tokens se lido inteiro
 - 25 linhas pesadas somam 2185 KB: NUNCA ler essas linhas
-- assinatura do arquivo: 135352dbd4 (se mudar, rodar o mapa de novo)
+- assinatura do arquivo: 8563361552 (se mudar, rodar o mapa de novo)
 
 ### Linhas proibidas (pular na leitura)
 - L266: arquivo embutido (font/woff2), 62 KB
@@ -64,8 +64,8 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 - L4341-4409: <script>
 - L4412-4439: <style id="ig-consentimento-css">
 - L4440-4552: <script id="ig-consentimento" data-projeto="ig-assessoria-site">
-- L4553-4553: <script id="ig-contador">
-- L4554-4723: <script id="ig-v12-js">
+- L4553-4575: <script id="ig-contador">
+- L4576-4745: <script id="ig-v12-js">
 
 ### Secoes do HTML
 - L36-49: -- Open Graph / redes sociais
@@ -308,26 +308,35 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 - L4543-4544: iniciar()
 - L4545-4549: evento click
 - L4550-4552: evento DOMContentLoaded
-- L4575-4596: liga()
-- L4597-4601: consentimentoAberto()
-- L4602-4607: ciclo()
-- L4608: evento mouseenter
-- L4609: evento mouseleave
-- L4610-4628: evento focus
-- L4629-4641: medir()
-- L4642-4675: desenha()
-- L4676-4684: quadro()
-- L4685-4686: liga2()
-- L4687-4692: evento pointerdown
-- L4693-4700: evento pointermove
-- L4701-4706: solta()
-- L4707: evento pointerup
-- L4708: evento pointercancel
-- L4709: evento lostpointercapture
-- L4710-4715: evento keydown
-- L4716: evento resize
-- L4717-4720: evento load
-- L4721-4723: evento visibilitychange
+- L4558: pode()
+- L4559: enviar()
+- L4560: m()
+- L4561-4562: ligar()
+- L4563-4569: sinal()
+- L4570: evento ig
+- L4571: evento click
+- L4572: evento submit
+- L4573-4575: evento DOMContentLoaded
+- L4597-4618: liga()
+- L4619-4623: consentimentoAberto()
+- L4624-4629: ciclo()
+- L4630: evento mouseenter
+- L4631: evento mouseleave
+- L4632-4650: evento focus
+- L4651-4663: medir()
+- L4664-4697: desenha()
+- L4698-4706: quadro()
+- L4707-4708: liga2()
+- L4709-4714: evento pointerdown
+- L4715-4722: evento pointermove
+- L4723-4728: solta()
+- L4729: evento pointerup
+- L4730: evento pointercancel
+- L4731: evento lostpointercapture
+- L4732-4737: evento keydown
+- L4738: evento resize
+- L4739-4742: evento load
+- L4743-4745: evento visibilitychange
 
 ## contrato/index.html
 

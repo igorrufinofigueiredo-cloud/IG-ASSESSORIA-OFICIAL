@@ -4550,7 +4550,29 @@ label.igc__item{cursor:pointer}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 </script>
-<script id="ig-contador">(function(){var P="ig-assessoria-site",U="https://mkgmvupvmadvrtoqrycz.supabase.co/rest/v1/metricas_eventos",K="sb_publishable_hlqLSgv8iO0Uw-uUYuObtg_9Gc11s2a",s="x",ligado=false,iniciado=false;var a=navigator.userAgent,d=/iPad|Tablet/i.test(a)?"tablet":/Mobi|Android/i.test(a)?"celular":"computador";function pode(){var c=window.igConsent&&window.igConsent.get();return !!(c&&c.medicao)}function m(t,c){if(!ligado||!pode())return;try{var o="direto";try{if(document.referrer)o=new URL(document.referrer).hostname}catch(e){}fetch(U,{method:"POST",keepalive:true,headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({projeto:P,tipo:t,caminho:String(c||location.pathname).slice(0,200),origem:o.slice(0,120),sessao:s,dispositivo:d})}).catch(function(){})}catch(e){}}function ligar(){if(!pode())return;ligado=true;try{s=sessionStorage.getItem("igm_s")||Math.random().toString(36).slice(2,12);sessionStorage.setItem("igm_s",s)}catch(e){}if(!iniciado){iniciado=true;m("visita")}}document.addEventListener("ig:consentimento",function(e){if(e.detail&&e.detail.medicao)ligar();else ligado=false});document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("a,button");if(!x)return;var h=x.getAttribute("href")||"";if(/wa\.me|whatsapp/i.test(h))m("whatsapp",h);else if(x.hasAttribute("data-cta"))m("cta")},true);document.addEventListener("submit",function(){m("formulario")},true);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ligar);else ligar()})();</script>
+<script id="ig-contador">/* Contador de visitas da IG: só conta quem aceitou a medição E mostrou ser gente (toque, clique, tecla, roda do mouse ou movimento real do mouse). Robô conhecido não conta. */
+(function(){
+  var P="ig-assessoria-site",U="https://mkgmvupvmadvrtoqrycz.supabase.co/rest/v1/metricas_eventos",K="sb_publishable_hlqLSgv8iO0Uw-uUYuObtg_9Gc11s2a",s="x",ligado=false,iniciado=false,humano=false,inicio=Date.now(),fila=[];
+  var a=navigator.userAgent||"",d=/iPad|Tablet/i.test(a)?"tablet":/Mobi|Android/i.test(a)?"celular":"computador";
+  var robo=!!navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|preview|facebookexternalhit|meta-externalagent|whatsapp|telegram|discord|skype|python|curl|wget|httpclient|okhttp|java\/|go-http|axios|node-fetch|phantom|selenium|puppeteer|playwright|scrapy|semrush|ahrefs|mj12|dotbot|petal|yandex|baidu|bytespider|gptbot|claude|perplexity|ccbot/i.test(a)||!navigator.languages||navigator.languages.length===0||(screen&&(screen.width===0||screen.height===0));
+  function pode(){var c=window.igConsent&&window.igConsent.get();return !!(c&&c.medicao)}
+  function enviar(t,c){try{var o="direto";try{if(document.referrer)o=new URL(document.referrer).hostname}catch(e){}fetch(U,{method:"POST",keepalive:true,headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({projeto:P,tipo:t,caminho:String(c||location.pathname).slice(0,200),origem:o.slice(0,120),sessao:s,dispositivo:d})}).catch(function(){})}catch(e){}}
+  function m(t,c){if(robo||!ligado||!pode())return;if(!humano){fila.push([t,c]);return}enviar(t,c)}
+  function ligar(){if(!pode())return;ligado=true;try{s=sessionStorage.getItem("igm_s")||Math.random().toString(36).slice(2,12);sessionStorage.setItem("igm_s",s)}catch(e){}if(!iniciado){iniciado=true;m("visita")}}
+  var mx=null,my=null,dist=0,evs=["pointerdown","touchstart","keydown","wheel","mousemove"];
+  function sinal(e){
+    if(humano||robo||!e||e.isTrusted===false)return;
+    if(e.type==="mousemove"){if(mx!==null)dist+=Math.abs(e.clientX-mx)+Math.abs(e.clientY-my);mx=e.clientX;my=e.clientY;if(dist<40)return}
+    var esperar=Math.max(0,1200-(Date.now()-inicio));
+    setTimeout(function(){if(humano)return;humano=true;evs.forEach(function(n){removeEventListener(n,sinal,true)});var f=fila;fila=[];f.forEach(function(x){enviar(x[0],x[1])})},esperar);
+  }
+  if(!robo)evs.forEach(function(n){addEventListener(n,sinal,{capture:true,passive:true})});
+  document.addEventListener("ig:consentimento",function(e){if(e.detail&&e.detail.medicao)ligar();else{ligado=false;fila=[]}});
+  document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("a,button");if(!x)return;var h=x.getAttribute("href")||"";if(/wa\.me|whatsapp/i.test(h))m("whatsapp",h);else if(x.hasAttribute("data-cta"))m("cta")},true);
+  document.addEventListener("submit",function(){m("formulario")},true);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ligar);else ligar();
+})();
+</script>
 <script id="ig-v12-js">
 /* ============ v12: títulos entram da direita e espiral de cases ============ */
 (function () {
