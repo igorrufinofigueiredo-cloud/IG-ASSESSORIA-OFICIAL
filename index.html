@@ -8,7 +8,7 @@
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){var ok=window.self===window.top;if(!ok){try{var a=window.location.ancestorOrigins,p=[];if(a&&a.length&&p.length){ok=true;for(var i=0;i<a.length;i++){if(p.indexOf(a[i])<0){ok=false;break;}}}}catch(e){}}if(ok){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q);}else{try{window.top.location=window.self.location.href;}catch(e){}}})();</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; connect-src 'self' https://mkgmvupvmadvrtoqrycz.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; connect-src 'self' https://mkgmvupvmadvrtoqrycz.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* impede que o site seja exibido dentro de outra página (golpe) */
@@ -2844,7 +2844,7 @@ html.mb-aberto .wa-lado { display: none; }
 .moenda figcaption { margin-top: 14px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8A8A86; }
 .moenda__tela { position: relative; overflow: hidden; background: #F3EEE6; }
 .moenda__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #F3EEE6; opacity: 0; transition: opacity .6s ease; }
-.moenda__tela iframe.pronto { opacity: 1; }
+.moenda__tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; pointer-events: none; }
 .moenda__tela--note { background: #F3EEE6 url("moenda/capa-desktop.webp") center / cover no-repeat; }
 .moenda__tela--cel { background: #F3EEE6 url("moenda/capa-celular.webp") center / cover no-repeat; }
 /* notebook */
@@ -3168,12 +3168,12 @@ html.mb-aberto .wa-lado { display: none; }
         </header>
         <div class="moenda__palco" data-moenda-palco>
           <figure class="moenda__note">
-            <div class="moenda__note-tampa"><div class="moenda__tela moenda__tela--note"><iframe src="moenda/" title="Site da Moenda na versão para computador" loading="lazy" tabindex="-1" data-w="1440" data-h="900"></iframe></div></div>
+            <div class="moenda__note-tampa"><div class="moenda__tela moenda__tela--note"><video src="cases/moenda/tela-desktop.mp4" poster="moenda/capa-desktop.webp" width="1440" height="900" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Site da Moenda rolando na versão para computador" data-moenda-video></video></div></div>
             <div class="moenda__note-base" aria-hidden="true"></div>
             <figcaption>Versão desktop</figcaption>
           </figure>
           <figure class="moenda__cel">
-            <div class="moenda__cel-corpo"><span class="moenda__ilha" aria-hidden="true"></span><div class="moenda__tela moenda__tela--cel"><iframe src="moenda/" title="Site da Moenda na versão para celular" loading="lazy" tabindex="-1" data-w="390" data-h="844"></iframe></div></div>
+            <div class="moenda__cel-corpo"><span class="moenda__ilha" aria-hidden="true"></span><div class="moenda__tela moenda__tela--cel"><video src="cases/moenda/tela-celular.mp4" poster="moenda/capa-celular.webp" width="780" height="1688" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Site da Moenda rolando na versão para celular" data-moenda-video></video></div></div>
             <figcaption>Versão mobile</figcaption>
           </figure>
         </div>
@@ -3187,59 +3187,17 @@ html.mb-aberto .wa-lado { display: none; }
       </div>
     </div>
     <script>
-    /* Moenda: o site de verdade dentro do notebook e do celular, rolando sozinho quando a faixa aparece na tela */
+    /* Moenda: gravação do site de verdade (computador e celular) tocando nas telas só quando a faixa aparece */
     (function () {
       var palco = document.querySelector("[data-moenda-palco]");
       if (!palco) return;
-      var telas = Array.prototype.map.call(palco.querySelectorAll("iframe"), function (f) {
-        return { f: f, w: +f.getAttribute("data-w"), h: +f.getAttribute("data-h"), y: 0, fase: "pausa", ate: 0, volta: null };
-      });
-      /* a capa aparece primeiro; o site entra por cima quando carrega. Se o navegador bloquear o site na moldura, fica a capa */
-      telas.forEach(function (t) {
-        function conferir() {
-          var ok = false;
-          try { var d = t.f.contentDocument; ok = !!(d && d.body && d.body.childElementCount); } catch (e) { ok = false; }
-          if (ok) t.f.classList.add("pronto"); else t.f.style.display = "none";
-        }
-        t.f.addEventListener("load", conferir);
-        try { if (t.f.contentDocument && t.f.contentDocument.readyState === "complete" && t.f.contentDocument.body && t.f.contentDocument.body.childElementCount) t.f.classList.add("pronto"); } catch (e) {}
-      });
-      function encaixar() {
-        telas.forEach(function (t) {
-          var caixa = t.f.parentNode, esc = caixa.clientWidth / t.w;
-          t.f.style.width = t.w + "px"; t.f.style.height = t.h + "px";
-          t.f.style.transform = "scale(" + esc + ")";
-        });
-      }
-      encaixar();
-      if ("ResizeObserver" in window) new ResizeObserver(encaixar).observe(palco); else addEventListener("resize", encaixar);
-      var visivel = false, ultimo = 0;
-      function doc(t) { try { return t.f.contentDocument && t.f.contentDocument.scrollingElement; } catch (e) { return null; } }
-      function passo(agora) {
-        if (!visivel) { ultimo = 0; return; }
-        var dt = ultimo ? Math.min(64, agora - ultimo) : 16; ultimo = agora;
-        telas.forEach(function (t) {
-          var d = doc(t); if (!d) return;
-          var max = d.scrollHeight - t.h; if (max <= 0) return;
-          if (t.fase === "pausa") { if (agora > t.ate) t.fase = "desce"; }
-          else if (t.fase === "desce") {
-            t.y = Math.min(max, t.y + dt * Math.max(0.12, max / 38000)); /* a página inteira em cerca de 38 s, como no Reels */
-            if (t.y >= max) { t.fase = "fim"; t.ate = agora + 1800; }
-          } else if (t.fase === "fim") { if (agora > t.ate) { t.fase = "volta"; t.volta = { de: t.y, ini: agora }; } }
-          else if (t.fase === "volta") {
-            var k = Math.min(1, (agora - t.volta.ini) / 1400), e = 1 - Math.pow(1 - k, 3);
-            t.y = t.volta.de * (1 - e);
-            if (k >= 1) { t.y = 0; t.fase = "pausa"; t.ate = agora + 1400; }
-          }
-          d.scrollTop = t.y;
-        });
-        requestAnimationFrame(passo);
-      }
-      function ligar(v) { var antes = visivel; visivel = v && !document.hidden; if (visivel && !antes) requestAnimationFrame(passo); }
-      document.addEventListener("visibilitychange", function () { ligar(palcoNaTela); });
-      var palcoNaTela = false;
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { palcoNaTela = es[0].isIntersecting; ligar(palcoNaTela); }, { threshold: 0.15 }).observe(palco);
-      else { palcoNaTela = true; ligar(true); }
+      var vids = Array.prototype.slice.call(palco.querySelectorAll("[data-moenda-video]"));
+      function tocar() { vids.forEach(function (v) { if (v.preload !== "auto") v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+      function parar() { vids.forEach(function (v) { v.pause(); }); }
+      var naTela = false;
+      document.addEventListener("visibilitychange", function () { if (document.hidden) parar(); else if (naTela) tocar(); });
+      if (!("IntersectionObserver" in window)) { naTela = true; tocar(); return; }
+      new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) tocar(); else parar(); }, { rootMargin: "200px 0px", threshold: 0 }).observe(palco);
     })();
     </script>
   </section>
