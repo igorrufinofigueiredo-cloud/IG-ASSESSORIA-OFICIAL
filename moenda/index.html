@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* efeitos sempre ativos, mesmo com "reduzir movimento" no aparelho (padrão da IG) */(function(){var m=window.matchMedia;if(!m)return;window.matchMedia=function(q){return m.call(window,/prefers-reduced-motion:\s*reduce/.test(String(q))?"not all":q);};})();</script>
 <meta name="robots" content="noindex, nofollow">
 <script>/* Demonstração dentro do site da IG: sem rolagem suave própria (quem rola é a IG) e sem sair da tela */
 if(window.self!==window.top){window.__semLenis=true;document.documentElement.classList.add("em-moldura");
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h.charAt(0)!=="#"){e.preventDefault();}},true);}
 else{document.addEventListener("DOMContentLoaded",function(){
   var st=document.createElement("style");
-  st.textContent=".ig-demo{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:rgba(11,11,11,.92);color:#f3f3f1;font:500 13px/1.3 'Inter Tight',system-ui,sans-serif;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ig-demo a{flex:none;padding:8px 14px;border-radius:999px;background:#f3f3f1;color:#0b0b0b;text-decoration:none;font-weight:600}.ig-demo span{white-space:nowrap}.ig-demo .c{display:none}@media(max-width:560px){.ig-demo{font-size:12px;gap:10px;padding-left:14px;bottom:calc(58px + env(safe-area-inset-bottom))}.ig-demo .l{display:none}.ig-demo .c{display:inline}}";
+  st.textContent=".ig-demo{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:rgba(11,11,11,.92);color:#f3f3f1;font:500 13px/1.3 'Inter Tight',system-ui,sans-serif;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ig-demo a{flex:none;padding:8px 14px;border-radius:999px;background:#f3f3f1;color:#0b0b0b;text-decoration:none;font-weight:600}.ig-demo{transition:opacity .35s ease,transform .35s ease}.ig-demo.oculta{opacity:0;pointer-events:none;transform:translate(-50%,12px)}.ig-demo span{white-space:nowrap}.ig-demo .c{display:none}@media(max-width:560px){.ig-demo{font-size:12px;gap:10px;padding-left:14px;bottom:calc(58px + env(safe-area-inset-bottom))}.ig-demo .l{display:none}.ig-demo .c{display:inline}}";
   document.head.appendChild(st);
   var b=document.createElement("div");b.className="ig-demo";b.setAttribute("role","note");
   b.innerHTML='<span class="l">Site demonstrativo criado pela IG Assessoria</span><span class="c">Site demonstrativo da IG</span><a href="/">Voltar para a IG</a>';
   document.body.appendChild(b);
+  /* no rodapé a faixa sai, para não cobrir os links de lá */
+  var rod=document.querySelector("footer");
+  if(rod&&"IntersectionObserver" in window)new IntersectionObserver(function(es){b.classList.toggle("oculta",es[0].isIntersecting)},{threshold:0}).observe(rod);
 });}
 </script>
 <title>Moenda | Torra e café em João Pessoa</title>
@@ -449,7 +453,7 @@ body.ficha-aberta .ficha-fundo{opacity:1;pointer-events:auto}
   .rod-marca{grid-column:1 / -1}
   .rod-base{flex-direction:column;gap:14px}
 }
-@media (prefers-reduced-motion:reduce){
+@media print and (prefers-reduced-motion:reduce){
   .hero .nome{animation:none;clip-path:none}
   .hero .linha2,.hero .sub,.hero .sub + .rot{animation:none;opacity:1}
   .frase .p{opacity:1}

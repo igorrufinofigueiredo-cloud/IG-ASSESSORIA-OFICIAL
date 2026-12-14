@@ -2843,7 +2843,10 @@ html.mb-aberto .wa-lado { display: none; }
 .moenda figure { margin: 0; }
 .moenda figcaption { margin-top: 14px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8A8A86; }
 .moenda__tela { position: relative; overflow: hidden; background: #F3EEE6; }
-.moenda__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #F3EEE6; }
+.moenda__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #F3EEE6; opacity: 0; transition: opacity .6s ease; }
+.moenda__tela iframe.pronto { opacity: 1; }
+.moenda__tela--note { background: #F3EEE6 url("moenda/capa-desktop.webp") center / cover no-repeat; }
+.moenda__tela--cel { background: #F3EEE6 url("moenda/capa-celular.webp") center / cover no-repeat; }
 /* notebook */
 .moenda__note { width: min(100%, 980px); }
 .moenda__note-tampa { padding: 1.6% 1.6% 2.2%; background: #0E0E0E; border-radius: 18px 18px 8px 8px; box-shadow: 0 0 0 1px #2a2a2a inset, 0 40px 80px -40px rgba(0,0,0,.35); }
@@ -3190,6 +3193,16 @@ html.mb-aberto .wa-lado { display: none; }
       if (!palco) return;
       var telas = Array.prototype.map.call(palco.querySelectorAll("iframe"), function (f) {
         return { f: f, w: +f.getAttribute("data-w"), h: +f.getAttribute("data-h"), y: 0, fase: "pausa", ate: 0, volta: null };
+      });
+      /* a capa aparece primeiro; o site entra por cima quando carrega. Se o navegador bloquear o site na moldura, fica a capa */
+      telas.forEach(function (t) {
+        function conferir() {
+          var ok = false;
+          try { var d = t.f.contentDocument; ok = !!(d && d.body && d.body.childElementCount); } catch (e) { ok = false; }
+          if (ok) t.f.classList.add("pronto"); else t.f.style.display = "none";
+        }
+        t.f.addEventListener("load", conferir);
+        try { if (t.f.contentDocument && t.f.contentDocument.readyState === "complete" && t.f.contentDocument.body && t.f.contentDocument.body.childElementCount) t.f.classList.add("pronto"); } catch (e) {}
       });
       function encaixar() {
         telas.forEach(function (t) {
