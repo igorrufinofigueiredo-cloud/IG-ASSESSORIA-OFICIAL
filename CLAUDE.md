@@ -1,6 +1,6 @@
 # Site oficial da IG Assessoria
 
-Site institucional da IG Assessoria (marca, sites e sistemas), no ar em https://igassessoria.com.br pelo GitHub Pages deste repositório.
+Site institucional da IG Assessoria (duas frentes desde 14/dez/2026: sites e construção de marca), no ar em https://igassessoria.com.br pelo GitHub Pages deste repositório.
 
 ## Como ler este projeto sem gastar crédito
 
@@ -16,21 +16,23 @@ Site institucional da IG Assessoria (marca, sites e sistemas), no ar em https://
 
 - `index.html`: o site inteiro num arquivo só (texto, CSS, JS, imagens, fonte e vídeos embutidos)
 - `contrato/index.html` e `contrato/privacidade.html`: contrato assinável e política de privacidade
-- `cases/`: imagens dos cases (Folha & Verso, Pauta, Prumo) em webp, com versão de 900 px. No Pauta: telas do case (inicio.webp etc.) e telas em tela cheia (01-d/01-m até 08)
+- `cases/`: imagens dos cases (Folha & Verso, Prumo) em webp, com versão de 900 px. `cases/moenda/`: vídeo original do site da Moenda (moenda.mp4, sem recompressão) e capa.webp. `cases/pauta/` fica guardado no repositório, mas não aparece mais no site
 - `404.html`, `robots.txt`, `sitemap.xml`, `CNAME` (domínio igassessoria.com.br)
 - `ferramentas/mapa.py`: gera o `MAPA.md`
 
 ## Regras do projeto
 
 - Visual editorial monocromático da IG; nada de travessão nem texto com cara de IA.
-- Todos os botões são preto e branco, sólidos (preto em fundo claro, branco em fundo preto), com um reflexo de luz fino que passa de tempos em tempos (bloco ig-v12). Nada de verde nos botões e abrem o WhatsApp +55 83 9872-8515 com mensagem pronta. Exceções: o botão do vídeo final e a aba Episteme levam para a ficha de inscrição do Episteme (https://episteme.igassessoria.com.br/, endereço próprio desde 07/dez/2026, servido pelo Worker ig-episteme da Cloudflare a partir da pasta episteme/ deste repositório); o botão do Pauta abre as telas em tela cheia.
+- Todos os botões são preto e branco, sólidos (preto em fundo claro, branco em fundo preto), com um reflexo de luz fino que passa de tempos em tempos (bloco ig-v12). Nada de verde nos botões e abrem o WhatsApp +55 83 9872-8515 com mensagem pronta. Desde 14/dez/2026 o botão do vídeo final também vai para o WhatsApp.
 - Todos os títulos das dobras ficam à esquerda e entram da esquerda para a direita, no computador e no celular.
-- Formulário em abas: Marca (pergunta se é só identidade ou marca com site; a opção Episteme leva para a ficha), Site, Sistema e Episteme. Campo isca e tempo mínimo contra robôs.
+- Posicionamento (14/dez/2026): só duas frentes no site, Sites e Marcas. Episteme, Pauta, IG Intelligence e sistemas não aparecem no site (texto, metas, Schema, llms.txt). Os produtos continuam no ar nos endereços próprios e intactos nos repositórios. Nenhum preço publicado no site.
+- Portfólio: Moenda (vídeo original, case de site), Prumo e Folha & Verso (manuais) e Virtudes & Direção. A espiral das heros e o case Pauta saíram.
+- Formulário em abas: Marca e Site. A mensagem leva a linha de origem (site e aba). Campo isca e tempo mínimo contra robôs.
 - WhatsApp flutuante na lateral: verde, com a mesma luz que passa nos botões; do topo ao rodapé aparece, fica 9 s, some 4,5 s e volta; escondido com o aviso de privacidade ou o manual abertos.
-- Dobra Cases (heros): fundo preto com o mesmo quadriculado do hero (linhas de 1px a cada 30px), em linhas brancas, sem fagulhas; só nessa dobra.
-- Espiral das heros: cards maiores (computador --card clamp(270px, 33vw, 520px), raio 1.02; celular 80vw, raio 0.4).
+- Dobra do portfólio (#cases, com a Moenda): fundo preto com o mesmo quadriculado do hero (linhas de 1px a cada 30px), em linhas brancas; só nessa dobra.
+- O vídeo da Moenda é arquivo do próprio site (cases/moenda/), não embutido: só baixa e toca quando aparece na tela.
 - Copy no ângulo Espelho, com tom de desejo (quem lê se reconhece e quer). O título do topo não muda sem Igor pedir.
-- O site não carrega nada de fora (fonte, imagem, biblioteca): tudo continua embutido.
+- O site não carrega nada de fora (fonte, imagem, biblioteca): tudo é embutido ou arquivo do próprio domínio.
 - Editar só o trecho que muda. Não reescrever o arquivo inteiro.
 - Antes de publicar: revisar alinhamento, sobreposição e textos no celular, e conferir formulário e botões de WhatsApp.
 - Aviso de privacidade (cookies): botão Aceitar em branco; no celular, botões lado a lado; o WhatsApp lateral fica escondido enquanto o aviso está aberto.

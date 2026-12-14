@@ -4,41 +4,36 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 
 ## index.html
 
-- 4862 linhas. 2602 KB. cerca de 666.248 tokens se lido inteiro
-- 30 linhas pesadas somam 2402 KB: NUNCA ler essas linhas
-- assinatura do arquivo: e6b52f95d0 (se mudar, rodar o mapa de novo)
+- 4709 linhas. 2376 KB. cerca de 608.426 tokens se lido inteiro
+- 25 linhas pesadas somam 2185 KB: NUNCA ler essas linhas
+- assinatura do arquivo: db48c64683 (se mudar, rodar o mapa de novo)
 
 ### Linhas proibidas (pular na leitura)
-- L291: arquivo embutido (font/woff2), 62 KB
-- L2896: arquivo embutido (image/jpeg), 222 KB
-- L2903: codigo minificado, 255 KB
-- L2941: arquivo embutido (image/png), 380 KB
-- L3150: arquivo embutido (image/jpeg), 42 KB
-- L3155: arquivo embutido (image/jpeg), 65 KB
-- L3160: arquivo embutido (image/jpeg), 56 KB
-- L3165: arquivo embutido (image/jpeg), 49 KB
-- L3185: codigo minificado, 20 KB
-- L3190: codigo minificado, 2 KB
-- L3200: codigo minificado, 2 KB
-- L3213: arquivo embutido (image/webp), 89 KB
-- L3214: arquivo embutido (image/webp), 86 KB
-- L3215: arquivo embutido (image/webp), 61 KB
-- L3216: arquivo embutido (image/webp), 34 KB
-- L3217: arquivo embutido (image/webp), 49 KB
-- L3245: arquivo embutido (image/webp), 87 KB
-- L3249: arquivo embutido (image/webp), 18 KB
+- L266: arquivo embutido (font/woff2), 62 KB
+- L2892: arquivo embutido (image/jpeg), 222 KB
+- L2899: codigo minificado, 255 KB
+- L2937: arquivo embutido (image/png), 380 KB
+- L3189: codigo minificado, 20 KB
+- L3194: codigo minificado, 2 KB
+- L3204: codigo minificado, 2 KB
+- L3217: arquivo embutido (image/webp), 89 KB
+- L3218: arquivo embutido (image/webp), 86 KB
+- L3219: arquivo embutido (image/webp), 61 KB
+- L3220: arquivo embutido (image/webp), 34 KB
+- L3221: arquivo embutido (image/webp), 49 KB
+- L3249: arquivo embutido (image/webp), 87 KB
 - L3253: arquivo embutido (image/webp), 18 KB
-- L3257: arquivo embutido (image/webp), 35 KB
-- L3261: arquivo embutido (image/webp), 23 KB
-- L3265: arquivo embutido (image/webp), 47 KB
-- L3269: arquivo embutido (image/webp), 39 KB
-- L3273: arquivo embutido (image/webp), 22 KB
-- L3565: arquivo embutido (image/jpeg), 20 KB
-- L3569: codigo minificado, 472 KB
-- L4283: biblioteca de terceiros minificada, 71 KB
-- L4297: biblioteca de terceiros minificada, 43 KB
-- L4302: codigo minificado, 18 KB
-- L4336: codigo minificado, 2 KB
+- L3257: arquivo embutido (image/webp), 18 KB
+- L3261: arquivo embutido (image/webp), 35 KB
+- L3265: arquivo embutido (image/webp), 23 KB
+- L3269: arquivo embutido (image/webp), 47 KB
+- L3273: arquivo embutido (image/webp), 39 KB
+- L3277: arquivo embutido (image/webp), 22 KB
+- L3436: arquivo embutido (image/jpeg), 20 KB
+- L3440: codigo minificado, 472 KB
+- L4130: biblioteca de terceiros minificada, 71 KB
+- L4144: biblioteca de terceiros minificada, 43 KB
+- L4149: codigo minificado, 18 KB
 
 ### Blocos de estilo e script
 - L4-4: <script>
@@ -47,302 +42,287 @@ Gerado por mapa.py. Ler este mapa antes de abrir qualquer arquivo e abrir so as 
 - L9-9: <style>
 - L10-10: <script>
 - L13-24: <script>
-- L57-282: <script type="application/ld+json">
-- L284-2227: <style> (tem linha pesada, ver lista acima)
-- L2230-2237: <style>
-- L2240-2533: <style>
-- L2534-2635: <style id="galeria-marcas">
-- L2636-2856: <style id="ig-v12">
-- L2903-2903: <script id="hero-video-data" type="application/octet-stream"> (tem linha pesada, ver lista acima)
-- L2904-2918: <script>
-- L3569-3569: <script id="video-cta-data" type="application/octet-stream"> (tem linha pesada, ver lista acima)
-- L3711-4160: <script>
-- L4161-4203: <script>
-- L4205-4217: <script>
-- L4218-4271: <script>
-- L4273-4286: <script> (tem linha pesada, ver lista acima)
-- L4287-4300: <script> (tem linha pesada, ver lista acima)
-- L4301-4304: <script> (tem linha pesada, ver lista acima)
-- L4305-4476: <script> (tem linha pesada, ver lista acima)
-- L4477-4545: <script>
-- L4548-4575: <style id="ig-consentimento-css">
-- L4576-4688: <script id="ig-consentimento" data-projeto="ig-assessoria-site">
-- L4689-4689: <script id="ig-contador">
-- L4690-4859: <script id="ig-v12-js">
+- L57-257: <script type="application/ld+json">
+- L259-2202: <style> (tem linha pesada, ver lista acima)
+- L2205-2212: <style>
+- L2215-2508: <style>
+- L2509-2610: <style id="galeria-marcas">
+- L2611-2831: <style id="ig-v12">
+- L2832-2852: <style id="moenda-css">
+- L2899-2899: <script id="hero-video-data" type="application/octet-stream"> (tem linha pesada, ver lista acima)
+- L2900-2914: <script>
+- L3156-3173: <script>
+- L3440-3440: <script id="video-cta-data" type="application/octet-stream"> (tem linha pesada, ver lista acima)
+- L3582-4023: <script>
+- L4024-4066: <script>
+- L4068-4080: <script>
+- L4081-4118: <script>
+- L4120-4133: <script> (tem linha pesada, ver lista acima)
+- L4134-4147: <script> (tem linha pesada, ver lista acima)
+- L4148-4151: <script> (tem linha pesada, ver lista acima)
+- L4152-4323: <script>
+- L4324-4392: <script>
+- L4395-4422: <style id="ig-consentimento-css">
+- L4423-4535: <script id="ig-consentimento" data-projeto="ig-assessoria-site">
+- L4536-4536: <script id="ig-contador">
+- L4537-4706: <script id="ig-v12-js">
 
 ### Secoes do HTML
 - L36-49: -- Open Graph / redes sociais
 - L50-55: -- Twitter Card
 - L56: -- Dados estruturados para o Google (Schema.org)
-- L2866: -- SECTION 1: HERO (logo IG sendo desenhada)
-- L2867: <section> hero
-- L2868-2902: <nav> hero__nav
-- L2937: -- SECTION 2: ABOUT / CHAOS BLOCK
-- L2938-2964: <section> section-dark about-block
-- L2965: -- SECTION 3: O QUE VOCÊ RECEBE (v2)
-- L2966: <section> section-dark services-block svc2
-- L2967-2968: <header> svc2__head
-- L2969-2972: H2: UMA SÓ CABEÇA, DO CONCEITO AO CÓDIGO.
-- L2973-2982: <article> svc2-card reveal-up
-- L2983-2992: <article> svc2-card reveal-up
-- L2993-3005: <article> svc2-card reveal-up
-- L3006: -- SECTION 4: COMPARATIVO (v2)
-- L3007: <section> section-dark comparison-block cmp2
-- L3008-3009: <header> comparison-block__header
-- L3010-3055: H2: TUDO COMEÇA ANTES DO LAYOUT
-- L3056: -- SECTION 5: MANIFESTO (v2)
-- L3057-3063: <section> section-dark quote-block
-- L3064: -- SECTION 6: COMO FUNCIONA (v2)
-- L3065: <section> como-funciona
-- L3066-3133: <header> flow2__head
-- L3134: -- SECTION 6B: CASES (carousel)
-- L3135: <section> cases
-- L3136: <header> cases-block__header
-- L3137-3147: H2: O CONCEITO, APLICADO.
-- L3148-3152: <article> case-card
-- L3153-3157: <article> case-card
-- L3158-3162: <article> case-card
-- L3163-3173: <article> case-card
-- L3174: -- GALERIA DE MARCAS: MANUAIS EM TELA CHEIA
-- L3175-3176: <section> manuais
-- L3177-3178: <header> gm-intro
-- L3179-3181: H2: DO SÍMBOLO À FACHADA.
-- L3182-3191: <article> gm-cap
-- L3192-3205: <article> gm-cap
-- L3206: -- CASE DE MARCA: VIRTUDES & DIREÇÃO
-- L3207-3221: <section> frente-marca
-- L3222-3223: <header> frente__cabeca
-- L3224-3227: H2: VIRTUDES &amp; DIREÇÃO
-- L3228: <article> passo ativo
-- L3229: <article> passo
-- L3230: <article> passo
-- L3231: <article> passo
-- L3232-3280: <article> passo
-- L3281: -- CASE DE SISTEMA: PAUTA
-- L3282-3301: <section> frente-sistema
-- L3302-3303: <header> frente__cabeca
-- L3304-3308: H2: PAUTA
-- L3309: <article> passo ativo
-- L3310: <article> passo
-- L3311: <article> passo
-- L3312: <article> passo
-- L3313: <article> passo
-- L3314: <article> passo
-- L3315: <article> passo
-- L3316-3324: <article> passo
-- L3325: -- SECTION 7: OFFER
-- L3326-3328: <section> section-dark offer-block
-- L3329-3340: H2: NA MEDIDA DO QUE VOCÊ JÁ É.
-- L3341: -- SECTION 7B: FORMULÁRIO DE ORÇAMENTO (dobra visível, não modal)
-- L3342-3344: <section> orcamento
-- L3345-3366: H2: ESCOLHA POR ONDE COMEÇAR
-- L3367: -- ABA MARCA
-- L3368-3418: <form> form-marca
-- L3419: -- ABA SITE
-- L3420-3491: <form> form-site
-- L3492: -- ABA SISTEMA
-- L3493-3543: <form> form-sistema
-- L3544-3561: -- ABA EPISTEME
-- L3562: -- SECTION 7C: VÍDEO + WHATSAPP (seção branca)
-- L3563-3568: <section> video
-- L3572: -- SECTION 8: DOBRA FINAL: RESPEITO E PROFISSIONALISMO
-- L3573-3575: <section> section-dark trust-block
-- L3576-3602: H2: VOCÊ SABE O QUE ESTÁ CONTRATANDO
-- L3603: -- SECTION 9: FAQ
-- L3604: <section> section-dark faq-block
-- L3605-3606: <header> faq-block__header
-- L3607-3675: H2: ANTES DE VOCÊ PERGUNTAR
-- L3676: -- SECTION 10: MINIMAL FOOTER
-- L3677-3710: <footer> contato
-- L4546-4547: -- Contador de visitas da IG (métricas do CRM)
+- L2861: -- SECTION 1: HERO (logo IG sendo desenhada)
+- L2862: <section> hero
+- L2863-2898: <nav> hero__nav
+- L2933: -- SECTION 2: ABOUT / CHAOS BLOCK
+- L2934-2960: <section> section-dark about-block
+- L2961: -- SECTION 3: O QUE VOCÊ RECEBE (v2)
+- L2962: <section> sites
+- L2963-2964: <header> svc2__head
+- L2965-2968: H2: BONITO NÃO É O MESMO QUE EFICIENTE.
+- L2969-2978: <article> svc2-card reveal-up
+- L2979-2988: <article> svc2-card reveal-up
+- L2989-3001: <article> svc2-card reveal-up
+- L3002: -- SECTION 4: COMPARATIVO (v2)
+- L3003: <section> marcas
+- L3004-3005: <header> comparison-block__header
+- L3006-3052: H2: UMA MARCA NÃO É SÓ UM LOGOTIPO.
+- L3053: -- SECTION 5: MANIFESTO (v2)
+- L3054-3060: <section> section-dark quote-block
+- L3061: -- SECTION 6: COMO FUNCIONA (v2)
+- L3062: <section> como-funciona
+- L3063-3130: <header> flow2__head
+- L3131: -- SECTION 6B: CASES (carousel)
+- L3132: <section> cases
+- L3133: <header> cases-block__header
+- L3134-3155: H2: O CONCEITO, APLICADO.
+- L3178: -- GALERIA DE MARCAS: MANUAIS EM TELA CHEIA
+- L3179-3180: <section> manuais
+- L3181-3182: <header> gm-intro
+- L3183-3185: H2: DO SÍMBOLO À FACHADA.
+- L3186-3195: <article> gm-cap
+- L3196-3209: <article> gm-cap
+- L3210: -- CASE DE MARCA: VIRTUDES & DIREÇÃO
+- L3211-3225: <section> frente-marca
+- L3226-3227: <header> frente__cabeca
+- L3228-3231: H2: VIRTUDES &amp; DIREÇÃO
+- L3232: <article> passo ativo
+- L3233: <article> passo
+- L3234: <article> passo
+- L3235: <article> passo
+- L3236-3284: <article> passo
+- L3285: -- SECTION 7: OFFER
+- L3286-3288: <section> section-dark offer-block
+- L3289-3300: H2: NA MEDIDA DO QUE VOCÊ JÁ É.
+- L3301: -- SECTION 7B: FORMULÁRIO DE ORÇAMENTO (dobra visível, não modal)
+- L3302-3304: <section> orcamento
+- L3305-3318: H2: ESCOLHA POR ONDE COMEÇAR
+- L3319: -- ABA MARCA
+- L3320-3358: <form> form-marca
+- L3359: -- ABA SITE
+- L3360-3432: <form> form-site
+- L3433: -- SECTION 7C: VÍDEO + WHATSAPP (seção branca)
+- L3434-3439: <section> video
+- L3443: -- SECTION 8: DOBRA FINAL: RESPEITO E PROFISSIONALISMO
+- L3444-3446: <section> section-dark trust-block
+- L3447-3473: H2: VOCÊ SABE O QUE ESTÁ CONTRATANDO
+- L3474: -- SECTION 9: FAQ
+- L3475: <section> section-dark faq-block
+- L3476-3477: <header> faq-block__header
+- L3478-3546: H2: ANTES DE VOCÊ PERGUNTAR
+- L3547: -- SECTION 10: MINIMAL FOOTER
+- L3548-3581: <footer> contato
+- L4393-4394: -- Contador de visitas da IG (métricas do CRM)
 
 ### Partes do CSS
-- L285-293: Fonte Inter embutida no próprio arquivo: nada é carregado do Google
-- L294-329: ROOT / RESET
-- L330-372: BUTTONS
-- L373-376: SECTION BASE
-- L377-428: SCROLL REVEAL
-- L429-543: SECTION 1: HERO
-- L544-630: SECTION 2: ABOUT / CHAOS
-- L631-647: SECTION 3: SERVICES
-- L648-798: SECTION 6B: CASES (carousel)
-- L799-846: SECTION 4: COMPARISON
-- L847-913: SECTION 5: QUOTE
-- L914-921: SECTION 6: DELIVERABLES
-- L922-1008: SECTION 7: OFFER
-- L1009-1084: SECTION 9: FAQ
-- L1085-1133: SECTION 10: FOOTER
-- L1134-1163: RESPONSIVE: <=1100px
-- L1164-1247: RESPONSIVE: <=720px
-- L1248-1252: DELIVERABLES: media SVG + intro
-- L1253-1338: QUOTE FORM (dobra visível)
-- L1339-1390: ABAS DO FORMULÁRIO (marca / site / sistema)
-- L1391-1473: SECTION 8: DOBRA FINAL: CONFIANÇA
-- L1474-1501: MARCA PADRÃO (logo + assessoria)
-- L1502-1530: Menu do topo: marca e links no mesmo tamanho e na mesma linha
-- L1531-1575: Foto: legenda sobre a imagem
-- L1576-1590: Formulário: 16px nos campos do celular para o iPhone não dar zoom
-- L1591-1635: HERO MOBILE: texto em cima, robô embaixo, sem sobreposição
-- L1636-1678: Menu mobile: só o logo, na mesma faixa dos links
-- L1679-1702: Legenda da foto: surge suave, linha por linha
-- L1703-1733: BLOCO DE SERVIÇO v2
-- L1734-1817: O que você recebe
-- L1818-1887: Comparativo
-- L1888-1889: Manifesto: assinatura
-- L1890-1930: Manifesto: leitura organizada em todas as larguras
-- L1931-2021: Como funciona
-- L2022-2051: Como funciona: cards
-- L2052-2084: FLUTUAÇÃO SUAVE: BOTÕES E CARDS
-- L2085-2096: botão dentro de card já flutua junto com o card
-- L2097-2117: Comparativo: flutuação alternada e resposta ao mouse
-- L2118-2139: Comparativo: selo com a marca e ✓ branco no hover
-- L2140-2157: Comparativo: selos só com o nome, sem fundo de botão
-- L2158-2227: espaço para os cards do carrossel flutuarem sem serem cortados
-- L2255-2261: HERO: VIDEO DA LOGO SENDO DESENHADA
-- L2262-2273: o fundo branco do video some sobre o grid do hero
-- L2274-2293: tablet e celular: texto em cima, desenho embaixo, sem sobreposicao
-- L2294-2317: CASES: SÓ AS HEROS, EM CARROSSEL
-- L2318-2350: RODAPÉ ORGANIZADO
-- L2351-2375: CASES: MARCA E SISTEMA COM SCROLL NARRATIVO
-- L2376-2413: Pauta: cabeçalho de produto no lugar da janela falsa (bolinhas)
-- L2414-2423: modo com pin (o GSAP liga no desktop)
-- L2424-2438: galeria com todas as aplicações da marca
-- L2439-2470: frente clara
-- L2471-2499: CASES: FAIXA CONTÍNUA, PASSANDO SOZINHA
-- L2500-2501: SEÇÃO BRANCA: VÍDEO + WHATSAPP
-- L2502-2520: mesma cor do fundo do vídeo: a borda do vídeo some
-- L2521-2533: bordas do vídeo se dissolvem no fundo da seção
-- L2535-2635: GALERIA DE MARCAS + MANUAL EM TELA CHEIA
-- L2658-2664: preto: hero, como funciona, vídeo e confiança
-- L2665-2673: branco: sobre o preto (comparativo, cases, oferta, formulário, manual)
-- L2674-2678: Pauta fica em dobra clara: botão preto
-- L2679-2704: o reflexo: uma faixa fina e suave, como luz batendo numa superfície
-- L2705-2716: Títulos das dobras: todos começam da esquerda
-- L2717-2723: celular: cases com menos vazio entre um passo e outro
-- L2724-2747: Entrada dos títulos: da esquerda para a direita
-- L2748-2803: Cases: heros em espiral 3D, gira sozinha e com o dedo ou o mouse
-- L2804-2824: Formulário em abas: Marca, Site, Sistema e Episteme
-- L2825-2856: WhatsApp na lateral: aparece, some e volta, com a mesma luz dos botões
+- L260-268: Fonte Inter embutida no próprio arquivo: nada é carregado do Google
+- L269-304: ROOT / RESET
+- L305-347: BUTTONS
+- L348-351: SECTION BASE
+- L352-403: SCROLL REVEAL
+- L404-518: SECTION 1: HERO
+- L519-605: SECTION 2: ABOUT / CHAOS
+- L606-622: SECTION 3: SERVICES
+- L623-773: SECTION 6B: CASES (carousel)
+- L774-821: SECTION 4: COMPARISON
+- L822-888: SECTION 5: QUOTE
+- L889-896: SECTION 6: DELIVERABLES
+- L897-983: SECTION 7: OFFER
+- L984-1059: SECTION 9: FAQ
+- L1060-1108: SECTION 10: FOOTER
+- L1109-1138: RESPONSIVE: <=1100px
+- L1139-1222: RESPONSIVE: <=720px
+- L1223-1227: DELIVERABLES: media SVG + intro
+- L1228-1313: QUOTE FORM (dobra visível)
+- L1314-1365: ABAS DO FORMULÁRIO (marca / site / sistema)
+- L1366-1448: SECTION 8: DOBRA FINAL: CONFIANÇA
+- L1449-1476: MARCA PADRÃO (logo + assessoria)
+- L1477-1505: Menu do topo: marca e links no mesmo tamanho e na mesma linha
+- L1506-1550: Foto: legenda sobre a imagem
+- L1551-1565: Formulário: 16px nos campos do celular para o iPhone não dar zoom
+- L1566-1610: HERO MOBILE: texto em cima, robô embaixo, sem sobreposição
+- L1611-1653: Menu mobile: só o logo, na mesma faixa dos links
+- L1654-1677: Legenda da foto: surge suave, linha por linha
+- L1678-1708: BLOCO DE SERVIÇO v2
+- L1709-1792: O que você recebe
+- L1793-1862: Comparativo
+- L1863-1864: Manifesto: assinatura
+- L1865-1905: Manifesto: leitura organizada em todas as larguras
+- L1906-1996: Como funciona
+- L1997-2026: Como funciona: cards
+- L2027-2059: FLUTUAÇÃO SUAVE: BOTÕES E CARDS
+- L2060-2071: botão dentro de card já flutua junto com o card
+- L2072-2092: Comparativo: flutuação alternada e resposta ao mouse
+- L2093-2114: Comparativo: selo com a marca e ✓ branco no hover
+- L2115-2132: Comparativo: selos só com o nome, sem fundo de botão
+- L2133-2202: espaço para os cards do carrossel flutuarem sem serem cortados
+- L2230-2236: HERO: VIDEO DA LOGO SENDO DESENHADA
+- L2237-2248: o fundo branco do video some sobre o grid do hero
+- L2249-2268: tablet e celular: texto em cima, desenho embaixo, sem sobreposicao
+- L2269-2292: CASES: SÓ AS HEROS, EM CARROSSEL
+- L2293-2325: RODAPÉ ORGANIZADO
+- L2326-2350: CASES: MARCA E SISTEMA COM SCROLL NARRATIVO
+- L2351-2388: Pauta: cabeçalho de produto no lugar da janela falsa (bolinhas)
+- L2389-2398: modo com pin (o GSAP liga no desktop)
+- L2399-2413: galeria com todas as aplicações da marca
+- L2414-2445: frente clara
+- L2446-2474: CASES: FAIXA CONTÍNUA, PASSANDO SOZINHA
+- L2475-2476: SEÇÃO BRANCA: VÍDEO + WHATSAPP
+- L2477-2495: mesma cor do fundo do vídeo: a borda do vídeo some
+- L2496-2508: bordas do vídeo se dissolvem no fundo da seção
+- L2510-2610: GALERIA DE MARCAS + MANUAL EM TELA CHEIA
+- L2633-2639: preto: hero, como funciona, vídeo e confiança
+- L2640-2648: branco: sobre o preto (comparativo, cases, oferta, formulário, manual)
+- L2649-2653: Pauta fica em dobra clara: botão preto
+- L2654-2679: o reflexo: uma faixa fina e suave, como luz batendo numa superfície
+- L2680-2691: Títulos das dobras: todos começam da esquerda
+- L2692-2698: celular: cases com menos vazio entre um passo e outro
+- L2699-2722: Entrada dos títulos: da esquerda para a direita
+- L2723-2778: Cases: heros em espiral 3D, gira sozinha e com o dedo ou o mouse
+- L2779-2799: Formulário em abas: Marca, Site, Sistema e Episteme
+- L2800-2831: WhatsApp na lateral: aparece, some e volta, com a mesma luz dos botões
+- L2833-2852: PORTFÓLIO: CASE MOENDA (vídeo original do site)
 
 ### Funcoes e eventos do JS
-- L3718-3720: wrapWords()
-- L3721-3761: walk()
-- L3762-3812: revealElement()
-- L3813-3816: evento loadedmetadata
-- L3817-3833: tryPlay()
-- L3834: evento loadeddata
-- L3835-3836: evento pause
-- L3837-3839: evento visibilitychange
-- L3840: evento pageshow
-- L3841: evento focus
-- L3842: evento touchstart
-- L3843: evento touchend
-- L3844-3860: evento click
-- L3861-3870: redesenhar()
-- L3871-3877: evento ended
-- L3878-3889: evento visibilitychange
-- L3890-3902: encaixar()
-- L3903: evento resize
-- L3904-3914: evento load
-- L3915-3939: evento click
-- L3940-3951: ativar()
-- L3952: evento click
-- L3953-3966: evento keydown
-- L3967-3972: evento change
-- L3973-4003: evento submit
-- L4004: tocar()
-- L4005: evento loadeddata
-- L4006: evento pause
-- L4007: evento ended
-- L4008: evento visibilitychange
-- L4009-4024: evento pageshow
-- L4025-4029: ajustar()
-- L4030: evento load
-- L4031-4032: evento resize
-- L4033: evento touchstart
-- L4034: evento touchend
-- L4035-4053: evento touchcancel
-- L4054-4058: evento click
-- L4059-4062: slideWidth()
-- L4063-4069: currentIndex()
-- L4070-4075: setActive()
-- L4076-4082: goTo()
-- L4083-4087: evento scroll
-- L4088: evento click
-- L4089-4091: evento click
-- L4092-4101: evento resize
-- L4102-4110: evento mousedown
-- L4111-4117: evento mousemove
-- L4118-4123: endDrag()
-- L4124: evento mouseup
-- L4125-4127: evento mouseleave
-- L4128-4134: evento click
-- L4135: proximo()
-- L4136: iniciar()
-- L4137-4138: parar()
-- L4139: evento mouseenter
-- L4140: evento mouseleave
-- L4141: evento touchstart
-- L4142-4151: evento focusin
-- L4152-4160: evento keydown
-- L4171-4191: update()
-- L4192-4198: onScroll()
-- L4199: evento scroll
-- L4200-4203: evento resize
-- L4243-4271: evento narrativa
-- L4303-4304: -- sourceMappingURL=lenis.min.js.map
-- L4311-4341: dist()
-- L4342-4352: monta()
-- L4353: evento click
-- L4354: evento scroll
-- L4355: evento resize
-- L4356-4358: evento keydown
-- L4359-4373: pagina()
-- L4374-4387: mede()
-- L4388: agenda()
-- L4389-4407: desenha()
-- L4408-4421: abre()
-- L4422-4436: evento click
-- L4437-4452: voa()
-- L4453: pedeFechar()
-- L4454-4455: fecha()
-- L4456-4469: fim()
-- L4470: evento popstate
-- L4471-4476: evento click
-- L4494-4500: evento click
-- L4501-4545: evento load
-- L4591-4597: ler()
-- L4598-4601: id()
-- L4602-4608: registrar()
-- L4609-4619: salvar()
-- L4620: el()
-- L4621-4622: botao()
-- L4621-4622: evento click
-- L4623-4667: montar()
-- L4668-4678: fechar()
-- L4679-4680: iniciar()
-- L4681-4685: evento click
-- L4686-4688: evento DOMContentLoaded
-- L4711-4732: liga()
-- L4733-4737: consentimentoAberto()
-- L4738-4743: ciclo()
-- L4744: evento mouseenter
-- L4745: evento mouseleave
-- L4746-4764: evento focus
-- L4765-4777: medir()
-- L4778-4811: desenha()
-- L4812-4820: quadro()
-- L4821-4822: liga2()
-- L4823-4828: evento pointerdown
-- L4829-4836: evento pointermove
-- L4837-4842: solta()
-- L4843: evento pointerup
-- L4844: evento pointercancel
-- L4845: evento lostpointercapture
-- L4846-4851: evento keydown
-- L4852: evento resize
-- L4853-4856: evento load
-- L4857-4859: evento visibilitychange
+- L3162: tocar()
+- L3163: evento click
+- L3164-3173: evento visibilitychange
+- L3589-3591: wrapWords()
+- L3592-3632: walk()
+- L3633-3683: revealElement()
+- L3684-3687: evento loadedmetadata
+- L3688-3704: tryPlay()
+- L3705: evento loadeddata
+- L3706-3707: evento pause
+- L3708-3710: evento visibilitychange
+- L3711: evento pageshow
+- L3712: evento focus
+- L3713: evento touchstart
+- L3714: evento touchend
+- L3715-3731: evento click
+- L3732-3741: redesenhar()
+- L3742-3748: evento ended
+- L3749-3760: evento visibilitychange
+- L3761-3773: encaixar()
+- L3774: evento resize
+- L3775-3785: evento load
+- L3786-3810: evento click
+- L3811-3822: ativar()
+- L3823: evento click
+- L3824-3835: evento keydown
+- L3836-3866: evento submit
+- L3867: tocar()
+- L3868: evento loadeddata
+- L3869: evento pause
+- L3870: evento ended
+- L3871: evento visibilitychange
+- L3872-3887: evento pageshow
+- L3888-3892: ajustar()
+- L3893: evento load
+- L3894-3895: evento resize
+- L3896: evento touchstart
+- L3897: evento touchend
+- L3898-3916: evento touchcancel
+- L3917-3921: evento click
+- L3922-3925: slideWidth()
+- L3926-3932: currentIndex()
+- L3933-3938: setActive()
+- L3939-3945: goTo()
+- L3946-3950: evento scroll
+- L3951: evento click
+- L3952-3954: evento click
+- L3955-3964: evento resize
+- L3965-3973: evento mousedown
+- L3974-3980: evento mousemove
+- L3981-3986: endDrag()
+- L3987: evento mouseup
+- L3988-3990: evento mouseleave
+- L3991-3997: evento click
+- L3998: proximo()
+- L3999: iniciar()
+- L4000-4001: parar()
+- L4002: evento mouseenter
+- L4003: evento mouseleave
+- L4004: evento touchstart
+- L4005-4014: evento focusin
+- L4015-4023: evento keydown
+- L4034-4054: update()
+- L4055-4061: onScroll()
+- L4062: evento scroll
+- L4063-4066: evento resize
+- L4150-4151: -- sourceMappingURL=lenis.min.js.map
+- L4158-4188: dist()
+- L4189-4199: monta()
+- L4200: evento click
+- L4201: evento scroll
+- L4202: evento resize
+- L4203-4205: evento keydown
+- L4206-4220: pagina()
+- L4221-4234: mede()
+- L4235: agenda()
+- L4236-4254: desenha()
+- L4255-4268: abre()
+- L4269-4283: evento click
+- L4284-4299: voa()
+- L4300: pedeFechar()
+- L4301-4302: fecha()
+- L4303-4316: fim()
+- L4317: evento popstate
+- L4318-4323: evento click
+- L4341-4347: evento click
+- L4348-4392: evento load
+- L4438-4444: ler()
+- L4445-4448: id()
+- L4449-4455: registrar()
+- L4456-4466: salvar()
+- L4467: el()
+- L4468-4469: botao()
+- L4468-4469: evento click
+- L4470-4514: montar()
+- L4515-4525: fechar()
+- L4526-4527: iniciar()
+- L4528-4532: evento click
+- L4533-4535: evento DOMContentLoaded
+- L4558-4579: liga()
+- L4580-4584: consentimentoAberto()
+- L4585-4590: ciclo()
+- L4591: evento mouseenter
+- L4592: evento mouseleave
+- L4593-4611: evento focus
+- L4612-4624: medir()
+- L4625-4658: desenha()
+- L4659-4667: quadro()
+- L4668-4669: liga2()
+- L4670-4675: evento pointerdown
+- L4676-4683: evento pointermove
+- L4684-4689: solta()
+- L4690: evento pointerup
+- L4691: evento pointercancel
+- L4692: evento lostpointercapture
+- L4693-4698: evento keydown
+- L4699: evento resize
+- L4700-4703: evento load
+- L4704-4706: evento visibilitychange
 
 ## contrato/index.html
 
