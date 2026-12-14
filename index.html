@@ -8,7 +8,7 @@
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){var ok=window.self===window.top;if(!ok){try{var a=window.location.ancestorOrigins,p=[];if(a&&a.length&&p.length){ok=true;for(var i=0;i<a.length;i++){if(p.indexOf(a[i])<0){ok=false;break;}}}}catch(e){}}if(ok){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q);}else{try{window.top.location=window.self.location.href;}catch(e){}}})();</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; connect-src 'self' https://mkgmvupvmadvrtoqrycz.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; connect-src 'self' https://mkgmvupvmadvrtoqrycz.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* impede que o site seja exibido dentro de outra página (golpe) */
@@ -28,7 +28,9 @@
 <meta name="keywords" content="criação de sites, criação de sites Paraíba, landing page, criação de marca, identidade visual, construção de marca, site institucional, IG Assessoria, Igor Rufino">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="IG Assessoria">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23000000'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Helvetica,Arial,sans-serif'%20font-size='30'%20font-weight='300'%20letter-spacing='-1'%20text-anchor='middle'%20fill='%23dfc19a'%3EIG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://igassessoria.com.br/">
 <link rel="alternate" type="text/markdown" title="Resumo da IG para IAs" href="https://igassessoria.com.br/llms.txt">
@@ -2831,47 +2833,43 @@ html.mb-aberto .wa-lado { display: none; }
 </style>
 <style id="moenda-css">
 /* ============ PORTFÓLIO: CASE MOENDA ============
-   Faixa clara de canto a canto, no mesmo tom do fundo do vídeo original:
-   o claro do vídeo continua até as bordas da tela, no computador e no celular. */
-.moenda {
-  --m-fundo: linear-gradient(180deg, #FDFDFD 0%, #FAFAF7 16%, #F4F4F1 36%, #F0F0ED 57%, #EDEDEA 78%, #EBEBE8 100%);
-  display: grid; align-items: center;
-  margin: clamp(44px, 6vw, 80px) calc(50% - 50vw) 0;
-  background: var(--m-fundo); color: #0B0B0B; text-align: left;
-}
-.moenda__texto { min-width: 0; }
-.moenda .frente__eyebrow { color: rgba(11,11,11,.5); }
-.moenda__nome { margin: 14px 0 16px; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: .95; letter-spacing: -.02em; font-weight: 600; color: #0B0B0B; }
-.moenda__copy { max-width: 52ch; margin: 0; font-size: 1.02rem; line-height: 1.65; color: rgba(11,11,11,.68); }
-.moenda__ficha { max-width: 540px; margin: 26px 0 30px; }
-.moenda__ficha > div { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid rgba(11,11,11,.1); }
-.moenda__ficha > div:last-child { border-bottom: 1px solid rgba(11,11,11,.1); }
-.moenda__ficha dt { padding-top: 2px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(11,11,11,.45); }
-.moenda__ficha dd { margin: 0; font-size: .95rem; line-height: 1.45; color: #0B0B0B; }
+   Faixa branca de canto a canto, com o site de verdade (pasta moenda/) dentro do notebook e do celular, como no Reels. */
+.moenda { margin: clamp(44px, 6vw, 80px) calc(50% - 50vw) 0; padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 7vw, 96px); background: #FFFFFF; color: #0B0B0B; text-align: left; }
+.moenda__dentro { width: min(1180px, 100% - 48px); margin: 0 auto; }
+.moenda__selo { display: inline-block; padding: 6px 12px; border: 1px solid #0B0B0B; border-radius: 6px; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.moenda__frase { margin: 18px 0 0; font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; color: #0B0B0B; }
+.moenda__frase span { display: block; font-weight: 300; color: #8A8A86; }
+.moenda__palco { position: relative; margin-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 72px); }
+.moenda figure { margin: 0; }
+.moenda figcaption { margin-top: 14px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8A8A86; }
+.moenda__tela { position: relative; overflow: hidden; background: #F3EEE6; }
+.moenda__tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #F3EEE6; }
+/* notebook */
+.moenda__note { width: min(100%, 980px); }
+.moenda__note-tampa { padding: 1.6% 1.6% 2.2%; background: #0E0E0E; border-radius: 18px 18px 8px 8px; box-shadow: 0 0 0 1px #2a2a2a inset, 0 40px 80px -40px rgba(0,0,0,.35); }
+.moenda__tela--note { aspect-ratio: 1440 / 900; border-radius: 6px; }
+.moenda__note-base { position: relative; width: 112%; margin-left: -6%; height: clamp(10px, 1.5vw, 16px); background: linear-gradient(180deg, #E4E4E1 0%, #C9C9C5 70%, #B5B5B1 100%); border-radius: 0 0 14px 14px / 0 0 100% 100%; box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); }
+.moenda__note-base::before { content: ""; position: absolute; top: 0; left: 50%; width: 14%; height: 45%; transform: translateX(-50%); background: #BDBDB8; border-radius: 0 0 8px 8px; }
+/* celular */
+.moenda__cel { --cw: clamp(150px, 20vw, 268px); position: absolute; right: 0; bottom: 0; width: var(--cw); }
+.moenda__cel-corpo { position: relative; padding: calc(var(--cw) * .045); background: #0E0E0E; border-radius: calc(var(--cw) * .17); box-shadow: 0 0 0 1px #2c2c2c inset, 0 0 0 2px #CFCFCB, 0 40px 70px -30px rgba(0,0,0,.45); }
+.moenda__tela--cel { aspect-ratio: 390 / 844; border-radius: calc(var(--cw) * .125); }
+.moenda__ilha { position: absolute; z-index: 2; top: calc(var(--cw) * .075); left: 50%; width: 30%; height: calc(var(--cw) * .085); transform: translateX(-50%); background: #000; border-radius: 999px; }
+.moenda__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 8px; }
+.moenda__pe p { margin: 0; max-width: 40ch; font-size: 1rem; line-height: 1.6; color: rgba(11,11,11,.66); }
+.moenda__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 .moenda .button--offer { background: #0B0B0B; color: #FFFFFF; border-color: rgba(0,0,0,.2); box-shadow: 0 14px 30px -20px rgba(0,0,0,.45); --luz: rgba(255,255,255,.22); }
 .moenda .button--offer:hover { background: #1A1A1A; }
-.moenda__video { margin: 0; }
-.moenda__video video { display: block; aspect-ratio: 9 / 16; object-fit: cover; background: transparent; cursor: pointer; }
-.moenda__video figcaption { font-size: .8rem; line-height: 1.5; color: rgba(11,11,11,.5); }
-/* computador: texto à esquerda, vídeo na altura toda da faixa, bordas do vídeo somem no fundo */
-@media (min-width: 900px) {
-  .moenda { grid-template-columns: minmax(0, 1fr) auto minmax(24px, 7vw); }
-  .moenda__texto { padding: 48px clamp(32px, 5vw, 96px) 48px max(48px, calc((100vw - 1280px) / 2)); }
-  .moenda__video { grid-column: 2; position: relative; }
-  .moenda__video video { height: min(88vh, 940px); width: auto;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
-  .moenda__video figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; }
-}
-/* celular: texto em cima, vídeo de borda a borda embaixo */
-@media (max-width: 899px) {
-  .moenda { grid-template-columns: 1fr; background: #FDFDFD; }
-  .moenda__texto { padding: 40px 24px 8px; }
-  .moenda__ficha > div { grid-template-columns: 96px 1fr; gap: 12px; }
+.moenda__abrir { color: #0B0B0B; font-size: .92rem; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 721px) { .moenda__cel { right: 2%; bottom: 0; } .moenda__cel figcaption { text-align: left; } }
+@media (max-width: 720px) {
+  .moenda__palco { padding-bottom: calc(20vw + 40px); }
+  .moenda__note-tampa { border-radius: 12px 12px 6px 6px; }
+  .moenda__cel { --cw: 36vw; right: 4px; bottom: 0; }
+  .moenda__note figcaption { max-width: 50%; }
+  .moenda__pe { flex-direction: column; align-items: stretch; }
   .moenda .button { width: 100%; }
-  .moenda__video { background: var(--m-fundo); }
-  .moenda__video video { width: 100%; height: auto; }
-  .moenda__video figcaption { padding: 10px 24px 22px; text-align: left; }
+  .moenda__abrir { text-align: center; }
 }
 </style>
 </head>
@@ -3160,39 +3158,75 @@ html.mb-aberto .wa-lado { display: none; }
     </header>
 
     <div class="moenda" id="moenda">
-      <div class="moenda__texto reveal-up">
-        <span class="frente__eyebrow">Case de site · Projeto autoral da IG</span>
-        <h3 class="moenda__nome">Moenda</h3>
-        <p class="moenda__copy">Site de uma cafeteria que torra o próprio café, criado pela IG como projeto autoral para mostrar o método aplicado. Quem abre a página conhece a origem do grão, o ponto de cada torra e as pessoas por trás antes de chegar ao produto. A ordem das seções foi pensada para levar o visitante da história ao pedido sem se perder, no celular e no computador.</p>
-        <dl class="moenda__ficha">
-          <div><dt>Tipo</dt><dd>Site institucional com vitrine de produtos</dd></div>
-          <div><dt>Identidade</dt><dd>Preto café, terracota e creme, com letreiro de armazém</dd></div>
-          <div><dt>Estrutura</dt><dd>Origem, torras, produtos e contato</dd></div>
-          <div><dt>Versões</dt><dd>Celular e computador, cada uma com a sua leitura</dd></div>
-        </dl>
-        <a class="button button--offer" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20o%20case%20da%20Moenda%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta>Conversar Sobre o Meu Site</a>
+      <div class="moenda__dentro">
+        <header class="moenda__cab reveal-up">
+          <span class="moenda__selo">Case Moenda</span>
+          <h3 class="moenda__frase"><span>Um site de café</span> que chega antes do cheiro.</h3>
+        </header>
+        <div class="moenda__palco" data-moenda-palco>
+          <figure class="moenda__note">
+            <div class="moenda__note-tampa"><div class="moenda__tela moenda__tela--note"><iframe src="moenda/" title="Site da Moenda na versão para computador" loading="lazy" tabindex="-1" data-w="1440" data-h="900"></iframe></div></div>
+            <div class="moenda__note-base" aria-hidden="true"></div>
+            <figcaption>Versão desktop</figcaption>
+          </figure>
+          <figure class="moenda__cel">
+            <div class="moenda__cel-corpo"><span class="moenda__ilha" aria-hidden="true"></span><div class="moenda__tela moenda__tela--cel"><iframe src="moenda/" title="Site da Moenda na versão para celular" loading="lazy" tabindex="-1" data-w="390" data-h="844"></iframe></div></div>
+            <figcaption>Versão mobile</figcaption>
+          </figure>
+        </div>
+        <div class="moenda__pe reveal-up">
+          <p>Projeto autoral da IG para uma cafeteria que torra o próprio café.</p>
+          <div class="moenda__botoes">
+            <a class="button button--offer" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20o%20case%20da%20Moenda%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta>Conversar Sobre o Meu Site</a>
+            <a class="moenda__abrir" href="moenda/" target="_blank" rel="noopener">Abrir o site da Moenda</a>
+          </div>
+        </div>
       </div>
-      <figure class="moenda__video reveal-up">
-        <video src="cases/moenda/moenda.mp4" poster="cases/moenda/capa.webp" width="1080" height="1920" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Demonstração do site da Moenda rolando no computador e no celular" data-moenda></video>
-        <figcaption>O site da Moenda em movimento, na versão para computador e para celular.</figcaption>
-      </figure>
     </div>
     <script>
-    /* Moenda: o vídeo só baixa e toca quando aparece na tela; toque pausa e retoma */
+    /* Moenda: o site de verdade dentro do notebook e do celular, rolando sozinho quando a faixa aparece na tela */
     (function () {
-      var v = document.querySelector("[data-moenda]");
-      if (!v) return;
-      var visivel = false, pausadoPeloUsuario = false;
-      function tocar() { if (!visivel || pausadoPeloUsuario || document.hidden) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      v.addEventListener("click", function () { if (v.paused) { pausadoPeloUsuario = false; tocar(); } else { pausadoPeloUsuario = true; v.pause(); } });
-      document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else tocar(); });
-      if (!("IntersectionObserver" in window)) { visivel = true; v.preload = "auto"; tocar(); return; }
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          visivel = e.isIntersecting;
-          if (visivel) { if (v.preload !== "auto") v.preload = "auto"; tocar(); } else v.pause();
+      var palco = document.querySelector("[data-moenda-palco]");
+      if (!palco) return;
+      var telas = Array.prototype.map.call(palco.querySelectorAll("iframe"), function (f) {
+        return { f: f, w: +f.getAttribute("data-w"), h: +f.getAttribute("data-h"), y: 0, fase: "pausa", ate: 0, volta: null };
+      });
+      function encaixar() {
+        telas.forEach(function (t) {
+          var caixa = t.f.parentNode, esc = caixa.clientWidth / t.w;
+          t.f.style.width = t.w + "px"; t.f.style.height = t.h + "px";
+          t.f.style.transform = "scale(" + esc + ")";
         });
-      }, { threshold: 0.25 }).observe(v);
+      }
+      encaixar();
+      if ("ResizeObserver" in window) new ResizeObserver(encaixar).observe(palco); else addEventListener("resize", encaixar);
+      var visivel = false, ultimo = 0;
+      function doc(t) { try { return t.f.contentDocument && t.f.contentDocument.scrollingElement; } catch (e) { return null; } }
+      function passo(agora) {
+        if (!visivel) { ultimo = 0; return; }
+        var dt = ultimo ? Math.min(64, agora - ultimo) : 16; ultimo = agora;
+        telas.forEach(function (t) {
+          var d = doc(t); if (!d) return;
+          var max = d.scrollHeight - t.h; if (max <= 0) return;
+          if (t.fase === "pausa") { if (agora > t.ate) t.fase = "desce"; }
+          else if (t.fase === "desce") {
+            t.y = Math.min(max, t.y + dt * Math.max(0.12, max / 38000)); /* a página inteira em cerca de 38 s, como no Reels */
+            if (t.y >= max) { t.fase = "fim"; t.ate = agora + 1800; }
+          } else if (t.fase === "fim") { if (agora > t.ate) { t.fase = "volta"; t.volta = { de: t.y, ini: agora }; } }
+          else if (t.fase === "volta") {
+            var k = Math.min(1, (agora - t.volta.ini) / 1400), e = 1 - Math.pow(1 - k, 3);
+            t.y = t.volta.de * (1 - e);
+            if (k >= 1) { t.y = 0; t.fase = "pausa"; t.ate = agora + 1400; }
+          }
+          d.scrollTop = t.y;
+        });
+        requestAnimationFrame(passo);
+      }
+      function ligar(v) { var antes = visivel; visivel = v && !document.hidden; if (visivel && !antes) requestAnimationFrame(passo); }
+      document.addEventListener("visibilitychange", function () { ligar(palcoNaTela); });
+      var palcoNaTela = false;
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { palcoNaTela = es[0].isIntersecting; ligar(palcoNaTela); }, { threshold: 0.15 }).observe(palco);
+      else { palcoNaTela = true; ligar(true); }
     })();
     </script>
   </section>

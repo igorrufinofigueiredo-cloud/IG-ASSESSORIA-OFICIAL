@@ -31,7 +31,8 @@ Site institucional da IG Assessoria (duas frentes desde 14/dez/2026: sites e con
 - WhatsApp flutuante na lateral: verde, com a mesma luz que passa nos botões; do topo ao rodapé aparece, fica 9 s, some 4,5 s e volta; escondido com o aviso de privacidade ou o manual abertos.
 - Dobra do portfólio (#cases, com a Moenda): fundo preto com o mesmo quadriculado do hero (linhas de 1px a cada 30px), em linhas brancas; só nessa dobra.
 - O vídeo da Moenda é arquivo do próprio site (cases/moenda/), não embutido: só baixa e toca quando aparece na tela.
-- Case Moenda (14/dez/2026): faixa clara de canto a canto no mesmo degradê do fundo do vídeo (#FDFDFD a #EBEBE8), no computador e no celular. Computador: texto à esquerda e vídeo na altura da faixa (88vh), com as laterais do vídeo se dissolvendo no fundo. Celular: texto em cima e vídeo de borda a borda. Botão preto nessa faixa.
+- Case Moenda (14/dez/2026): faixa branca de canto a canto com o site de verdade da Moenda (pasta moenda/, cópia do artefato "Moenda | Torra e café") dentro de um notebook e de um celular desenhados em CSS, rolando sozinhos (página inteira em ~38 s) quando a faixa aparece. Frase do Reels no título ("Um site de café / que chega antes do cheiro."). Pouco texto: selo, frase, uma linha, botão preto e link "Abrir o site da Moenda". A pasta moenda/ tem noindex e, dentro da moldura, não abre links externos. O vídeo do Reels fica guardado em cases/moenda/, fora da página.
+- Favicon (14/dez/2026): logo IG real, preto sobre quadrado branco (favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png na raiz).
 - Abas do formulário (Marca e Site): a barra fica dividida em duas metades iguais, no computador e no celular.
 - Copy no ângulo Espelho, com tom de desejo (quem lê se reconhece e quer). O título do topo não muda sem Igor pedir.
 - O site não carrega nada de fora (fonte, imagem, biblioteca): tudo é embutido ou arquivo do próprio domínio.
