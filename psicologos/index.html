@@ -38,7 +38,7 @@ a{color:inherit}
 .indice a b{font-weight:500;margin-right:6px;color:#454545;transition:color .3s ease}
 .indice a.on{color:var(--branco)}.indice a.on b{color:var(--cinza-c)}
 @media (max-width:560px){.indice a{font-size:.6rem;letter-spacing:.08em;text-align:center}.indice a b{display:none}}
-.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:20%;background:var(--branco);transition:transform .6s var(--rapido)}
+.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:calc(100% / 6);background:var(--branco);transition:transform .6s var(--rapido)}
 /* dobras */
 .dobra{padding:84px 0 0;position:relative}
 .dobra+.dobra{margin-top:40px}
@@ -216,6 +216,33 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   #video>.vsl{grid-column:2;grid-row:1/span 4;margin:0 auto}
   #video>.dica{grid-column:2;grid-row:5}
 }
+
+/* próximo: leva de uma dobra para a outra */
+.prox{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding:18px 0 4px;border-top:1px solid var(--linha);text-decoration:none;color:var(--branco)}
+.prox span{display:flex;flex-direction:column;gap:7px;font:700 1.12rem/1.15 "Archivo",sans-serif;font-stretch:92%;letter-spacing:-.01em}
+.prox small{font:600 .66rem/1 "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
+.prox svg{width:64px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4;flex:0 0 auto;animation:seta 2.4s ease-in-out infinite}
+.prox:hover svg{animation-duration:1s}
+.grade .prox{color:#0B0B0B;border-top-color:rgba(0,0,0,.12)}.grade .prox small{color:#8d8c87}
+/* quem faz */
+.retrato{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:949/1180;box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08)}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.retrato figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;display:flex;flex-direction:column;gap:4px;color:#cfcfcc;font-size:.9rem;line-height:1.35}
+.retrato strong{font:700 1.45rem/1.05 "Archivo",sans-serif;font-stretch:90%;letter-spacing:-.02em;color:#fff;margin-bottom:4px}
+.fatos{list-style:none;margin-top:14px;padding:4px 20px}
+.fatos li{display:grid;gap:4px;padding:15px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.fatos li:last-child{border-bottom:0}
+.fatos b{font:700 1.04rem/1.25 "Archivo",sans-serif;color:#0B0B0B;letter-spacing:-.005em}
+.fatos span{font-size:.93rem;line-height:1.45;color:#55544f}
+@media (min-width:900px){
+  .indice{grid-template-columns:repeat(6,1fr)}
+  #video>.prox{grid-column:1/-1;grid-row:6}
+  #quem .retrato{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:start}
+  #quem .fatos{grid-column:1;grid-row:4;align-self:start;margin-top:30px}
+}
+@media (max-width:899px){.indice{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.indice a{font-size:.54rem;letter-spacing:.04em}}
 </style>
 <script>if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent))document.documentElement.classList.add("grad-ok");</script>
 </head>
@@ -236,7 +263,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       <span class="passo">Para psicólogos</span>
     </header>
     <nav class="indice" aria-label="Partes da página">
-      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#seguranca"><b>03</b>Segurança</a><a href="#marca"><b>04</b>Marca</a><a href="#convite"><b>05</b>Convite</a>
+      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#seguranca"><b>03</b>Segurança</a><a href="#marca"><b>04</b>Marca</a><a href="#quem"><b>05</b>Quem faz</a><a href="#convite"><b>06</b>Convite</a>
       <i aria-hidden="true"></i>
     </nav>
   </div>
@@ -268,6 +295,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       </button>
     </div>
     <p class="dica">2 minutos</p>
+    <a class="prox" href="#site"><span><small>Próximo</small>O site que te apresenta</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
 
   <div class="grade">
@@ -296,6 +324,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         <a class="link" href="/entrelinhas/" target="_blank" rel="noopener">Abrir o site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
+    <a class="prox larga" href="#seguranca"><span><small>Próximo</small>A segurança de quem te procura</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
 
   <section class="dobra" id="seguranca">
@@ -311,6 +340,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         <li><b>05</b><div>Nenhuma senha no código<small>Nada fica exposto para quem procura uma porta de entrada.</small></div></li>
       </ol>
     </div>
+    <a class="prox larga" href="#marca"><span><small>Próximo</small>A marca que fica na memória</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
 
   <section class="dobra" id="marca">
@@ -342,10 +372,29 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         </div>
       </div>
     </div>
+    <a class="prox larga" href="#quem"><span><small>Próximo</small>Quem faz o seu projeto</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="dobra" id="quem">
+    <div class="txt">
+      <div class="num rev"><span>05</span><em>Quem faz</em></div>
+      <h2 class="rev">Quem faz o seu site e a sua marca <em>tem nome e rosto.</em></h2>
+      <p class="lead rev">Sou o Igor Rufino, fundador da IG Assessoria e copywriter profissional. Antes de desenhar, eu escrevo: primeiro a palavra, depois a forma.</p>
+      <figure class="retrato sobe">
+        <img src="igor-rufino.webp" width="949" height="1658" alt="Igor Rufino, fundador da IG Assessoria, sentado numa poltrona de couro" loading="lazy" decoding="async">
+        <figcaption><strong>Igor Rufino</strong><span>Fundador da IG Assessoria</span><span>Copywriter profissional</span></figcaption>
+      </figure>
+      <ul class="fatos vidro sobe">
+        <li><b>Copywriter desde 2020</b><span>O texto do seu site sai de quem estuda escrita que convence.</span></li>
+        <li><b>Direto comigo</b><span>Do primeiro WhatsApp à entrega, você fala com quem faz.</span></li>
+        <li><b>Da Paraíba para o Brasil</b><span>Base em Emas. Atendo psicólogos de qualquer cidade, à distância.</span></li>
+      </ul>
+    </div>
+    <a class="prox larga" href="#convite"><span><small>Próximo</small>O convite</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
 
   <section class="dobra convite txt" id="convite">
-    <div class="num rev"><span>05</span><em>O convite</em></div>
+    <div class="num rev"><span>06</span><em>O convite</em></div>
     <h2 class="rev">Marca e site, juntos. <em>Em 20 dias úteis.</em></h2>
     <p class="lead rev">Começa com uma conversa sobre o seu consultório. Você sai dela sabendo o que mudar, mesmo que a gente não siga junto.</p>
 
