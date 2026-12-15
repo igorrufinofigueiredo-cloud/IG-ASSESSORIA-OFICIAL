@@ -42,13 +42,13 @@ a{color:inherit}
 .dobra{padding:84px 0 0;position:relative}
 .dobra+.dobra{margin-top:40px}
 .num{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
-.num span{font:800 4.6rem/.8 "Archivo",sans-serif;font-stretch:80%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(236,235,230,.35)}
+.num span{font:800 3.4rem/.8 "Archivo",sans-serif;font-stretch:80%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(236,235,230,.35)}
 .num em{font:600 .72rem/1 "Archivo",sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
 .olho{font:600 .72rem/1 "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza);margin-bottom:20px;display:flex;align-items:center;gap:10px}
 .olho::before{content:"";width:22px;height:1px;background:var(--cinza)}
 h1,h2{font-family:"Archivo",sans-serif;font-weight:700;font-stretch:90%;letter-spacing:-.03em;line-height:1.02;color:var(--branco);text-wrap:balance}
 h1{font-size:clamp(2.3rem,9.4vw,4rem)}
-h2{font-size:clamp(2rem,8vw,3.3rem)}
+h2{font-size:clamp(1.75rem,6.8vw,2.7rem)}
 h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .lead{margin-top:18px;color:var(--cinza-c);font-size:1.06rem;max-width:30em}
 .rev{opacity:0;transform:translateX(-28px);transition:opacity .9s var(--rapido),transform .9s var(--rapido)}
@@ -96,8 +96,8 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .paginas figcaption b{color:#c9d3e6;font-weight:600}
 /* convite */
 .convite{padding-bottom:20px}
-.oferta{margin-top:38px;position:relative;border-radius:28px;padding:1px;background:linear-gradient(160deg,rgba(236,235,230,.55),rgba(236,235,230,.06) 40%,rgba(236,235,230,.05) 70%,rgba(236,235,230,.4))}
-.oferta__in{border-radius:27px;background:radial-gradient(120% 80% at 50% 0%,#1b1b1b 0%,#0d0d0d 60%);padding:30px 24px 28px}
+.oferta{margin-top:38px;position:relative;border-radius:28px;padding:1px;background:linear-gradient(160deg,rgba(223,193,154,.55),rgba(236,235,230,.06) 40%,rgba(236,235,230,.05) 70%,rgba(223,193,154,.4))}
+.oferta__in{border-radius:27px;background:linear-gradient(180deg,rgba(28,28,28,.72),rgba(12,12,12,.6));-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);padding:30px 24px 28px}
 .oferta__tit{font:700 1.4rem/1.1 "Archivo",sans-serif;font-stretch:90%;color:var(--branco);letter-spacing:-.02em}
 .oferta__tit span{color:#7d7d7a}
 .cols{display:grid;gap:22px;margin-top:24px}
@@ -126,6 +126,30 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .trilha li{counter-increment:p;border-top:1.5px solid rgba(236,235,230,.5);padding-top:12px;font:600 .82rem/1.25 "Archivo",sans-serif;color:var(--branco)}
 .trilha li::before{content:"0" counter(p);display:block;font-weight:500;font-size:.66rem;letter-spacing:.14em;color:var(--cinza);margin-bottom:6px}
 .trilha li span{display:block;font:400 .78rem/1.35 "Inter",sans-serif;color:var(--cinza);margin-top:4px}
+/* fundo quadriculado (linhas brancas finas, como no site da IG) */
+.grade{position:relative;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:30px 30px;background-position:center top;padding-bottom:90px;margin-top:70px;border-top:1px solid var(--linha)}
+.grade::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 40%,transparent 35%,var(--preto) 100%)}
+.grade>*{position:relative}
+.grade .dobra:first-child{padding-top:76px}
+/* vidro */
+.vidro{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -32px rgba(0,0,0,.85)}
+.lista.vidro{border-top:1px solid rgba(255,255,255,.13);padding:4px 20px}
+.lista.vidro li:last-child{border-bottom:0}
+.ex{margin-top:34px;padding:26px 20px 28px;color:var(--gelo)}
+.ex h3{font:700 clamp(1.3rem,5.4vw,1.8rem)/1.08 "Archivo",sans-serif;font-stretch:90%;letter-spacing:-.02em;margin-top:14px;color:var(--branco);text-wrap:balance}
+.ex p{font-size:.9rem;margin-top:6px;color:var(--cinza)}
+.ex .selo{color:var(--cinza-c)}
+.ex .aparelhos{margin-top:24px}
+.ex .link{color:var(--branco)}
+.ex .paginas{margin-top:22px;gap:14px}
+.ex .paginas figcaption{color:var(--cinza)}.ex .paginas figcaption b{color:var(--cinza-c)}
+.trilha.vidro{padding:18px 16px;grid-template-columns:repeat(2,1fr);gap:18px 14px}
+@media (min-width:700px){.trilha.vidro{grid-template-columns:repeat(4,1fr)}}
+.trilha.vidro li{border-top-color:rgba(236,235,230,.35)}
+/* valor em ouro degradê com branco (fora do navegador do Instagram, onde o degradê no texto vira faixa) */
+.valor__num,.valor__num small{color:#dfc19a}
+.grad-ok .valor__num{background:linear-gradient(100deg,#c49a5e 0%,#dfc19a 30%,#ffffff 55%,#dfc19a 78%,#c49a5e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-ok .valor__num small{color:transparent}
 /* rodapé */
 .rodape{border-top:1px solid var(--linha);margin-top:84px;padding:26px 0 calc(30px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .credito{display:inline-flex;align-items:baseline;margin:0;color:#c4c4cc;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;line-height:1;white-space:nowrap}
@@ -135,13 +159,14 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 @media (min-width:900px){
   body{font-size:17px}
   .dobra{padding-top:120px}
-  .num span{font-size:6rem}
+  .num span{font-size:4.4rem}
   .faixa{padding:64px 0 70px}
   .paginas{gap:26px;max-width:900px;margin-inline:auto}
   .cols{grid-template-columns:1fr 1fr}
   .oferta__in{padding:44px 44px 38px}
 }
 </style>
+<script>if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent))document.documentElement.classList.add("grad-ok");</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -180,12 +205,13 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
     <p class="dica">2 minutos</p>
   </section>
 
+  <div class="grade">
   <section class="dobra" id="site">
     <div class="txt">
       <div class="num rev"><span>02</span><em>O site</em></div>
       <h2 class="rev">Onde o paciente te conhece <em>antes da primeira sessão.</em></h2>
       <p class="lead rev">Ele pesquisa o seu nome antes de mandar mensagem. O site responde por você.</p>
-      <ol class="lista sobe">
+      <ol class="lista vidro sobe">
         <li><b>01</b>Quem você é, na primeira tela</li>
         <li><b>02</b>WhatsApp à vista</li>
         <li><b>03</b>Sua formação, com calma</li>
@@ -193,9 +219,9 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         <li><b>05</b>Texto com a sua voz</li>
       </ol>
     </div>
-    <div class="faixa faixa--clara">
-      <div class="larga">
-        <div class="faixa__cab"><span class="selo">Exemplo criado pela IG</span></div>
+    <div class="larga">
+      <div class="ex vidro sobe">
+        <span class="selo">Exemplo criado pela IG</span>
         <h3>Entrelinhas, um site de psicanálise.</h3>
         <p>Analista e dados fictícios.</p>
         <div class="aparelhos sobe" aria-hidden="true">
@@ -213,9 +239,9 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       <h2 class="rev">O jeito como você é lembrado <em>quando não está na sala.</em></h2>
       <p class="lead rev">Nome, símbolo, cores e tom falando a mesma língua, do Instagram ao cartão.</p>
     </div>
-    <div class="faixa faixa--noite">
-      <div class="larga">
-        <div class="faixa__cab"><span class="selo">Exemplo criado pela IG</span></div>
+    <div class="larga">
+      <div class="ex vidro sobe">
+        <span class="selo">Exemplo criado pela IG</span>
         <h3>Prumo, o manual de marca completo.</h3>
         <p>Marca conceitual de fisioterapia, página por página.</p>
         <div class="paginas">
@@ -256,13 +282,14 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       </div>
     </div>
 
-    <ol class="trilha sobe">
+    <ol class="trilha vidro sobe">
       <li>Conversa<span>Olhamos sua marca atual</span></li>
       <li>Entrada<span>R$ 397 e começamos</span></li>
       <li>Marca<span>Você aprova cada decisão</span></li>
       <li>Site no ar<span>Com a sua cara</span></li>
     </ol>
   </section>
+  </div>
 </main>
 
 <footer class="rodape">
