@@ -164,6 +164,23 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .valor__num,.valor__num small{color:#dfc19a}
 .grad-ok .valor__num{background:linear-gradient(100deg,#c49a5e 0%,#dfc19a 30%,#ffffff 55%,#dfc19a 78%,#c49a5e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-ok .valor__num small{color:transparent}
+/* capa de abertura */
+.capa{background:#000;position:relative}
+.capa__in{position:relative;width:min(100%,640px);margin:0 auto;height:calc(100svh - 92px);min-height:560px;max-height:980px;overflow:hidden}
+.capa__in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:contrast(1.06);animation:capaZoom 14s ease-out both}
+@keyframes capaZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.capa__in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 72%,#000 100%)}
+.capa__topo{position:absolute;z-index:2;top:22px;left:22px;right:22px;display:flex;align-items:center;justify-content:flex-end}
+.capa__marca{display:inline-flex;align-items:baseline;gap:5px;color:#fff;font:700 13px/1 "Archivo",sans-serif;letter-spacing:.02em}
+.capa__marca svg{width:19px;height:23.6px;position:relative;top:1.6px}
+.capa__selo{font:500 .82rem/1 "Inter",sans-serif;color:#0B0B0B;background:#F5F4F0;border-radius:999px;padding:10px 16px}
+.capa__texto{position:absolute;z-index:2;left:22px;right:22px;bottom:30px}
+.capa__sub{font:400 clamp(1.05rem,4.6vw,1.35rem)/1.3 "Inter",sans-serif;color:#cfcfcc;max-width:20em}
+.capa__tit{font:600 clamp(3.4rem,17vw,6.4rem)/.95 "Archivo",sans-serif;font-stretch:88%;letter-spacing:-.045em;color:#fff;margin-top:14px}
+.capa__pe{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22);font:500 .85rem/1.2 "Inter",sans-serif;color:#a9a9a6;text-decoration:none}
+.capa__pe svg{width:64px;height:14px;stroke:#fff;fill:none;stroke-width:1.4;flex:0 0 auto;animation:seta 2.4s ease-in-out infinite}
+@keyframes seta{50%{transform:translateX(6px)}}
+#video h2.h1{font-size:clamp(2.3rem,9.4vw,4rem)}
 /* lista com linha de apoio */
 .lista li div{display:block}.lista li small{display:block;font:400 .9rem/1.4 "Inter",sans-serif;color:#6f6e69;margin-top:4px;letter-spacing:0}
 /* por que a marca importa */
@@ -215,9 +232,23 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 </div>
 
 <main>
+  <section class="capa" aria-label="Abertura">
+    <div class="capa__in">
+      <img src="capa-abertura.webp" width="736" height="982" alt="Pessoa olhando através de uma lente redonda, com o olho ampliado" fetchpriority="high" decoding="async">
+      <div class="capa__topo">
+        <span class="capa__selo">Para psicólogos</span>
+      </div>
+      <div class="capa__texto">
+        <p class="capa__sub">Para quem já faz um trabalho sério e ainda não é visto(a) assim.</p>
+        <h1 class="capa__tit">Seja visto(a).</h1>
+        <a class="capa__pe" href="#video">Assista ao vídeo de 2 minutos<svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <section class="dobra txt" id="video">
     <p class="olho rev">Para psicólogos</p>
-    <h1 class="rev">Você ensina as pessoas a se enxergarem. <em>Está na hora de ser enxergado.</em></h1>
+    <h2 class="rev h1">Você ensina as pessoas a se enxergarem. <em>Está na hora de ser enxergado.</em></h2>
     <div class="vsl sobe" id="vsl">
       <video id="vsl-video" src="vsl-v4.mp4" poster="capa.webp" playsinline preload="metadata" aria-label="Vídeo da IG Assessoria para psicólogos"></video>
       <button class="vsl__play" id="vsl-play" type="button" aria-label="Assistir ao vídeo com som">
