@@ -217,6 +217,58 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   #video>.dica{grid-column:2;grid-row:5}
 }
 
+/* v3: Instagram x site, fichas dos exemplos, camadas de segurança, perguntas e fecho */
+.duo{margin-top:34px;padding:24px 22px 22px;border-radius:22px;background:#0B0B0B;color:var(--gelo)}
+.duo__tit{font:600 .68rem/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
+.duo__frase{font:700 1.3rem/1.2 "Archivo",sans-serif;font-stretch:92%;letter-spacing:-.015em;color:#fff;margin-top:12px;text-wrap:balance}
+.duo__cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid var(--linha)}
+.duo h4{font:600 .66rem/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza-c);margin-bottom:10px}
+.duo ul{list-style:none;display:grid;gap:8px}
+.duo li{font-size:.9rem;line-height:1.35;color:var(--gelo)}
+.duo__pe{margin-top:18px;font-size:.86rem;color:var(--cinza)}
+.ficha{display:grid;gap:10px;margin-top:16px}
+.ficha div{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.ficha dt{font:600 .62rem/1.3 "Archivo",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d8c87}
+.ficha dd{font-size:.93rem;line-height:1.45;color:#2a2a28}
+.franca{margin-top:30px;padding:22px 22px 20px}
+.franca strong{display:block;font:700 1.05rem/1.2 "Archivo",sans-serif;color:#0B0B0B}
+.franca p{font-size:.95rem;color:#55544f;margin-top:8px}
+.camadas{display:grid;gap:26px;margin-top:34px}
+.camada h3{display:flex;align-items:baseline;gap:12px;font:700 1.05rem/1.2 "Archivo",sans-serif;color:#0B0B0B;padding-bottom:12px;border-bottom:1.5px solid #0B0B0B}
+.camada h3 b{font:500 .7rem/1 "Archivo",sans-serif;letter-spacing:.12em;color:#8d8c87}
+.camada ul{list-style:none}
+.camada li{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:.95rem;line-height:1.45;color:#2a2a28}
+.camadas__pe{font-size:.9rem;color:#6f6e69;line-height:1.5}
+.oferta__sub{color:var(--cinza-c);font-size:.95rem;margin-top:10px;max-width:30em}
+.incluso{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.incluso li{border:1px solid var(--linha);border-radius:999px;padding:8px 13px;font-size:.84rem;color:var(--gelo)}
+.valor__pix{color:var(--cinza-c);font-size:.95rem}
+.faq{margin-top:56px}
+.faq h3,.fecho h3{font:700 clamp(1.45rem,5.6vw,2rem)/1.08 "Archivo",sans-serif;font-stretch:90%;letter-spacing:-.025em;color:#0B0B0B;text-wrap:balance}
+.faq h3{margin-bottom:14px}
+.faq details{border-bottom:1px solid rgba(0,0,0,.1)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;font:600 1.02rem/1.3 "Archivo",sans-serif;color:#0B0B0B}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:relative;width:14px;height:14px;flex:0 0 auto}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1.5px;background:#0B0B0B;transition:transform .3s var(--rapido)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 0 18px;color:#55544f;font-size:.97rem;max-width:40em}
+.faq summary:focus-visible{outline:2px solid #8d8c87;outline-offset:4px}
+.fecho{margin-top:64px;padding-top:40px;border-top:1px solid rgba(0,0,0,.12)}
+.fecho p{color:#55544f!important;font-size:1rem!important;max-width:30em;margin:12px auto 0}
+@media (min-width:900px){
+  .dobra>.txt>.duo{grid-column:1/-1;grid-row:5;margin-top:44px;padding:30px 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+  .duo__tit,.duo__frase,.duo__pe{grid-column:1}.duo__cols{grid-column:2;grid-row:1/span 3;margin-top:0;padding-top:0;border-top:0}
+  .dobra>.txt>.franca{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:start}
+  .dobra>.txt>.camadas{grid-column:1/-1;grid-row:5;margin-top:48px;grid-template-columns:repeat(3,1fr);column-gap:40px}
+  .camadas__pe{grid-column:1/-1}
+  #convite>.faq{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;margin-top:80px}
+  .faq h3{grid-column:1;grid-row:1/span 12;align-self:start;margin:0}
+  .faq details{grid-column:2}
+  .faq details:first-of-type{border-top:1px solid rgba(0,0,0,.1)}
+  #convite>.fecho{grid-row:6}
+}
 /* próximo: leva de uma dobra para a outra */
 .prox{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding:18px 0 4px;border-top:1px solid var(--linha);text-decoration:none;color:var(--branco)}
 .prox span{display:flex;flex-direction:column;gap:7px;font:700 1.12rem/1.15 "Archivo",sans-serif;font-stretch:92%;letter-spacing:-.01em}
@@ -277,7 +329,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         <span class="capa__selo">Para psicólogos</span>
       </div>
       <div class="capa__texto">
-        <p class="capa__sub">Para quem já faz um trabalho sério e ainda não é visto(a) assim.</p>
+        <p class="capa__sub">Marca e site para psicólogos que já fazem um trabalho sério e ainda não são vistos assim.</p>
         <h1 class="capa__tit">Seja visto(a).</h1>
         <a class="capa__pe" href="#video">Assista ao vídeo de 2 minutos<svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
       </div>
@@ -303,19 +355,33 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
     <div class="txt">
       <div class="num rev"><span>02</span><em>O site</em></div>
       <h2 class="rev">Onde o paciente te conhece <em>antes da primeira sessão.</em></h2>
-      <p class="lead rev">Ele pesquisa o seu nome antes de mandar mensagem. O site responde por você.</p>
+      <p class="lead rev">Ele pesquisa o seu nome antes de mandar mensagem. O site organiza sua trajetória, sua formação, sua abordagem e o jeito como você atende, num endereço que é seu.</p>
       <ol class="lista vidro sobe">
         <li><b>01</b>Quem você é, na primeira tela</li>
-        <li><b>02</b>WhatsApp à vista</li>
-        <li><b>03</b>Sua formação, com calma</li>
-        <li><b>04</b>Rápido no celular</li>
+        <li><b>02</b>Formação e abordagem</li>
+        <li><b>03</b>Presencial, online ou os dois</li>
+        <li><b>04</b>WhatsApp à vista</li>
         <li><b>05</b>Texto com a sua voz</li>
       </ol>
+      <div class="duo sobe">
+        <p class="duo__tit">Já tem Instagram? Ótimo.</p>
+        <p class="duo__frase">Seu Instagram aproxima. Seu site organiza e apresenta o seu trabalho.</p>
+        <div class="duo__cols">
+          <div><h4>Instagram</h4><ul><li>Relacionamento</li><li>Conteúdo do dia a dia</li><li>Conversa com quem te segue</li><li>Ser descoberto(a)</li></ul></div>
+          <div><h4>Site</h4><ul><li>Apresentação profissional</li><li>Trajetória e formação</li><li>Tudo num só lugar</li><li>Um endereço seu, fora do algoritmo</li><li>Pode ser encontrado no Google</li></ul></div>
+        </div>
+        <p class="duo__pe">Um leva ao outro: o site na bio do Instagram, o Instagram dentro do site.</p>
+      </div>
     </div>
     <div class="larga">
       <div class="ex vidro sobe">
         <span class="selo">Exemplo criado pela IG</span>
         <h3>Entrelinhas, um site de psicanálise.</h3>
+        <dl class="ficha">
+          <div><dt>Conceito</dt><dd>O que fica entre as linhas: a escuta do que não foi dito.</dd></div>
+          <div><dt>Decisão</dt><dd>O site abre devagar, como uma primeira sessão. Começa fechado e se revela com a rolagem.</dd></div>
+          <div><dt>Identidade</dt><dd>Bordô, papel e tinta. Cores de consultório, sem cara de clínica.</dd></div>
+        </dl>
         <div class="aparelhos sobe" aria-hidden="true">
           <div class="note"><div class="note__tela"><video data-auto src="/cases/entrelinhas/tela-desktop.mp4" poster="/cases/entrelinhas/capa-desktop.webp" muted loop playsinline preload="none"></video></div><div class="note__base"></div></div>
           <div class="cel"><video data-auto src="/cases/entrelinhas/tela-celular.mp4" poster="/cases/entrelinhas/capa-celular.webp" muted loop playsinline preload="none"></video></div>
@@ -329,15 +395,43 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   <section class="dobra" id="seguranca">
     <div class="txt">
       <div class="num rev"><span>03</span><em>A segurança</em></div>
-      <h2 class="rev">Quem te confia a própria história <em>precisa confiar no seu site.</em></h2>
-      <p class="lead rev">Na LGPD, dado de saúde é dado sensível. O site cuida disso com o mesmo zelo que você tem na sala.</p>
-      <ol class="lista vidro sobe">
-        <li><b>01</b><div>Cadeado em todas as páginas<small>Conexão protegida do primeiro ao último clique.</small></div></li>
-        <li><b>02</b><div>Privacidade em dia com a LGPD<small>Aviso de cookies e política de privacidade claros.</small></div></li>
-        <li><b>03</b><div>Formulário protegido<small>Barreira contra robôs e mensagens falsas.</small></div></li>
-        <li><b>04</b><div>Sua página não vira isca<small>Ninguém exibe o seu site dentro de outro para enganar paciente.</small></div></li>
-        <li><b>05</b><div>Nenhuma senha no código<small>Nada fica exposto para quem procura uma porta de entrada.</small></div></li>
-      </ol>
+      <h2 class="rev">Sua presença digital <em>também precisa de cuidado.</em></h2>
+      <p class="lead rev">Quem te procura vai confiar a você a própria história. O site precisa merecer essa confiança desde o primeiro clique, com responsabilidade e sem susto.</p>
+      <div class="franca vidro sobe">
+        <strong>Uma conversa franca</strong>
+        <p>O cadeado (HTTPS) protege o caminho entre o navegador e o site. Sozinho, ele não garante a segurança de todos os dados.</p>
+        <p>Nenhum site é inviolável. O trabalho sério é ter poucas portas de entrada e cuidar bem de cada uma.</p>
+      </div>
+      <div class="camadas sobe">
+        <div class="camada">
+          <h3><b>01</b>Já vem no projeto</h3>
+          <ul>
+            <li>Cadeado (HTTPS) em todas as páginas</li>
+            <li>Sem painel de login nem banco de dados no site: menos portas de entrada</li>
+            <li>Contato pelo WhatsApp, sem campo para relato clínico, diagnóstico ou informação íntima</li>
+            <li>Aviso de cookies e política de privacidade: o que é coletado, para quê e quais serviços de terceiros entram</li>
+            <li>Ninguém consegue exibir o seu site dentro de outro para enganar paciente</li>
+            <li>Nenhuma senha ou chave escrita no código</li>
+            <li>Domínio no seu nome, com os acessos e os arquivos do site entregues a você</li>
+          </ul>
+        </div>
+        <div class="camada">
+          <h3><b>02</b>Pode entrar no seu projeto</h3>
+          <ul>
+            <li>Formulário só com nome e contato, barreira contra robôs, prazo de guarda e caminho para pedir a exclusão dos dados</li>
+            <li>Medição de visitas apenas de quem aceitar os cookies</li>
+            <li>Verificação em duas etapas nas contas do domínio, configurada com você</li>
+          </ul>
+        </div>
+        <div class="camada">
+          <h3><b>03</b>Depende de serviço à parte</h3>
+          <ul>
+            <li>Atualizações, cópias de segurança e acompanhamento depois dos 30 dias de garantia: plano mensal opcional</li>
+            <li>Adequação completa do consultório à LGPD: orientação jurídica específica</li>
+          </ul>
+        </div>
+        <p class="camadas__pe">O cuidado é dividido. A IG responde pela estrutura que constrói. As contas, o atendimento e os registros clínicos seguem sob a sua responsabilidade profissional.</p>
+      </div>
     </div>
     <a class="prox larga" href="#marca"><span><small>Próximo</small>A marca que fica na memória</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
@@ -357,7 +451,11 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       <div class="ex vidro sobe">
         <span class="selo">Exemplo criado pela IG</span>
         <h3>Prumo, o manual de marca completo.</h3>
-        <p>Marca de fisioterapia, página por página.</p>
+        <dl class="ficha">
+          <div><dt>Conceito</dt><dd>A fisioterapia começa pela data em que termina.</dd></div>
+          <div><dt>Decisão</dt><dd>Uma linha só, eixo e alinhamento, em azul escuro e branco.</dd></div>
+          <div><dt>Construção</dt><dd>Do símbolo ao jeito de falar, página por página.</dd></div>
+        </dl>
         <div class="paginas">
           <figure class="sobe"><img src="/cases/prumo/01-d.webp" width="2016" height="1204" alt="Manual da Prumo: capa" loading="eager" decoding="async"><figcaption><b>01</b>Capa</figcaption></figure>
           <figure class="sobe"><img src="/cases/prumo/02-d.webp" width="2016" height="1631" alt="Manual da Prumo: plataforma da marca" loading="lazy" decoding="async"><figcaption><b>02</b>Plataforma da marca</figcaption></figure>
@@ -378,14 +476,15 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
     <div class="txt">
       <div class="num rev"><span>05</span><em>Quem faz</em></div>
       <h2 class="rev">Quem faz o seu site e a sua marca <em>tem nome e rosto.</em></h2>
-      <p class="lead rev">Sou o Igor Rufino, fundador da IG Assessoria e copywriter profissional. Antes de desenhar, eu escrevo: primeiro a palavra, depois a forma.</p>
+      <p class="lead rev">Sou o Igor Rufino, fundador da IG Assessoria e copywriter profissional. Cuido do raciocínio, da comunicação e da execução do seu projeto.</p>
       <figure class="retrato sobe">
         <img src="igor-rufino.webp" width="949" height="1658" alt="Igor Rufino, fundador da IG Assessoria, sentado numa poltrona de couro" loading="lazy" decoding="async">
         <figcaption><strong>Igor Rufino</strong><span>Fundador da IG Assessoria</span><span>Copywriter profissional</span></figcaption>
       </figure>
       <ul class="fatos vidro sobe">
-        <li><b>Copywriter desde 2020</b><span>O texto do seu site sai de quem estuda escrita que convence.</span></li>
-        <li><b>Direto comigo</b><span>Do primeiro WhatsApp à entrega, você fala com quem faz.</span></li>
+        <li><b>Copywriter desde 2020</b><span>Eu escrevo os textos do seu site, com a sua voz.</span></li>
+        <li><b>Estratégia antes do visual</b><span>Primeiro decidimos o que você precisa comunicar. Depois vêm cor e forma.</span></li>
+        <li><b>Direto comigo, sem intermediários</b><span>Do primeiro WhatsApp à entrega, quem conversa com você é quem pensa e faz o projeto.</span></li>
         <li><b>Da Paraíba para o Brasil</b><span>Base em Emas. Atendo psicólogos de qualquer cidade, à distância.</span></li>
       </ul>
     </div>
@@ -400,23 +499,44 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
     <div class="oferta sobe">
       <div class="oferta__in">
         <p class="oferta__tit">Marca + Site <span>para psicólogos</span></p>
+        <p class="oferta__sub">Uma identidade e um site construídos juntos, para dizerem a mesma coisa em todo lugar.</p>
         <div class="cols">
           <div><h4>Marca</h4><ul><li>Posicionamento</li><li>Símbolo e assinatura</li><li>Cores e tipografia</li><li>Manual da marca</li></ul></div>
-          <div><h4>Site</h4><ul><li>Site completo no ar</li><li>Pensado para o celular</li><li>WhatsApp à vista</li><li>Rápido e seguro</li><li>2 rodadas de ajuste</li></ul></div>
+          <div><h4>Site</h4><ul><li>Site completo no ar</li><li>Textos escritos para você</li><li>Pensado para o celular</li><li>WhatsApp à vista</li><li>Rápido e seguro</li><li>2 rodadas de ajuste</li></ul></div>
         </div>
+        <ul class="incluso"><li>Domínio do 1º ano, no seu nome</li><li>Hospedagem sem mensalidade</li><li>Garantia de 30 dias</li></ul>
         <div class="valor">
           <p class="valor__de">Investimento</p>
           <p class="valor__num"><small>R$</small>2.997</p>
           <p class="valor__parc">Entrada de <strong>R$ 397</strong> + <strong>10x de R$ 260</strong> no cartão</p>
+          <p class="valor__pix">ou R$ 2.997 no Pix, à vista</p>
           <p class="selo-prazo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Entrega em 20 dias úteis</p>
         </div>
-        <a class="button" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor%21%20Vi%20o%20v%C3%ADdeo%20para%20psic%C3%B3logos%20e%20quero%20marcar%20a%20conversa%20sobre%20a%20minha%20marca%20e%20o%20meu%20site." target="_blank" rel="noopener">Quero Marcar a Conversa</a>
+        <a class="button" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor%21%20Vi%20a%20proposta%20de%20marca%20e%20site%20para%20psic%C3%B3logos%20e%20quero%20conversar%20sobre%20o%20meu%20projeto." target="_blank" rel="noopener">Quero Marcar a Conversa</a>
         <p class="miuda">Conversa direta com o Igor, pelo WhatsApp.</p>
       </div>
     </div>
 
+    <div class="faq sobe">
+      <h3>Perguntas antes de decidir</h3>
+        <details><summary>Já tenho Instagram. Preciso de um site?<i aria-hidden="true"></i></summary><p>O Instagram continua. Ele aproxima e mantém a conversa. O site organiza sua formação, sua abordagem e o jeito como você atende num endereço seu, que não depende do algoritmo e pode ser encontrado no Google.</p></details>
+        <details><summary>Atendo somente online. Faz sentido ter um site?<i aria-hidden="true"></i></summary><p>Faz, e talvez ainda mais. Quem atende online é procurado por gente de outras cidades, que não chegou por indicação. O site mostra quem você é, como funciona a sessão online e como marcar.</p></details>
+        <details><summary>Nunca tive uma identidade visual. Como começamos?<i aria-hidden="true"></i></summary><p>Por uma conversa sobre a sua atuação, o seu público e como você quer ser percebido(a). Dela sai o posicionamento. Só depois vêm símbolo, cores e tipografia. No fim, você recebe o manual para usar a marca no Instagram, no site e no consultório.</p></details>
+        <details><summary>Quem escreve os textos do site?<i aria-hidden="true"></i></summary><p>Eu escrevo, a partir da nossa conversa e do que você me passar sobre formação, abordagem e atendimento. Você lê e aprova antes de o site ir ao ar.</p></details>
+        <details><summary>O domínio ficará em meu nome?<i aria-hidden="true"></i></summary><p>Sim. O domínio é registrado no seu nome, e o primeiro ano já está incluído no projeto. Depois, a renovação anual fica com você, e os acessos são seus.</p></details>
+        <details><summary>O site funciona em celulares?<i aria-hidden="true"></i></summary><p>Sim. Ele é pensado primeiro para o celular, que é onde muita gente vai te procurar, e testado também no computador.</p></details>
+        <details><summary>O site possui certificado SSL?<i aria-hidden="true"></i></summary><p>Sim. Todas as páginas abrem com cadeado (HTTPS). Ele protege o caminho entre o navegador e o site. Os outros cuidados estão na parte de segurança desta página.</p></details>
+        <details><summary>Como funciona a privacidade das informações?<i aria-hidden="true"></i></summary><p>O site pede só o necessário para o contato e não tem campo para relato clínico. Entram o aviso de cookies e a política de privacidade, dizendo o que é coletado e para quê. A adequação completa do consultório à LGPD envolve outras rotinas e pede orientação jurídica.</p></details>
+        <details><summary>Posso atualizar meu site depois da entrega?<i aria-hidden="true"></i></summary><p>Pode. Durante os 30 dias de garantia, eu corrijo qualquer problema de funcionamento. Depois, as atualizações entram no plano mensal de manutenção, que é opcional.</p></details>
+        <details><summary>A hospedagem está incluída?<i aria-hidden="true"></i></summary><p>Sim, sem mensalidade. O site fica publicado numa hospedagem sem custo mensal para você.</p></details>
+        <details><summary>O que acontece depois da entrega?<i aria-hidden="true"></i></summary><p>Você recebe o site no ar, os arquivos do site e da marca e os acessos do domínio. Por 30 dias, a garantia técnica cobre problemas de funcionamento. Depois, se quiser, segue com o plano mensal.</p></details>
+        <details><summary>Como funciona o pagamento?<i aria-hidden="true"></i></summary><p>R$ 2.997 no Pix, à vista, ou entrada de R$ 397 e mais 10x de R$ 260 no cartão. O projeto começa com a entrada.</p></details>
+    </div>
+
     <div class="fecho sobe">
-      <a class="button button--preto" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor%21%20Vi%20o%20v%C3%ADdeo%20para%20psic%C3%B3logos%20e%20quero%20marcar%20a%20conversa%20sobre%20a%20minha%20marca%20e%20o%20meu%20site." target="_blank" rel="noopener">Marcar a Primeira Conversa</a>
+      <h3>Vamos conversar sobre a apresentação do seu trabalho?</h3>
+      <p>Conte um pouco sobre a sua atuação. Vamos entender o que a sua marca e a sua presença digital precisam comunicar.</p>
+      <a class="button button--preto" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor%21%20Vim%20pela%20p%C3%A1gina%20para%20psic%C3%B3logos%20e%20quero%20conversar%20sobre%20a%20apresenta%C3%A7%C3%A3o%20do%20meu%20trabalho.%20Eu%20atuo%20com%20" target="_blank" rel="noopener">Marcar a Primeira Conversa</a>
     </div>
   </section>
   </div>
