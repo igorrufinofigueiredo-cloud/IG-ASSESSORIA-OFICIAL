@@ -33,11 +33,12 @@ a{color:inherit}
 .marca svg{width:17.7px;height:22px;flex:0 0 auto;position:relative;top:.99px}
 .marca__nome{font-family:"Archivo","Inter",sans-serif;font-size:11.8px;line-height:1;letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:block}
 .passo{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--cinza)}
-.indice{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.indice{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
 .indice a{text-decoration:none;color:#5f5f5f;font:600 .7rem/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 0 12px;transition:color .3s ease}
 .indice a b{font-weight:500;margin-right:6px;color:#454545;transition:color .3s ease}
 .indice a.on{color:var(--branco)}.indice a.on b{color:var(--cinza-c)}
-.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:25%;background:var(--branco);transition:transform .6s var(--rapido)}
+@media (max-width:560px){.indice a{font-size:.6rem;letter-spacing:.08em;text-align:center}.indice a b{display:none}}
+.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:20%;background:var(--branco);transition:transform .6s var(--rapido)}
 /* dobras */
 .dobra{padding:84px 0 0;position:relative}
 .dobra+.dobra{margin-top:40px}
@@ -163,6 +164,15 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .valor__num,.valor__num small{color:#dfc19a}
 .grad-ok .valor__num{background:linear-gradient(100deg,#c49a5e 0%,#dfc19a 30%,#ffffff 55%,#dfc19a 78%,#c49a5e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-ok .valor__num small{color:transparent}
+/* lista com linha de apoio */
+.lista li div{display:block}.lista li small{display:block;font:400 .9rem/1.4 "Inter",sans-serif;color:#6f6e69;margin-top:4px;letter-spacing:0}
+/* por que a marca importa */
+.porque{display:grid;gap:12px;margin-top:30px}
+.porque .vidro{padding:20px 20px 22px}
+.porque b{display:block;font:600 .66rem/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8c87}
+.porque strong{display:block;font:700 1.15rem/1.2 "Archivo",sans-serif;font-stretch:92%;color:#0B0B0B;margin-top:10px;letter-spacing:-.01em}
+.porque span{display:block;color:#55544f;font-size:.95rem;margin-top:6px}
+@media (min-width:900px){.porque{grid-template-columns:repeat(3,1fr)}}
 /* rodapé */
 .rodape{border-top:1px solid var(--linha);margin-top:0;padding:26px 0 calc(30px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .credito{display:inline-flex;align-items:baseline;margin:0;color:#c4c4cc;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;line-height:1;white-space:nowrap}
@@ -198,7 +208,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       <span class="passo">Para psicólogos</span>
     </header>
     <nav class="indice" aria-label="Partes da página">
-      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#marca"><b>03</b>Marca</a><a href="#convite"><b>04</b>Convite</a>
+      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#seguranca"><b>03</b>Segurança</a><a href="#marca"><b>04</b>Marca</a><a href="#convite"><b>05</b>Convite</a>
       <i aria-hidden="true"></i>
     </nav>
   </div>
@@ -246,11 +256,31 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
     </div>
   </section>
 
+  <section class="dobra" id="seguranca">
+    <div class="txt">
+      <div class="num rev"><span>03</span><em>A segurança</em></div>
+      <h2 class="rev">Quem te confia a própria história <em>precisa confiar no seu site.</em></h2>
+      <p class="lead rev">Na LGPD, dado de saúde é dado sensível. O site cuida disso com o mesmo zelo que você tem na sala.</p>
+      <ol class="lista vidro sobe">
+        <li><b>01</b><div>Cadeado em todas as páginas<small>Conexão protegida do primeiro ao último clique.</small></div></li>
+        <li><b>02</b><div>Privacidade em dia com a LGPD<small>Aviso de cookies e política de privacidade claros.</small></div></li>
+        <li><b>03</b><div>Formulário protegido<small>Barreira contra robôs e mensagens falsas.</small></div></li>
+        <li><b>04</b><div>Sua página não vira isca<small>Ninguém exibe o seu site dentro de outro para enganar paciente.</small></div></li>
+        <li><b>05</b><div>Nenhuma senha no código<small>Nada fica exposto para quem procura uma porta de entrada.</small></div></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="dobra" id="marca">
     <div class="txt">
-      <div class="num rev"><span>03</span><em>A marca</em></div>
+      <div class="num rev"><span>04</span><em>A marca</em></div>
       <h2 class="rev">O jeito como você é lembrado <em>quando não está na sala.</em></h2>
       <p class="lead rev">Nome, símbolo, cores e tom falando a mesma língua, do Instagram ao cartão.</p>
+      <div class="porque">
+        <div class="vidro sobe"><b>01 · Reconhecimento</b><strong>Você é lembrado de longe.</strong><span>Antes de ler o seu nome, o paciente já sabe que é você.</span></div>
+        <div class="vidro sobe"><b>02 · Confiança</b><strong>Coerência passa seriedade.</strong><span>Instagram, site e consultório contando a mesma história.</span></div>
+        <div class="vidro sobe"><b>03 · Valor</b><strong>Especialista não disputa preço.</strong><span>Quem é percebido pelo que faz deixa de ser comparado com qualquer um.</span></div>
+      </div>
     </div>
     <div class="larga">
       <div class="ex vidro sobe">
@@ -273,7 +303,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   </section>
 
   <section class="dobra convite txt" id="convite">
-    <div class="num rev"><span>04</span><em>O convite</em></div>
+    <div class="num rev"><span>05</span><em>O convite</em></div>
     <h2 class="rev">Marca e site, juntos. <em>Em 20 dias úteis.</em></h2>
     <p class="lead rev">Começa com uma conversa sobre o seu consultório. Você sai dela sabendo o que mudar, mesmo que a gente não siga junto.</p>
 
@@ -331,7 +361,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   // índice acompanha a dobra
   var links=[].slice.call(document.querySelectorAll('.indice a')), barra=document.querySelector('.indice i');
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function marca(){var y=window.scrollY+innerHeight*.35, k=0; secs.forEach(function(s,i){if(s.offsetTop<=y)k=i;});
+  function marca(){var y=window.scrollY+innerHeight*.35, k=0; secs.forEach(function(s,i){if(s.getBoundingClientRect().top+window.scrollY<=y)k=i;});
     links.forEach(function(a,i){a.classList.toggle('on',i===k);}); barra.style.transform='translateX('+(k*100)+'%)';}
   window.addEventListener('scroll',function(){requestAnimationFrame(marca);},{passive:true}); marca();
   // pausa o vídeo quando sai da tela
