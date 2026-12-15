@@ -204,6 +204,17 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   .paginas{gap:26px;max-width:900px;margin-inline:auto}
   .cols{grid-template-columns:1fr 1fr}
   .oferta__in{padding:44px 44px 38px}
+  /* computador: tudo na mesma largura do cabeçalho, texto à esquerda e conteúdo à direita */
+  .dobra>.txt,#video,#convite{width:var(--larga);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:72px}
+  .dobra>.txt>.num,.dobra>.txt>h2,.dobra>.txt>.lead,#convite>.num,#convite>h2,#convite>.lead{grid-column:1}
+  .dobra>.txt>.lista,#convite>.oferta{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:start}
+  .dobra>.txt>.porque{grid-column:1/-1;grid-row:5;margin-top:44px}
+  #convite>.fecho{grid-column:1/-1;grid-row:5}
+  #video{grid-template-rows:1fr auto auto 1fr auto}
+  #video>.olho{grid-column:1;grid-row:2}
+  #video>h2{grid-column:1;grid-row:3}
+  #video>.vsl{grid-column:2;grid-row:1/span 4;margin:0 auto}
+  #video>.dica{grid-column:2;grid-row:5}
 }
 </style>
 <script>if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent))document.documentElement.classList.add("grad-ok");</script>
@@ -382,7 +393,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   var temIO='IntersectionObserver' in window;
   // entradas ao rolar
   var rev=[].slice.call(document.querySelectorAll('.rev,.sobe'));
-  if(temIO){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  if(temIO){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});
     rev.forEach(function(el,k){el.style.transitionDelay=(el.classList.contains('rev')?(k%3)*.07:0)+'s';io.observe(el);});}
   else rev.forEach(function(el){el.classList.add('on');});
   // vídeos de exemplo tocam só quando aparecem
