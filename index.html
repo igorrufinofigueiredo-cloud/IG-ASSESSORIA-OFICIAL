@@ -2877,6 +2877,141 @@ html.mb-aberto .wa-lado { display: none; }
   .moenda__abrir { text-align: center; }
 }
 </style>
+<style id="ig-vidro">
+/* ============ VIDRO (16/dez/2026): barra do topo, botões e WhatsApp lateral em vidro ============ */
+/* a barra saiu do fluxo do hero: o espaço dela continua do mesmo tamanho, para nada no hero mudar de lugar */
+.hero__nav-espaco { flex: none; order: 1; height: 67px; }
+@media (max-width: 720px) { .hero__nav-espaco { height: 59px; } }
+
+/* ---- Barra do topo: vidro claro, fixa, acompanha a rolagem ---- */
+.hero__nav {
+  position: fixed; top: 18px; left: 50%; z-index: 950;
+  transform: translateX(-50%);
+  width: min(1240px, calc(100% - 32px)); margin: 0;
+  height: 58px; padding: 0 26px; gap: 24px;
+  align-items: center; flex-wrap: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.62);
+  background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.34) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(0,0,0,.06), 0 14px 34px -16px rgba(0,0,0,.30);
+  isolation: isolate; overflow: hidden;
+  transition: background 450ms ease, border-color 450ms ease, box-shadow 450ms ease;
+}
+.hero__nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% -40%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  transition: opacity 450ms ease;
+}
+.hero__nav::after {
+  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 18%; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: igLuzBarra 9s cubic-bezier(.45,0,.2,1) infinite; animation-delay: 2.4s;
+}
+@keyframes igLuzBarra {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  22%, 100% { transform: translateX(720%) skewX(-20deg); }
+}
+.hero__nav .hero__nav-links a,
+.hero__nav .hero__nav-brand { transition: color 450ms ease, opacity 180ms ease; }
+
+/* sobre dobra preta: vidro escuro e texto claro */
+.hero__nav.is-escuro {
+  border-color: rgba(255,255,255,.16);
+  background: linear-gradient(180deg, rgba(22,22,22,.90) 0%, rgba(6,6,6,.82) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px -16px rgba(0,0,0,.6);
+}
+.hero__nav.is-escuro::before { opacity: .28; }
+.hero__nav.is-escuro::after { background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.18) 50%, transparent 100%); }
+.hero__nav.is-escuro .hero__nav-brand { --ig-brand-cor: var(--ig-marca-sobre-escuro); text-shadow: none; }
+.hero__nav.is-escuro .hero__nav-brand .ig-brand__logo { filter: none; }
+.hero__nav.is-escuro .hero__nav-links a { color: rgba(255,255,255,.78); text-shadow: none; }
+.hero__nav.is-escuro .hero__nav-links a:hover { color: #fff; }
+
+/* logo e nomes centralizados na altura da barra */
+.hero__nav .hero__nav-links { align-items: center; height: 100%; }
+.hero__nav .hero__nav-links a { align-items: center; height: 100%; min-height: 0; padding: 0; }
+.hero__nav .hero__nav-brand.ig-brand { align-self: center; min-height: 0; padding: 0; }
+/* computador: o nome "assessoria" e os links na mesma linha de base, com o conjunto no meio da barra */
+@media (min-width: 721px) {
+  .hero__nav .hero__nav-brand.ig-brand { position: relative; top: -2px; }
+  .hero__nav .hero__nav-links a { position: relative; top: 2.5px; }
+}
+/* celular: a base do G da marca na mesma linha da base dos nomes, com o conjunto no meio da barra */
+@media (max-width: 720px) {
+  .hero__nav .hero__nav-brand.ig-brand { position: relative; top: -2px; }
+  .hero__nav .hero__nav-links a { position: relative; top: 7px; }
+}
+
+html.mb-aberto .hero__nav { display: none; }
+
+@media (max-width: 720px) {
+  .hero__nav { top: 10px; width: calc(100% - 20px); height: 54px; padding: 0 20px; gap: 0; justify-content: space-between; }
+  .hero__nav .hero__nav-links { display: contents; }
+  .hero__nav .hero__nav-brand.ig-brand { min-width: 0; }
+}
+@media (max-width: 360px) {
+  .hero__nav { padding: 0 16px; }
+  .hero__nav .hero__nav-links a { top: 8px; }
+}
+
+/* ---- Botões em vidro: preto (fundo claro) e branco (fundo preto), com a mesma luz passando ---- */
+.button {
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+.button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 85% at 50% -35%, rgba(255,255,255,.26), rgba(255,255,255,0) 62%);
+}
+.button--primary,
+.frente--sistema .button--offer {
+  background: linear-gradient(180deg, rgba(30,30,30,.90) 0%, rgba(4,4,4,.84) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 14px 30px -18px rgba(0,0,0,.55);
+}
+.button--offer,
+.button--comparison {
+  background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(232,231,226,.80) 100%);
+  color: #0B0B0B;
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.14), 0 14px 30px -20px rgba(0,0,0,.6);
+}
+.button--offer::before,
+.button--comparison::before { background: radial-gradient(120% 85% at 50% -35%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%); }
+.frente--sistema .button--offer::before { background: radial-gradient(120% 85% at 50% -35%, rgba(255,255,255,.26), rgba(255,255,255,0) 62%); }
+.button--primary:hover,
+.frente--sistema .button--offer:hover {
+  background: linear-gradient(180deg, rgba(58,58,58,.86) 0%, rgba(14,14,14,.82) 100%);
+  border-color: rgba(255,255,255,.34);
+}
+.button--offer:hover,
+.button--comparison:hover { background: linear-gradient(180deg, #FFFFFF 0%, rgba(242,241,237,.9) 100%); }
+
+/* ---- WhatsApp lateral: vidro escuro, mesmo aparecer e sumir de antes ---- */
+.wa-lado {
+  background: linear-gradient(180deg, rgba(40,40,40,.80) 0%, rgba(6,6,6,.74) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 18px 40px -16px rgba(0,0,0,.55);
+}
+.wa-lado::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 85% at 50% -35%, rgba(255,255,255,.26), rgba(255,255,255,0) 62%);
+}
+.wa-lado:focus-visible { outline-color: #8C8C8C; }
+
+@media (prefers-reduced-motion: reduce) { .hero__nav::after { animation: none; opacity: 0; } }
+@media (prefers-reduced-transparency: reduce) {
+  .hero__nav { background: rgba(255,255,255,.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero__nav.is-escuro { background: rgba(12,12,12,.96); }
+  .button, .wa-lado { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2886,10 +3021,10 @@ html.mb-aberto .wa-lado { display: none; }
 <div class="page-shell">
 
   <!-- SECTION 1: HERO (logo IG sendo desenhada) -->
-  <section class="hero" id="hero">
-    <nav class="hero__nav">
-      <a class="hero__nav-brand ig-brand" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram">
-        <svg class="ig-brand__logo" viewBox="0 0 278.000000 345.000000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0.000000,345.000000) scale(0.100000,-0.100000)" fill="currentColor"><path d="M805 3285 c54 -153 69 -409 31 -544 -9 -35 -21 -98 -26 -140 -5 -42
+  <!-- Barra do topo em vidro: fica fixa e acompanha a rolagem -->
+  <nav class="hero__nav is-escuro">
+    <a class="hero__nav-brand ig-brand" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram">
+      <svg class="ig-brand__logo" viewBox="0 0 278.000000 345.000000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0.000000,345.000000) scale(0.100000,-0.100000)" fill="currentColor"><path d="M805 3285 c54 -153 69 -409 31 -544 -9 -35 -21 -98 -26 -140 -5 -42
 -19 -98 -31 -126 l-22 -50 -7 51 c-9 62 -29 124 -40 124 -4 0 -11 -18 -15 -39
 -14 -82 -133 -249 -297 -416 -104 -106 -132 -158 -149 -277 -18 -128 -17 -129
 98 -56 354 226 498 352 575 503 12 22 23 35 25 28 6 -17 -44 -110 -96 -178
@@ -2903,16 +3038,18 @@ html.mb-aberto .wa-lado { display: none; }
 49 -425 0 -425 0 0 -115 0 -115 290 0 c160 0 290 -3 290 -7 0 -53 -159 -177
 -290 -226 -453 -169 -1150 23 -1177 323 -34 376 894 569 1384 289 63 -36 55
 -40 129 66 l59 87 -25 20 c-151 125 -617 225 -895 191z"/></g></svg>
-        <span class="ig-brand__name">assessoria</span>
-      </a>
-      <div class="hero__nav-links">
-        <a href="#sites">Sites</a>
-        <a href="#marcas">Marcas</a>
-        <a href="#cases">Portfólio</a>
-        <a href="#como-funciona">Processo</a>
-        <a href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Quero%20conversar%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20projeto%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Contato</a>
-      </div>
-    </nav>
+      <span class="ig-brand__name">assessoria</span>
+    </a>
+    <div class="hero__nav-links">
+      <a href="#sites">Sites</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#cases">Portfólio</a>
+      <a href="#como-funciona">Processo</a>
+      <a href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Quero%20conversar%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20projeto%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Contato</a>
+    </div>
+  </nav>
+  <section class="hero" id="hero">
+    <div class="hero__nav-espaco" aria-hidden="true"></div>
     <div class="hero__media">
       <video
         class="hero__video hero__video--desenho"
@@ -3829,7 +3966,7 @@ html.mb-aberto .wa-lado { display: none; }
     var hero = document.querySelector(".hero");
     var media = hero && hero.querySelector(".hero__media");
     if (!media) return;
-    var nav = hero.querySelector(".hero__nav");
+    var nav = hero.querySelector(".hero__nav-espaco");
     var line = hero.querySelector(".hero__line");
     var textos = hero.querySelectorAll(".hero__title span, .hero__subhead, .hero__actions .button");
     function encaixar() {
@@ -4800,5 +4937,6 @@ label.igc__item{cursor:pointer}
   document.addEventListener("visibilitychange", function () { if (!document.hidden) liga2(); });
 })();
 </script>
+
 </body>
 </html>
