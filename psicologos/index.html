@@ -33,12 +33,12 @@ a{color:inherit}
 .marca svg{width:17.7px;height:22px;flex:0 0 auto;position:relative;top:.99px}
 .marca__nome{font-family:"Archivo","Inter",sans-serif;font-size:11.8px;line-height:1;letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:block}
 .passo{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--cinza)}
-.indice{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.indice{display:grid;grid-template-columns:repeat(7,1fr);position:relative}
 .indice a{text-decoration:none;color:#5f5f5f;font:600 .7rem/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 0 12px;transition:color .3s ease}
 .indice a b{font-weight:500;margin-right:6px;color:#454545;transition:color .3s ease}
 .indice a.on{color:var(--branco)}.indice a.on b{color:var(--cinza-c)}
 @media (max-width:560px){.indice a{font-size:.6rem;letter-spacing:.08em;text-align:center}.indice a b{display:none}}
-.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:calc(100% / 6);background:var(--branco);transition:transform .6s var(--rapido)}
+.indice i{position:absolute;bottom:-1px;left:0;height:1.5px;width:calc(100% / 7);background:var(--branco);transition:transform .6s var(--rapido)}
 /* dobras */
 .dobra{padding:84px 0 0;position:relative}
 .dobra+.dobra{margin-top:40px}
@@ -100,7 +100,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .oferta{margin-top:38px;position:relative;border-radius:28px;padding:1px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55);background:linear-gradient(160deg,rgba(223,193,154,.55),rgba(236,235,230,.06) 40%,rgba(236,235,230,.05) 70%,rgba(223,193,154,.4))}
 .oferta__in{border-radius:27px;background:linear-gradient(180deg,rgba(24,24,24,.94),rgba(10,10,10,.92));-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);padding:30px 24px 28px}
 .oferta__tit{font:700 1.4rem/1.1 "Archivo",sans-serif;font-stretch:90%;color:var(--branco);letter-spacing:-.02em}
-.oferta__tit span{color:#7d7d7a}
+.oferta__tit span{color:#7d7d7a;display:block}
 .cols{display:grid;gap:22px;margin-top:24px}
 .cols h4{font:600 .68rem/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);margin-bottom:12px}
 .cols ul{list-style:none;display:grid;gap:9px}
@@ -296,13 +296,26 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
 .fatos b{font:700 1.04rem/1.25 "Archivo",sans-serif;color:#0B0B0B;letter-spacing:-.005em}
 .fatos span{font-size:.93rem;line-height:1.45;color:#55544f}
 @media (min-width:900px){
-  .indice{grid-template-columns:repeat(6,1fr)}
+  .indice{grid-template-columns:repeat(7,1fr)}
   #video>.prox{grid-column:1/-1;grid-row:6}
   #quem .retrato{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:start}
   #quem .fatos{grid-column:1;grid-row:4;align-self:start;margin-top:30px}
 }
-@media (max-width:899px){.indice{grid-template-columns:repeat(6,1fr)}}
-@media (max-width:560px){.indice a{font-size:.54rem;letter-spacing:.04em}}
+@media (max-width:899px){.indice{grid-template-columns:repeat(7,1fr)}}
+@media (max-width:560px){.indice{grid-template-columns:repeat(7,auto);justify-content:space-between}.indice a{font-size:.52rem;letter-spacing:.03em}}
+.indice .i-curto{display:none}
+@media (max-width:899px){.indice .i-cheio{display:none}.indice .i-curto{display:inline}}
+/* transformação: o que marca e site mudam no perfil */
+.virada{margin-top:34px;padding:22px 20px;display:grid;gap:18px}
+.virada h3{font:600 .66rem/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8c87;margin-bottom:10px}
+.virada ul{list-style:none}
+.virada li{padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:.95rem;line-height:1.4;color:#6f6e69}
+.virada li:last-child{border-bottom:0}
+.virada .depois{padding-top:16px;border-top:1.5px solid #0B0B0B}
+.virada .depois h3{color:#0B0B0B}
+.virada .depois li{color:#0B0B0B;font-weight:600;font-family:"Archivo",sans-serif;font-size:1rem}
+#transformacao .porque{margin-top:30px}
+@media (min-width:900px){.dobra>.txt>.virada{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:start;padding:26px 26px}#transformacao .porque{grid-template-columns:1fr 1fr;margin-top:44px}}
 </style>
 <script>if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent))document.documentElement.classList.add("grad-ok");</script>
 </head>
@@ -323,7 +336,7 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
       <span class="passo">Para psicólogos</span>
     </header>
     <nav class="indice" aria-label="Partes da página">
-      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#seguranca"><b>03</b>Segurança</a><a href="#marca"><b>04</b>Marca</a><a href="#quem"><b>05</b>Quem faz</a><a href="#convite"><b>06</b>Convite</a>
+      <a href="#video" class="on"><b>01</b>Vídeo</a><a href="#site"><b>02</b>Site</a><a href="#seguranca"><b>03</b>Segurança</a><a href="#marca"><b>04</b>Marca</a><a href="#quem"><b>05</b>Quem faz</a><a href="#transformacao"><b>06</b><span class="i-cheio">Transformação</span><span class="i-curto">Mudança</span></a><a href="#convite"><b>07</b>Convite</a>
       <i aria-hidden="true"></i>
     </nav>
   </div>
@@ -496,11 +509,28 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
         <li><b>Da Paraíba para o Brasil</b><span>Base em Emas. Atendo psicólogos de qualquer cidade, à distância.</span></li>
       </ul>
     </div>
+    <a class="prox larga" href="#transformacao"><span><small>Próximo</small>A transformação</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="dobra" id="transformacao">
+    <div class="txt">
+      <div class="num rev"><span>06</span><em>A transformação</em></div>
+      <h2 class="rev">O que muda no seu perfil <em>quando existe uma marca e um site por trás.</em></h2>
+      <p class="lead rev">O Instagram continua sendo onde a conversa acontece. A marca dá a ele uma cara que se reconhece, e o site dá a ele um lugar para onde levar quem quer saber mais.</p>
+      <div class="virada vidro sobe">
+        <div class="antes"><h3>Hoje</h3><ul><li>A bio tenta explicar tudo em poucas linhas</li><li>Cada publicação tem uma cara</li><li>Quem chega não sabe por onde começar</li></ul></div>
+        <div class="depois"><h3>Com marca e site</h3><ul><li>Bio curta, com o link do seu site</li><li>Perfil reconhecido pelas cores e pelo tom</li><li>Caminho claro para a primeira conversa</li></ul></div>
+      </div>
+      <div class="porque">
+        <div class="vidro sobe"><b>01 · O site no seu perfil</b><strong>Sua bio deixa de carregar tudo sozinha.</strong><span>O link leva a um lugar que apresenta sua formação, sua abordagem e o jeito como você atende. O perfil fica livre para a conversa do dia a dia.</span></div>
+        <div class="vidro sobe"><b>02 · A marca no seu perfil</b><strong>Você é reconhecido antes de ler o seu nome.</strong><span>Foto, destaques e publicações seguem as cores, a forma e o tom do manual da marca. Quem passa pelo feed já sabe que é você.</span></div>
+      </div>
+    </div>
     <a class="prox larga" href="#convite"><span><small>Próximo</small>O convite</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7h62M56 1l6 6-6 6"/></svg></a>
   </section>
 
   <section class="dobra convite txt" id="convite">
-    <div class="num rev"><span>06</span><em>O convite</em></div>
+    <div class="num rev"><span>07</span><em>O convite</em></div>
     <h2 class="rev">Marca e site, juntos. <em>Em 20 dias úteis.</em></h2>
     <p class="lead rev">Começa com uma conversa sobre o seu consultório. Você sai dela sabendo o que mudar, mesmo que a gente não siga junto.</p>
 
@@ -588,8 +618,8 @@ h1 em,h2 em{font-style:normal;color:#7d7d7a}
   var links=[].slice.call(document.querySelectorAll('.indice a')), barra=document.querySelector('.indice i');
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function marca(){var y=window.scrollY+innerHeight*.35, k=0; secs.forEach(function(s,i){if(s.getBoundingClientRect().top+window.scrollY<=y)k=i;});
-    links.forEach(function(a,i){a.classList.toggle('on',i===k);}); barra.style.transform='translateX('+(k*100)+'%)';}
-  window.addEventListener('scroll',function(){requestAnimationFrame(marca);},{passive:true}); marca();
+    links.forEach(function(a,i){a.classList.toggle('on',i===k);}); var a=links[k]; barra.style.width=a.offsetWidth+'px'; barra.style.transform='translateX('+a.offsetLeft+'px)';}
+  window.addEventListener('scroll',function(){requestAnimationFrame(marca);},{passive:true}); window.addEventListener('resize',marca); marca();
   // pausa o vídeo quando sai da tela
   if(temIO){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!vid.paused)vid.pause();});},{threshold:0}).observe(box);}
 })();
