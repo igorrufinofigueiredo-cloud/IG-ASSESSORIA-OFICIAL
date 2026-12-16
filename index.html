@@ -2881,14 +2881,14 @@ html.mb-aberto .wa-lado { display: none; }
 /* ============ VIDRO (16/dez/2026): barra do topo, botões e WhatsApp lateral em vidro ============ */
 /* a barra saiu do fluxo do hero: o espaço dela continua do mesmo tamanho, para nada no hero mudar de lugar */
 .hero__nav-espaco { flex: none; order: 1; height: 67px; }
-@media (max-width: 720px) { .hero__nav-espaco { height: 59px; } }
+@media (max-width: 720px) { .hero__nav-espaco { height: 63px; } }
 
 /* ---- Barra do topo: vidro claro, fixa, acompanha a rolagem ---- */
 .hero__nav {
   position: fixed; top: 18px; left: 50%; z-index: 950;
   transform: translateX(-50%);
   width: min(1240px, calc(100% - 32px)); margin: 0;
-  height: 58px; padding: 0 26px; gap: 24px;
+  height: 64px; padding: 0 26px; gap: 24px;
   align-items: center; flex-wrap: nowrap;
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,.62);
@@ -2934,27 +2934,29 @@ html.mb-aberto .wa-lado { display: none; }
 .hero__nav .hero__nav-links { align-items: center; height: 100%; }
 .hero__nav .hero__nav-links a { align-items: center; height: 100%; min-height: 0; padding: 0; }
 .hero__nav .hero__nav-brand.ig-brand { align-self: center; min-height: 0; padding: 0; }
+.hero__nav .hero__nav-brand.ig-brand { position: relative; top: var(--marca-y, 0px); }
+.hero__nav .hero__nav-links a { position: relative; top: var(--nomes-y, 0px); }
 /* computador: o nome "assessoria" e os links na mesma linha de base, com o conjunto no meio da barra */
 @media (min-width: 721px) {
-  .hero__nav .hero__nav-brand.ig-brand { position: relative; top: -2px; }
-  .hero__nav .hero__nav-links a { position: relative; top: 2.5px; }
+  .hero__nav { --marca-y: -5px; --nomes-y: 0px; padding: 0 26.125px 0 25.875px; }
 }
 /* celular: a base do G da marca na mesma linha da base dos nomes, com o conjunto no meio da barra */
 @media (max-width: 720px) {
-  .hero__nav .hero__nav-brand.ig-brand { position: relative; top: -2px; }
-  .hero__nav .hero__nav-links a { position: relative; top: 7px; }
+  .hero__nav { --marca-y: -8px; --nomes-y: 0px; }
 }
 
 html.mb-aberto .hero__nav { display: none; }
 
 @media (max-width: 720px) {
-  .hero__nav { top: 10px; width: calc(100% - 20px); height: 54px; padding: 0 20px; gap: 0; justify-content: space-between; }
+  .hero__nav { top: 10px; width: calc(100% - 20px); height: 58px; padding: 0 20.25px 0 19.75px; gap: 0; justify-content: space-between; }
   .hero__nav .hero__nav-links { display: contents; }
   .hero__nav .hero__nav-brand.ig-brand { min-width: 0; }
+  .hero__nav .hero__nav-links a { font-size: .9rem; }
 }
 @media (max-width: 360px) {
   .hero__nav { padding: 0 16px; }
-  .hero__nav .hero__nav-links a { top: 8px; }
+  .hero__nav { --nomes-y: 1px; }
+  .hero__nav .hero__nav-links a { font-size: .8rem; }
 }
 
 /* ---- Botões em vidro: preto (fundo claro) e branco (fundo preto), com a mesma luz passando ---- */
