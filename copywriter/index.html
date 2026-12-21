@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1eV1tTi7rrcDQcCuF2JozbY/YjOTyXl4VJ2yNhx2Nc8=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-rnw4jM3lKRF9QJ+gePUqrvJSa16jcJSFV6yJuN5Yy8E='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85+n1x9wvQrrD+ymljwe3TDYOLq6yCSgjCIp3SJaVco=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -227,7 +227,8 @@ ol,ul{list-style:none}
 @media (max-width:480px){.bt{min-height:56px;padding:0 47px 0 17px;font-size:15.2px;letter-spacing:0}.quem .bloco{margin-left:14px}}
 @media (max-width:385px){.razao .bt,.cta-serv .bt{white-space:normal;line-height:1.28;padding-block:10px;max-width:15.5em}}
 @media (max-width:370px){.nota .mao{font-size:29px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .surge{opacity:1;transform:none;transition:none}.selo{transition:none}}
+/* notebook com janela baixa: a abertura inteira cabe, sem o nome encostar no papel do topo */
+@media (min-width:821px) and (max-height:760px){.hero{padding:108px var(--pad) 22px}.titulo{font-size:min(15vw,27svh)}.oficio{font-size:clamp(27px,5.6svh,40px);margin:4px 0 clamp(16px,3.4svh,26px)}.hero h1{font-size:clamp(28px,6.4svh,46px)}.hero .sub{margin-top:12px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -346,7 +347,7 @@ const GRAVURAS={"dono":{"wl":0.1238},"berg":{"wl":0.30609}};
 /* quadriculado da IG: o primeiro toque em cada dobra embaraça devagar um pedaço das linhas, uma vez só, e elas voltam */
 (()=>{'use strict';
 const cv=document.getElementById('malha'),cx=cv.getContext('2d'),C=30,P=15,R=165,LIM=30;
-const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const parado=false;
 let W,H,M,dpr,topo=0,nl,nc,ni,nj,h,v,vivo=false,E=0,larg=0,alt=0;
 const cria=n=>({x:new Float32Array(n),y:new Float32Array(n)});
 const mod=(a,n)=>((a%n)+n)%n;
@@ -402,7 +403,7 @@ addEventListener('touchstart',e=>{const t=e.touches[0];toque(t.clientX,t.clientY
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NS='http://www.w3.org/2000/svg', html=document.documentElement;
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const calmo=false; // regra da IG: efeitos sempre ligados, mesmo com "reduzir movimento" no aparelho
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const folha=$('#folha'), svg=$('#tinta'), caneta=$('#caneta'), maskG=$('#revela-g');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t;
