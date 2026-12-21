@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1eV1tTi7rrcDQcCuF2JozbY/YjOTyXl4VJ2yNhx2Nc8=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-D2RTo7l8hqswgVc7iGgQJBC5kHs0RDjZJcxqOO4F4aE=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1eV1tTi7rrcDQcCuF2JozbY/YjOTyXl4VJ2yNhx2Nc8=' 'sha256-3XELNma4+XjKm+2+NXNpBCtg0/KJfifd8jrAz+/njac=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -52,17 +52,14 @@ ol,ul{list-style:none}
 .faixa a:not(.marca){background:linear-gradient(var(--tinta),var(--tinta)) 0 calc(100% - 7px)/0 1.6px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
 .faixa a:not(.marca):hover{background-size:100% 1.6px}
 
-/* botões desenhados pela pena: tecla de tinta com lateral hachurada, que afunda ao apertar */
+/* botões: tecla de tinta com lateral hachurada, prontos desde o começo; flutuam de leve e afundam ao apertar */
 .bt{--fundo:7px;position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:60px;padding:0 66px 0 28px;margin-bottom:var(--fundo);border-radius:11px;background:var(--tinta);color:#F5F4F0;font:300 18px/1.25 Inter,Archivo,sans-serif;letter-spacing:.004em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.js:not(.sem-tinta) .bt{background:none}
+.bt.on{background:none}
+.bt.on::before{content:"";position:absolute;z-index:-3;pointer-events:none;left:7%;right:7%;bottom:-24px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(23,25,79,.34),rgba(23,25,79,0));opacity:calc(1 - var(--alto,.5)*.55);transform:translateY(calc(var(--alto,.5)*9px)) scaleX(calc(1 - var(--alto,.5)*.10))}
 .bt canvas{position:absolute;pointer-events:none;z-index:-1}.bt canvas.lado{z-index:-2}
 .bt .t,.bt canvas.face{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
-.bt .t{transition:transform .16s cubic-bezier(.2,.7,.3,1),opacity .35s}
-.js:not(.sem-tinta) .bt:not(.on):not(:focus-visible) .t{opacity:0}
-.bt.on .t,.bt.on canvas.face{animation:tecla 5.2s ease-in-out 1.6s infinite}
-@keyframes tecla{0%,84%,100%{transform:none}90%{transform:translateY(4.5px)}}
-@media (hover:hover){.bt:hover .t,.bt:hover canvas.face{animation:none;transform:translateY(3px)}}
-.bt:active .t,.bt:active canvas.face{animation:none!important;transform:translateY(var(--fundo))!important}
+@media (hover:hover){.bt:hover .t,.bt:hover canvas.face{transform:translateY(3px)}}
+.bt:active .t,.bt:active canvas.face{transform:translateY(var(--fundo))!important}
 .bt:focus-visible{outline:2px solid var(--tinta);outline-offset:6px}
 
 /* quadriculado vivo */
@@ -224,7 +221,7 @@ ol,ul{list-style:none}
 @media (max-width:480px){.bt{min-height:56px;padding:0 47px 0 17px;font-size:15.2px;letter-spacing:0}.quem .bloco{margin-left:14px}}
 @media (max-width:385px){.razao .bt,.cta-serv .bt{white-space:normal;line-height:1.28;padding-block:10px;max-width:15.5em}}
 @media (max-width:370px){.nota .mao{font-size:29px}}
-@media (prefers-reduced-motion:reduce){.bt.on .t,.bt.on canvas.face{animation:none}html{scroll-behavior:auto}.js .surge{opacity:1;transform:none;transition:none}.selo{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .surge{opacity:1;transform:none;transition:none}.selo{transition:none}}
 </style>
 </head>
 <body>
@@ -478,28 +475,10 @@ function pintaLetra(L){
       else if(m===0)pt+=(s[1]+1)+','+s[2];
       h+=`<polyline points="${pt}" stroke-width="${s[0]}"/>`} maskG.innerHTML=h}}
 
-/* gravuras: a ponta da pena passa sombreando e o desenho aparece por baixo dela, linha a linha */
-let telas=[];
+/* gravuras e botões já nascem prontos: a pena só escreve */
+let boias=[];
 const cena=(el,nome)=>{const b=cxs(el),D=GRAVURAS[nome];return{x:b.l,y:b.t,w:b.w,h:b.h,D}}; // gravura fixa: já está na página, aqui só a medida
-function sombreia(G,f0,f1,lado=0,k=.34){ // vai e vem entre as bordas do desenho, de cima para baixo
-  const e=G.D.e,passo=G.passo||Math.max(8,G.w*.034),R=passo*2.5,p=[]; let y=Math.max(0,f0*G.h-passo*.8),dir=0;
-  for(;y<f1*G.h+passo*.5;y+=passo){let i=0;while(i<e.length-1&&e[i+1][0]*G.h<=y)i++; const r=e[i]; let a=r[1],b=r[2]; if(lado===1&&r.length>3)b=r[3]; if(lado===2){if(r.length<4)continue;a=r[4]}
-    if(b-a<.0015)continue; const xa=a*G.w-passo*.5,xb=b*G.w+passo*.5,yy=Math.min(y,G.h); 
-    if(dir)p.push(G.x+xb,G.y+yy-passo*.35,G.x+xa,G.y+yy+passo*.35);else p.push(G.x+xa,G.y+yy+passo*.1,G.x+xb,G.y+yy-passo*.1); dir^=1}
-  if(p.length<4)return; const q=[p[0],p[1]]; for(let i=2;i<p.length;i+=2){const n=Math.max(1,Math.ceil(Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1])/14));for(let j=1;j<=n;j++)q.push(mix(p[i-2],p[i],j/n),mix(p[i-1],p[i+1],j/n))}
-  salto(q[0],q[1]); const o=por({t:'grav',p:q,k,G,R}); G.ops.push(o); return o}
-function trilha(o,de,ate,cx){ // risca na máscara o trecho da pena e devolve a caixa que ele ocupa
-  const G=o.G,m=G.s/2,L=o.L,P=o.p,n=L.length,B=[1e9,1e9,-1e9,-1e9]; if(ate<=de)return B; let i=0; while(i<n-2&&L[i+1]<=de)i++;
-  const pt=(i,q)=>{const t=(q-L[i])/((L[i+1]-L[i])||1),X=mix(P[2*i],P[2*i+2],t)-G.x,Y=mix(P[2*i+1],P[2*i+3],t)-G.y;B[0]=Math.min(B[0],X);B[1]=Math.min(B[1],Y);B[2]=Math.max(B[2],X);B[3]=Math.max(B[3],Y);return[X*m,Y*m]};
-  if(cx){cx.lineWidth=o.R*m;cx.beginPath();cx.moveTo(...pt(i,de))}else pt(i,de); while(i<n-2&&L[i+1]<ate){i++;const q=pt(i,L[i]);if(cx)cx.lineTo(...q)} const q=pt(i,ate); if(cx){cx.lineTo(...q);cx.stroke()} return B}
-function revela(G,B,R){
-  const r=R/2+5,s=G.s,a=Math.max(0,Math.floor((B[0]-r)*s)),b=Math.max(0,Math.floor((B[1]-r)*s)),w=Math.min(G.cv.width,Math.ceil((B[2]+r)*s))-a,h=Math.min(G.cv.height,Math.ceil((B[3]+r)*s))-b; if(!(w>0&&h>0))return;
-  const c=G.cx;c.save();c.beginPath();c.rect(a,b,w,h);c.clip();c.clearRect(a,b,w,h);c.drawImage(G.mk,0,0,G.cv.width,G.cv.height);c.globalCompositeOperation='source-in';c.drawImage(G.img,0,0,G.cv.width,G.cv.height);c.restore()}
-function risca(o,de,ate,volta){
-  if(ate>de)return revela(o.G,trilha(o,de,ate,o.G.mx),o.R);
-  const B=trilha(o,ate,de),V=volta.get(o.G)||[1e9,1e9,-1e9,-1e9]; V[0]=Math.min(V[0],B[0]);V[1]=Math.min(V[1],B[1]);V[2]=Math.max(V[2],B[2]);V[3]=Math.max(V[3],B[3]); volta.set(o.G,V)}
-function desfaz(G,B){G.mx.clearRect(0,0,G.mk.width,G.mk.height);let R=0;for(const o of G.ops){R=o.R;if(o.q>0)trilha(o,0,o.q,G.mx)} revela(G,B,R)} // ao voltar, a máscara é refeita: não sobra resto
-// botão: a pena pinta a tecla de tinta e hachura a lateral
+// botão: tecla de tinta com a lateral hachurada, pronta desde o começo
 function placa(w,h,lado,pr){ const S=2.6,M=4,c=document.createElement('canvas');c.width=(w+2*M)*S;c.height=(h+2*M)*S;const x=c.getContext('2d'),I='#17194F',P='#F5F4F0';x.scale(S,S);x.translate(M,M);x.lineCap=x.lineJoin='round';
   const forma=(d,r,a,f)=>{const o=[],W=w-2*d,H=h-2*d,L=2*(W+H);const pt=s=>{s=((s%L)+L)%L;if(s<W)return[s,0,0,-1];s-=W;if(s<H)return[W,s,1,0];s-=H;if(s<W)return[W-s,H,0,1];return[0,H-(s-W),-1,0]};
     for(let s=0;s<L;s+=5){let[px,py,nx,ny]=pt(s);const cx=clamp(px,r,W-r),cy=clamp(py,r,H-r),dx=px-cx,dy=py-cy,l=Math.hypot(dx,dy);if(dx&&dy&&l){px=cx+dx/l*r;py=cy+dy/l*r;nx=dx/l;ny=dy/l}const t=a*(Math.sin(s*.043+f)+.6*Math.sin(s*.117+f*2.3)+.4*Math.sin(s*.31+f));o.push([px+d+nx*t,py+d+ny*t])}
@@ -512,11 +491,9 @@ function placa(w,h,lado,pr){ const S=2.6,M=4,c=document.createElement('canvas');
     const e=w-pr*.40,m=h/2;x.strokeStyle=P;x.lineWidth=1.7;x.beginPath();x.moveTo(e-21,m+.8);x.quadraticCurveTo(e-10,m-1.4,e,m);x.moveTo(e-7.5,m-6.5);x.quadraticCurveTo(e-3,m-2.6,e,m);x.quadraticCurveTo(e-4,m+2.8,e-7,m+7);x.stroke()}
   return c}
 function pinta(bt){
-  const b=cxs(bt),M=4,fundo=parseFloat(getComputedStyle(bt).marginBottom)||7,e=[[0,0,1]]; $$('canvas',bt).forEach(c=>c.remove());
-  const nova=(lado,dy)=>{const img=placa(b.w,b.h,lado,parseFloat(getComputedStyle(bt).paddingRight)),cv=document.createElement('canvas'),mk=document.createElement('canvas'),s=2.6;cv.className=lado?'lado':'face';cv.setAttribute('aria-hidden','true');cv.width=img.width;cv.height=img.height;mk.width=Math.ceil(cv.width/2);mk.height=Math.ceil(cv.height/2);
-    Object.assign(cv.style,{left:-M+'px',top:dy-M+'px',width:b.w+2*M+'px',height:b.h+2*M+'px'});bt.append(cv);const mx=mk.getContext('2d');mx.lineCap=mx.lineJoin='round';
-    const G={img,cv,cx:cv.getContext('2d'),mk,mx,s,x:b.l-M,y:b.t-M+dy,w:b.w+2*M,h:b.h+2*M,D:{e},ops:[],passo:9};telas.push(G);return G};
-  const F=nova(false,0),L=nova(true,fundo); sombreia(F,0,1,0,.3).bt=bt; L.passo=7; sombreia(L,.80,1,0,.3)}
+  const b=cxs(bt),M=4,cs=getComputedStyle(bt),fundo=parseFloat(cs.marginBottom)||7,pr=parseFloat(cs.paddingRight); $$('canvas',bt).forEach(c=>c.remove());
+  for(const lado of[false,true]){const cv=placa(b.w,b.h,lado,pr);cv.className=lado?'lado':'face';cv.setAttribute('aria-hidden','true');Object.assign(cv.style,{left:-M+'px',top:(lado?fundo:0)-M+'px',width:b.w+2*M+'px',height:b.h+2*M+'px'});bt.append(cv)}
+  bt.classList.add('on');boias.push({el:bt,y:b.y,i:boias.length})}
 // cota: |------|   seta: do dono para a empresa
 const cota=(x0,x1,y)=>{const a=.9;linha([x0,y-6,x0+.6,y+6],a,2);linha([x0,y,mix(x0,x1,.35),y+1.2,mix(x0,x1,.7),y-.6,x1,y+.4],a*.8,1.7);linha([x1,y-6,x1-.5,y+6.5],a,2)};
 // traço que já nasce pronto (água e barco)
@@ -550,7 +527,7 @@ function assina(el){const fs=parseFloat(getComputedStyle(el).fontSize),c=documen
 
 /* ---------- monta tudo na ordem da página ---------- */
 function montar(){
-  $$(':scope > path,:scope > .cartao',svg).forEach(e=>e.remove()); notas.forEach(n=>{n.el.style.translate='';n.el.style.rotate=''}); notas=[]; ops=[];letras=[];telas=[];total=0;maxY=0;ponta=null;
+  $$(':scope > path,:scope > .cartao',svg).forEach(e=>e.remove()); notas.forEach(n=>{n.el.style.translate='';n.el.style.rotate=''}); notas=[]; boias.forEach(n=>n.el.style.translate=''); boias=[]; ops=[];letras=[];total=0;maxY=0;ponta=null;
   const surge=$$('.surge');surge.forEach(e=>{e.style.transition='none';e.style.transform='none'});
   const vw=folha.clientWidth, larga=vw>820, F0=folha.getBoundingClientRect(), D=(a,b)=>larga?a:b;
   const linhas=el=>{const rg=document.createRange();rg.selectNodeContents(el);return[...rg.getClientRects()].map(r=>({l:r.left-F0.left,r:r.right-F0.left,t:r.top-F0.top,b:r.bottom-F0.top,h:r.height}))};
@@ -631,10 +608,9 @@ const x7=Math.min(lx.r+12,vw-18),y7=lx.t+lx.h*.6,c7=Math.max(xq-34,x7+6);
   escreve($('.contato .grande'),.4);
   // 10. volta no botão, selo
   pinta($('.contato .bt'));
-  const bt=cxs($('.contato .bt')),z=linhas($('.contato .corpo')).pop(),px=bt.x+bt.w*.27,py=bt.t-26,ax2=Math.min(z.r+14,vw-20),zy=z.t+z.h*.5,dv=D(34,6);
-  linha([ax2,zy, ax2+dv*.75,zy+(py-zy)*.16, ax2+dv,zy+(py-zy)*.42, ax2+dv*.4,zy+(py-zy)*.7, mix(ax2,px,.45),mix(zy,py,.93), px,py],.8,2.2);
-  linha([px+15,py-9, px,py, px+13,py+10],.9,2.2);
-  fita(curva(roda(bt.x,bt.y,Math.min(bt.w*.5+36,vw/2-8),bt.h*.5+20,-2.5,1.9),5,-1),2.1,.42);
+  const bt=cxs($('.contato .bt')),z=linhas($('.contato .corpo')).pop(),px=bt.x+bt.w*.27,py=bt.t-11,ax2=Math.min(z.r+14,vw-20),zy=z.t+z.h*.5,dv=D(34,6);
+  linha([ax2,zy, ax2+dv*.8,zy+(py-zy)*.14, ax2+dv*.9,zy+(py-zy)*.40, ax2+dv*.2,zy+(py-zy)*.56, mix(ax2,px,.55),zy+(py-zy)*.60, px+13,zy+(py-zy)*.70, px+1,mix(zy,py,.86), px,py],.8,2.2);
+  linha([px-9,py-9, px,py, px+11,py-7],.9,2.2);
   const el=$('.selo'),pa=cxs(el.parentNode),bx=el.offsetLeft+pa.l,by=el.offsetTop+pa.t,sw=el.offsetWidth;
   salto(bx+sw/2,by+sw*.46); ops[ops.length-1].fimSelo=1;
   // 11. o caminho até a IG: do selo, uma seta até a assinatura, risco embaixo
@@ -663,6 +639,8 @@ function acende(dt){ // luz = altura da página até onde o texto já chegou; pe
 /* ---------- cartões: flutuam de leve e cada um acompanha a rolagem num passo; a letra vai junto ---------- */
 const FUNDO=[15,-11,-13,17];
 function flutua(ag,dt){ if(calmo)return; const H=innerHeight,t=ag/1000;
+  for(const n of boias){const v=(n.y-scrollY)/H; if(v<-.3||v>1.3)continue; const o=Math.sin(t*1.25+n.i*1.9); // botões: sobem e descem de leve
+    n.el.style.translate=`${(1.2*Math.sin(t*.6+n.i)).toFixed(2)}px ${(4.5*o).toFixed(2)}px`;n.el.style.setProperty('--alto',(.5-.5*o).toFixed(3))}
   for(const n of notas){const v=(n.y-scrollY)/H; if(v<-.5||v>1.5)continue;
     n.f+=((n.fim.q>=n.fim.len?1:0)-n.f)*(1-Math.exp(-dt*1.6)); const s=clamp(v-.5,-.7,.7)*FUNDO[n.i%4]; n.s=n.s===null?s:n.s+(s-n.s)*(1-Math.exp(-dt*3.2));
     const f=n.f,dx=f*1.8*Math.sin(t*.55+n.i*2.1),dy=f*(4.2*Math.sin(t*.85+n.i*1.7)+n.s),a=f*.55*Math.sin(t*.62+n.i*1.3);
@@ -682,12 +660,11 @@ function alvo(){
   return Math.max(fimIntro,o.c0+Math.min(1,o.L[k]/o.len)*o.custo)}
 function aplica(np){
   let a=cur; while(a<ops.length-1&&ops[a].c0+ops[a].custo<=np)a++; while(a>0&&ops[a].c0>np)a--;
-  const suja=new Set(),volta=new Map(); const lo=Math.min(a,cur),hi=Math.max(a,cur);
-  for(let i=lo;i<=hi;i++){const o=ops[i],velho=o.q,q=i<a?o.len:i>a?0:np>=o.c0+o.custo-1e-6?o.len:clamp((np-o.c0)/o.custo,0,1)*o.len; if(q===o.q)continue;
-    o.q=q; if(o.t==='fita'){if(q<=0)o.el.removeAttribute('d');else desenhaFita(o,q)} else if(o.t==='letra')suja.add(o.g); else if(o.t==='grav')risca(o,velho,q,volta);
-    if(o.bt)o.bt.classList.toggle('on',q>=o.len*.55);
+  const suja=new Set(); const lo=Math.min(a,cur),hi=Math.max(a,cur);
+  for(let i=lo;i<=hi;i++){const o=ops[i],q=i<a?o.len:i>a?0:np>=o.c0+o.custo-1e-6?o.len:clamp((np-o.c0)/o.custo,0,1)*o.len; if(q===o.q)continue;
+    o.q=q; if(o.t==='fita'){if(q<=0)o.el.removeAttribute('d');else desenhaFita(o,q)} else if(o.t==='letra')suja.add(o.g);
     if(o.fimSelo)$('.selo').classList.toggle('on',q>=o.len*.98)}
-  volta.forEach((B,G)=>desfaz(G,B)); let meio=null; suja.forEach(L=>{pintaLetra(L);if(L.est===1)meio=L}); if(meio&&suja.size>1)pintaLetra(meio);
+  let meio=null; suja.forEach(L=>{pintaLetra(L);if(L.est===1)meio=L}); if(meio&&suja.size>1)pintaLetra(meio);
   cur=a; p=np;
   if(np>=fimIntro*.55)pronto();
 }
