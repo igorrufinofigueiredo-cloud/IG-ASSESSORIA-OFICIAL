@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-f2PTh2DQB0Dktx+MX+sgASBHdrZ6VtyqRHuKaskctbM=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-IvmYkM9F0geccia2Ydg7AHsBcVX6QxEV6gW+AY2Jrdg=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -209,6 +209,13 @@ ol,ul{list-style:none}
 @keyframes zap-boia{50%{transform:translateY(-4px) rotate(1.500deg)}}
 @keyframes zap-toca{0%,26%,100%{transform:none}4%,12%,20%{transform:rotate(-15deg)}8%,16%{transform:rotate(13deg)}}
 @keyframes zap-onda{0%{stroke-dashoffset:34;opacity:0}5%{opacity:1}15%{stroke-dashoffset:0;opacity:1}28%,100%{stroke-dashoffset:0;opacity:0}}
+/* copy nova (dez/2026): menos texto, desenho ao lado da frase */
+.hero .ab{margin-top:22px}@media (min-width:821px) and (max-height:760px){.hero .ab{margin-top:14px}.hero .ab .bt{min-height:52px}}.quem .ab{margin-top:30px}
+.mais{margin-top:6px}.mais summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;font:300 16px/1 Inter,Archivo,sans-serif;color:var(--tinta);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.mais summary::-webkit-details-marker{display:none}
+.mais summary::after{content:"";width:8px;height:8px;border-right:1.7px solid;border-bottom:1.7px solid;rotate:45deg;translate:0 -2px;transition:rotate .3s}.mais[open] summary::after{rotate:225deg;translate:0 2px}
+.mais p{margin-top:4px;max-width:34em}
+.para{margin-bottom:26px}
+.tratos{list-style:none;display:grid;gap:14px;width:max-content;max-width:100%;margin:38px auto 0;text-align:left;font:300 clamp(19px,1.8vw,24px)/1.4 Inter,Archivo,sans-serif;letter-spacing:-.012em}.tratos li{display:grid;grid-template-columns:34px 1fr;align-items:baseline}.tratos b{font:300 1.05em/1 Inter,Archivo,sans-serif;color:var(--tinta)}.contato .tratos .corpo{margin:0;font-size:inherit;color:inherit;max-width:none}
 /* cena final em gravura: a pena termina de pé no tinteiro, em cima do livro aberto */
 .mesa{--h:max(clamp(470px,calc(100svh - 40px),930px),38vw);--w:calc(var(--h)*1.5975);position:relative;margin-top:clamp(6px,2vh,24px);padding-bottom:18px;height:calc(var(--h) + 18px);pointer-events:none}
 .noite{position:absolute;inset:0;overflow:hidden}
@@ -270,6 +277,15 @@ ol,ul{list-style:none}
   .selo{width:176px;margin-top:0;top:calc(100% + 4px);left:calc(50% - 88px)}
   .rumo{margin-top:250px;flex-direction:column;align-items:center}
 }
+@media (max-width:820px){
+  .vista,.metodo,.servicos,.ia,.contato{padding-top:clamp(150px,21vh,190px)}.quem{--rt:clamp(130px,19vh,170px)}
+  .frentes{row-gap:44px;margin-top:44px}.mais{margin-top:2px}
+  .tres{row-gap:26px;margin-top:44px}.tres li{display:grid;grid-template-columns:128px 1fr;column-gap:18px;align-items:center}.tres figure{grid-row:1/3;margin:0;height:96px;align-items:center;justify-content:center}.tres img,.tres li:nth-child(2) img{width:auto;max-width:100%;max-height:96px}.tres .mao{font-size:min(33px,8.6vw);align-self:end}.tres .vem{margin-top:4px;font-size:16.5px;align-self:start}
+  .metodo>.grande,.ia>.grande{font-size:min(44px,11.4vw)}.jornada .sub{font-size:min(44px,11.4vw)}.contato .ac{margin-top:78px}
+  .jornada{margin-top:90px}.passos .mao{font-size:min(36px,9.4vw)}
+  .cta-jornada{margin-left:14px}
+}
+@media(max-width:1040px){.passos{row-gap:26px}}
 @media (max-width:480px){.tampo .tudo{left:11.2305%;width:73.7305%}.bt{min-height:56px;padding:0 47px 0 17px;font-size:15.2px;letter-spacing:0}.quem .bloco{margin-left:14px}}
 @media (max-width:385px){.razao .bt,.cta-serv .bt,.cta-jornada .bt{white-space:normal;line-height:1.28;padding-block:10px;max-width:15.5em}}
 /* notebook com janela baixa: a abertura inteira cabe, sem o nome encostar no papel do topo */
@@ -293,7 +309,8 @@ ol,ul{list-style:none}
     <p class="mao titulo" id="titulo" data-escrita>Igor Rufino</p>
     <p class="mao oficio" data-escrita id="oficio">Estratégia e comunicação comercial</p>
     <h1 class="surge" data-pronto aria-label="As pessoas não compram aquilo que não conseguem compreender."><span class="mao inicial" data-escrita id="inicial">A</span>s pessoas não compram aquilo que não conseguem compreender.</h1>
-    <p class="sub surge" data-pronto style="--d:.08s">Seu negócio pode oferecer um excelente serviço. Mas, se sua comunicação não consegue demonstrar seu valor, você está deixando oportunidades pelo caminho.</p>
+    <p class="sub surge" data-pronto style="--d:.08s">O cliente pergunta o preço, diz que vai pensar e some. Nem sempre achou caro. Às vezes, só não entendeu o que estava comprando.</p>
+    <p class="ab surge" data-pronto style="--d:.16s"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20que%20as%20pessoas%20entendam%20o%20valor%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Quero que entendam meu valor</span></a></p>
   </section>
 
   <section class="dobra ideias" id="ideias">
@@ -301,37 +318,36 @@ ol,ul{list-style:none}
     <div class="cena">
       <div class="gravura dono"><img loading="lazy" src="a/dono_g-6c93931f.webp" width="560" height="1688" alt="Gravura a tinta de uma mulher em pé com a água no queixo, olhando para cima em busca de ar, segurando um livro contra o peito" decoding="async"></div>
       <ul class="pares">
-        <li><p class="mao" data-escrita>Dono com crença vaga</p><p class="vem">Empresa com proposta vaga.</p></li>
-        <li><p class="mao" data-escrita>Dono que não sabe para quem serve</p><p class="vem">Empresa que tenta servir a todos.</p></li>
-        <li><p class="mao" data-escrita>Dono que não sabe o que o diferencia</p><p class="vem">Empresa que compete por preço.</p></li>
+        <li><p class="mao" data-escrita>Você não diz o que te diferencia</p><p class="vem">O cliente escolhe pelo preço.</p></li>
+        <li><p class="mao" data-escrita>Você fala com todo mundo</p><p class="vem">Ninguém sente que é com ele.</p></li>
+        <li><p class="mao" data-escrita>Pessoalmente, você convence</p><p class="vem">Seu site, não.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="dobra razao" id="razao">
-    <div class="bloco">
-      <p class="guia surge">Eu ajudo empresas e profissionais a apresentar melhor o que fazem, conquistar a confiança das pessoas e transformar interesse em oportunidades de negócio.</p>
-      <h2 class="mao grande" data-escrita>Não vendo palavras bonitas.</h2>
-      <p class="corpo surge">Trabalho para que sua comunicação tenha uma razão para existir.</p>
-      <a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20melhorar%20minha%20comunica%C3%A7%C3%A3o." target="_blank" rel="noopener"><span class="t">Quero melhorar minha comunicação</span></a>
+  <section class="dobra vista" id="vista">
+    <h2 class="mao grande" data-escrita>O cliente só paga pelo que enxerga.</h2>
+    <div class="gelo">
+      <div class="gravura berg"><img loading="lazy" src="a/berg_g-5fd794f3.webp" width="1040" height="2451" alt="Gravura a tinta de um iceberg: uma ponta pequena acima da linha da água e uma massa enorme submersa" decoding="async"></div>
+      <ul class="ve"><li><span class="mao" data-escrita>Logo</span></li><li><span class="mao" data-escrita>Site</span></li><li><span class="mao" data-escrita>Cores</span></li><li><span class="mao" data-escrita>Preço</span></li></ul>
+      <h3 class="mao sus" data-escrita>O que realmente sustenta você.</h3>
+      <ul class="sust"><li><p class="vem">A história que ninguém consegue copiar.</p></li><li><p class="vem">O motivo que vai além do lucro.</p></li><li><p class="vem">O jeito que só você tem de falar.</p></li><li><p class="vem">O que te diferencia dos que parecem iguais.</p></li></ul>
     </div>
   </section>
 
-  <section class="dobra servicos" id="servicos">
-    <h2 class="mao grande" data-escrita>O que podemos melhorar no seu negócio?</h2>
-    <ul class="frentes">
-      <li class="frente"><span class="icone" data-icone="redes"></span><div><h3 class="mao nome" data-escrita>Sua comunicação nas redes sociais</h3><p class="dor vem">Você publica, aparece e apresenta seu trabalho, mas as pessoas realmente entendem por que deveriam contratar você?</p><p class="vem">Construo uma comunicação que apresenta seus diferenciais, desperta interesse e ajuda seu público a reconhecer o valor do que você oferece.</p></div></li>
-      <li class="frente"><span class="icone" data-icone="oferta"></span><div><h3 class="mao nome" data-escrita>A apresentação dos seus serviços</h3><p class="dor vem">Seu cliente entra em contato, mas não entende exatamente o que está comprando ou por que seu serviço custa o que custa?</p><p class="vem">Organizo a apresentação da sua oferta para que as pessoas compreendam o que recebem, quais problemas você resolve e o que diferencia seu trabalho.</p></div></li>
-      <li class="frente"><span class="icone" data-icone="caminho"></span><div><h3 class="mao nome" data-escrita>O caminho entre o interesse e a compra</h3><p class="dor vem">Nem toda pessoa que conhece sua empresa está pronta para contratar.</p><p class="vem">Desenvolvo estratégias para aproximar potenciais clientes, manter o relacionamento e facilitar o momento da decisão.</p></div></li>
-      <li class="frente"><span class="icone" data-icone="site"></span><div><h3 class="mao nome" data-escrita>Seu site e sua apresentação comercial</h3><p class="dor vem">Seu site representa a qualidade do seu negócio?</p><p class="vem">Construo páginas que apresentam sua empresa com clareza, explicam seus serviços e mostram ao visitante por que vale a pena conversar com você.</p></div></li>
-      <li class="frente"><span class="icone" data-icone="video"></span><div><h3 class="mao nome" data-escrita>Você quer ajuda na sua <span class="sigla surge">VSL?</span></h3><p class="dor vem">Seu vídeo de vendas prende a atenção até o momento da oferta?</p><p class="vem">Escrevo o roteiro da sua VSL para que a pessoa entenda o que você oferece, acompanhe o raciocínio até o fim e saiba por que vale a pena dar o próximo passo.</p></div></li>
-    </ul>
-    <p class="cta-serv" id="cta-serv"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20os%20servi%C3%A7os%20na%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20um%20deles." target="_blank" rel="noopener"><span class="t">Quero um desses serviços</span></a></p>
+  <section class="dobra quem" id="quem">
+    <div class="retrato surge"><img loading="lazy" class="chao" src="a/igor-sombra_g-21d12a92.webp" width="1000" height="380" alt=""><img loading="lazy" class="foto" src="a/igor_g-89da230d.webp" width="1200" height="1703" alt="Gravura a tinta de Igor Rufino sentado em uma poltrona de couro, com a mão na têmpora" decoding="async"></div>
+    <div class="bloco">
+      <h2 class="mao grande" data-escrita>Eu trago para cima o que está escondido.</h2>
+      <p class="mao assina" id="assina" data-escrita>Igor Rufino</p>
+      <p class="guia surge">Copywriter desde 2020. Faço as perguntas que o seu cliente faria e escrevo as respostas do jeito que ele entende.</p>
+      <p class="ab"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Conversar com Igor</span></a></p>
+    </div>
   </section>
 
   <section class="dobra metodo" id="metodo">
-    <h2 class="mao grande" data-escrita>Meu trabalho começa antes de escrever.</h2>
-    <p class="guia surge">Primeiro, preciso entender seu negócio.</p>
+    <h2 class="mao grande" data-escrita>Se você trava em uma destas perguntas, seu cliente também trava.</h2>
+    <p class="guia surge">Antes de escrever, eu faço estas quatro.</p>
     <ul class="notas">
       <li class="nota surge" style="--r:-1.4deg"><p class="mao" data-escrita>O que você vende?</p></li>
       <li class="nota surge" style="--r:1deg;--d:.08s"><p class="mao" data-escrita>Para quem vende?</p></li>
@@ -339,66 +355,50 @@ ol,ul{list-style:none}
       <li class="nota surge" style="--r:1.3deg;--d:.24s"><p class="mao" data-escrita>O que está impedindo essa pessoa de tomar uma decisão?</p></li>
     </ul>
     <div class="depois">
-      <p class="guia surge">Depois, organizo as respostas e construo a comunicação.</p>
       <ul class="sem"><li class="surge">Sem fórmulas prontas.</li><li class="surge">Sem promessas que ninguém pode garantir.</li><li class="surge">Sem textos feitos apenas para parecer profissionais.</li></ul>
     </div>
   </section>
 
+  <section class="dobra servicos" id="servicos">
+    <h2 class="mao grande" data-escrita>O que podemos melhorar no seu negócio?</h2>
+    <ul class="frentes">
+      <li class="frente"><span class="icone" data-icone="redes"></span><div><h3 class="mao nome" data-escrita>Redes sociais</h3><p class="dor vem">Quem te segue entende por que te contratar.</p><details class="mais"><summary>Como eu faço</summary><p>Construo uma comunicação que apresenta seus diferenciais, desperta interesse e ajuda seu público a reconhecer o valor do que você oferece.</p></details></div></li>
+      <li class="frente"><span class="icone" data-icone="oferta"></span><div><h3 class="mao nome" data-escrita>Sua oferta</h3><p class="dor vem">O preço chega depois do valor.</p><details class="mais"><summary>Como eu faço</summary><p>Organizo a apresentação da sua oferta para que as pessoas compreendam o que recebem, quais problemas você resolve e o que diferencia seu trabalho.</p></details></div></li>
+      <li class="frente"><span class="icone" data-icone="site"></span><div><h3 class="mao nome" data-escrita>Seu site</h3><p class="dor vem">Ele explica o que você já cansou de repetir.</p><details class="mais"><summary>Como eu faço</summary><p>Construo páginas que apresentam sua empresa com clareza, explicam seus serviços e mostram ao visitante por que vale a pena conversar com você.</p></details></div></li>
+      <li class="frente"><span class="icone" data-icone="video"></span><div><h3 class="mao nome" data-escrita>Sua <span class="sigla surge">VSL</span></h3><p class="dor vem">A pessoa chega até a oferta sabendo o que vai levar.</p><details class="mais"><summary>Como eu faço</summary><p>Escrevo o roteiro do seu vídeo de vendas para que a pessoa acompanhe o raciocínio até o fim e saiba por que vale a pena dar o próximo passo.</p></details></div></li>
+    </ul>
+  </section>
+
   <section class="dobra ia" id="ia">
-    <h2 class="mao grande" data-escrita>Toda máquina que escreve precisa de alguém por trás.</h2>
+    <h2 class="mao grande" data-escrita>Seu concorrente tem a mesma inteligência artificial que você.</h2>
     <div class="oficina">
-      <p class="guia surge">A inteligência artificial entrega um texto em segundos, e entrega para qualquer um. O mesmo pedido, feito por você e pelo seu concorrente, costuma voltar com palavras parecidas.</p>
+      <p class="guia surge">O que ela não tem é a sua história. Alguém precisa ir buscar.</p>
       <img loading="lazy" src="a/maquina_g-1aba07ea.webp" width="1100" height="942" alt="Gravura a tinta de um homem em pé conduzindo a pena de uma máquina de escrever feita de engrenagens" decoding="async">
     </div>
     <ul class="tres">
-      <li><figure><img loading="lazy" src="a/conversa_g-7cfa0716.webp" width="520" height="228" alt="Gravura de duas mãos em conversa, uma explica e a outra anota" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que ouça</h3><p class="vem">A máquina responde ao que foi pedido. Antes do pedido, é preciso conversar com você e entender o que o seu cliente ainda não disse.</p></li>
-      <li><figure><img loading="lazy" src="a/lupa_g-2316d8f7.webp" width="520" height="553" alt="Gravura de uma mão com lupa examinando uma impressão digital" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que descubra</h3><p class="vem">Ela parte do que já foi escrito por aí. O que diferencia a sua empresa está na sua história, e alguém precisa ir buscar.</p></li>
-      <li><figure><img loading="lazy" src="a/acordo_g-4de11a48.webp" width="520" height="289" alt="Gravura de um aperto de mãos" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que responda</h3><p class="vem">Um texto faz promessas em nome do seu negócio. Alguém precisa saber quais você pode cumprir.</p></li>
+      <li><figure><img loading="lazy" src="a/conversa_g-7cfa0716.webp" width="520" height="228" alt="Gravura de duas mãos em conversa, uma explica e a outra anota" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que ouça</h3><p class="vem">O que o seu cliente ainda não disse.</p></li>
+      <li><figure><img loading="lazy" src="a/lupa_g-2316d8f7.webp" width="520" height="553" alt="Gravura de uma mão com lupa examinando uma impressão digital" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que descubra</h3><p class="vem">O que é só do seu negócio.</p></li>
+      <li><figure><img loading="lazy" src="a/acordo_g-4de11a48.webp" width="520" height="289" alt="Gravura de um aperto de mãos" decoding="async"></figure><h3 class="mao" data-escrita>Alguém que responda</h3><p class="vem">Pelo que foi escrito em seu nome.</p></li>
     </ul>
     <div class="jornada" id="jornada">
-      <h3 class="mao sub" data-escrita>Alguém também constrói a jornada de compra.</h3>
-      <p class="guia surge">A inteligência artificial escreve uma peça por vez. Quem compra de você passa por várias, e cada uma precisa preparar a próxima.</p>
+      <h3 class="mao sub" data-escrita>Entre o primeiro olhar e a compra, seu cliente faz cinco perguntas.</h3>
       <img loading="lazy" class="saida" src="a/estrada_g-e597a284.webp" width="1500" height="345" alt="Gravura a tinta de uma pessoa no começo de uma estrada que leva até a porta aberta de um negócio" decoding="async">
       <ol class="passos">
-        <li><i class="no"></i><h4 class="mao" data-escrita>Descobre</h4><p class="diz surge">“Isso é comigo?”</p><p class="vem">A primeira frase precisa mostrar que você entende a situação da pessoa.</p></li>
-        <li><i class="no"></i><h4 class="mao" data-escrita>Se interessa</h4><p class="diz surge">“Como funciona?”</p><p class="vem">Entra a explicação: o que você faz e o que muda para quem contrata.</p></li>
-        <li><i class="no"></i><h4 class="mao" data-escrita>Compara</h4><p class="diz surge">“Por que você?”</p><p class="vem">É a hora do seu jeito de trabalhar e das provas que existem de verdade.</p></li>
-        <li><i class="no"></i><h4 class="mao" data-escrita>Decide</h4><p class="diz surge">“E se não der certo?”</p><p class="vem">A dúvida que trava a compra é respondida antes de virar desistência.</p></li>
-        <li><i class="no"></i><h4 class="mao" data-escrita>Volta</h4><p class="diz surge">“Quem mais precisa?”</p><p class="vem">Depois da compra a conversa continua. É dela que nasce a indicação.</p></li>
+        <li><i class="no"></i><h4 class="mao" data-escrita>Isso é comigo?</h4></li>
+        <li><i class="no"></i><h4 class="mao" data-escrita>Como funciona?</h4></li>
+        <li><i class="no"></i><h4 class="mao" data-escrita>Por que você?</h4></li>
+        <li><i class="no"></i><h4 class="mao" data-escrita>E se não der certo?</h4></li>
+        <li><i class="no"></i><h4 class="mao" data-escrita>Quem mais precisa?</h4></li>
       </ol>
       <img loading="lazy" class="chegada" src="a/estrada_g-e597a284.webp" width="1500" height="345" alt="" decoding="async">
     </div>
-    <p class="cta-jornada" id="cta-jornada"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20construir%20a%20jornada%20de%20compra%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Quero construir essa jornada</span></a></p>
-    <p class="mao fecho" id="fecho-ia" data-escrita>A ferramenta ajuda a escrever. A estratégia precisa de gente.</p>
-  </section>
-
-  <section class="dobra quem" id="quem">
-    <div class="retrato surge"><img loading="lazy" class="chao" src="a/igor-sombra_g-21d12a92.webp" width="1000" height="380" alt=""><img loading="lazy" class="foto" src="a/igor_g-89da230d.webp" width="1200" height="1703" alt="Gravura a tinta de Igor Rufino sentado em uma poltrona de couro, com a mão na têmpora" decoding="async"></div>
-    <div class="bloco">
-      <h2 class="mao grande" data-escrita>Quem está por trás do trabalho?</h2>
-      <p class="mao assina" id="assina" data-escrita>Igor Rufino</p>
-      <p class="guia surge">Trabalho com comunicação, escrita e estratégia comercial.</p>
-      <p class="corpo surge">Meu interesse não é encontrar palavras difíceis para explicar coisas simples. É compreender o que uma empresa tem de valor e encontrar a melhor maneira de apresentar isso às pessoas certas.</p>
-      <p class="corpo surge">Acredito que uma boa comunicação não precisa exagerar para convencer.</p>
-      <p class="mao fecho" data-escrita id="fecho">Precisa saber o que está dizendo.</p>
-    </div>
-  </section>
-
-  <section class="dobra vista" id="vista">
-    <h2 class="mao grande" data-escrita>O que as pessoas veem de você.</h2>
-    <div class="gelo">
-      <div class="gravura berg"><img loading="lazy" src="a/berg_g-5fd794f3.webp" width="1040" height="2451" alt="Gravura a tinta de um iceberg: uma ponta pequena acima da linha da água e uma massa enorme submersa" decoding="async"></div>
-      <ul class="ve"><li><span class="mao" data-escrita>Logo</span></li><li><span class="mao" data-escrita>Site</span></li><li><span class="mao" data-escrita>Cores</span></li><li><span class="mao" data-escrita>Preço</span></li></ul>
-      <h3 class="mao sus" data-escrita>O que realmente sustenta você.</h3>
-      <ul class="sust"><li><p class="vem">A história que ninguém consegue copiar.</p></li><li><p class="vem">O motivo que vai além do lucro.</p></li><li><p class="vem">Como sua marca deveria se comunicar.</p></li><li><p class="vem">O que te diferencia dos que parecem iguais.</p></li></ul>
-    </div>
+    <div class="cta-jornada" id="cta-jornada"><p class="guia para surge">Se uma fica sem resposta, ele para no caminho.</p><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20responder%20%C3%A0s%20cinco%20perguntas%20do%20meu%20cliente." target="_blank" rel="noopener"><span class="t">Quero responder às cinco</span></a></div>
   </section>
 
   <section class="dobra contato" id="contato">
     <h2 class="mao grande" data-escrita>Seu negócio merece ser bem apresentado.</h2>
-    <p class="guia surge">Se você sente que sua empresa oferece mais do que consegue demonstrar, podemos conversar.</p>
-    <p class="corpo surge">Quero entender sua realidade antes de sugerir qualquer trabalho.</p>
-    <div class="ac"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Conversar com Igor</span></a><img loading="lazy" class="selo" src="a/selo-e20819a2.webp" width="480" height="480" alt="Selo de cera com a marca IG"></div>
+    <ol class="tratos"><li class="surge"><b>1</b>Você me conta o que vende.</li><li class="surge"><b>2</b>Eu pergunto o que o seu cliente perguntaria.</li><li class="surge"><b>3</b><span class="corpo">Você recebe a proposta e decide com calma.</span></li></ol>
+    <div class="ac"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20contar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Contar sobre o meu negócio</span></a><img loading="lazy" class="selo" src="a/selo-e20819a2.webp" width="480" height="480" alt="Selo de cera com a marca IG"></div>
     <p class="rumo surge"><span>Conheça também a</span> <a class="ass" id="ass" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><b>assessoria</b></a></p>
   </section>
 
@@ -632,10 +632,10 @@ function montar(){
   const T=cxs($('#titulo')),hero=cxs($('#inicio'));
 
   // hero: nome, risco, ofício
-  ponta=[T.l-30,T.t-20]; escreve($('#titulo'),.5); laco($('#titulo'),.55,larga?2.4:1.9); const [ix,iy]=ponta; escreve($('#oficio'),.5); escreve($('#inicial'),.5); fimIntro=total;
+  ponta=[T.l-30,T.t-20]; escreve($('#titulo'),.5); laco($('#titulo'),.55,larga?2.4:1.9); const [ix,iy]=ponta; escreve($('#oficio'),.5); escreve($('#inicial'),.5); fimIntro=total; pinta($('.hero .bt'));
 
   // 1. da hero até "Uma empresa é a materialização das ideias do dono"
-  const g1=gancho($('.ideias .grande')),xl=larga?Math.max(20,T.l-vw*.09):13,ym=larga?mix(iy,hero.b,.55):cxs($('.hero .sub')).b+34,e1=D(g1.l-46,g1.l-17);
+  const g1=gancho($('.ideias .grande')),xl=larga?Math.max(20,T.l-vw*.09):13,ym=larga?mix(iy,hero.b,.55):cxs($('.hero .ab')).b+30,e1=D(g1.l-46,g1.l-17);
   linha([ix,iy, mix(ix,xl,.45),mix(iy,ym,.3), mix(ix,xl,.86),mix(iy,ym,.68), xl,ym, xl+9,ym+13, xl+20,ym+2, xl+11,ym-10, xl-1,ym+3, xl+4,ym+40, mix(xl,e1,.5),mix(ym,g1.y,.45), mix(xl,e1,.86),mix(ym,g1.y,.72), ...chega(g1,mix(ym,g1.y,.3))],.62);
   escreve($('.ideias .grande'),.42);
   // 1b. a pessoa na linha da água e os três donos
@@ -647,55 +647,13 @@ function montar(){
     ps.forEach((li,i)=>{const m=marcos[i];
       escreve($('.mao',li),.42); const e=cxs($('.vem',li)),x=e.l+2,t=e.t,z=D(1.5,1); linha([x,t-3, x+1,t+7*z, x+8*z,t+12*z, x+20*z,t+11.5*z],.9,2);linha([x+14*z,t+6*z, x+21*z,t+11.5*z, x+14*z,t+17.5*z],.9,2);
       const d=linhas($('.vem',li)); cota(m.l,Math.min(m.r-4,Math.max(...d.map(q=>q.r))+6),m.b-6)})}
-  // 1c. até "Não vendo palavras bonitas"
-  {const h1=gancho($('.razao .grande')),gu=cxs($('.razao .guia')),[x0,y0]=ponta,cb=Math.max(cxs($('.cena')).b,y0),R=D(Math.min(vw-90,x0+vw*.38),vw-34),gap=gu.t-cb,xe=D(h1.l-46,h1.l-17);
-    linha([x0+10,y0+4, mix(x0,R,.5),cb+gap*.10, ...meia(R-14,cb+gap*.12,cb+gap*.46), mix(R,xe,.5),cb+gap*.56, mix(R,xe,.86),cb+gap*.68, xe,cb+gap*.98, xe+2,mix(gu.t,h1.y,.5), ...chega(h1,gu.t)],.55)}
-  escreve($('.razao .grande'),.42); pinta($('.razao .bt'));
-  // 2. passa ao lado do botão, volta larga, até "O que podemos melhorar"
-  const c1=cxs($('.razao .corpo')),b1=cxs($('.razao .bt')),g2=gancho($('.servicos>.grande')),ax=c1.l-D(24,15),f2=g2.y-b1.b,vai=D(Math.min(vw-90,c1.l+vw*.46),vw-46);
-  linha([ax,c1.t+4, ax-2,mix(c1.t,b1.y,.6), ax,b1.y-8, ax+9,b1.y+3, ax+3,b1.y+14, ax-8,b1.y+5, ax-2,b1.y-5, ax-D(10,4),b1.b+6, ax-D(22,4),b1.b+f2*.15, ax+D(30,18),b1.b+f2*.36, mix(ax,vai,.5),b1.b+f2*.33, ...meia(vai-14,b1.b+f2*.21,b1.b+f2*.40), mix(ax,vai,.55),b1.b+f2*.48, ax+D(20,14),b1.b+f2*.60, ...chega(g2,b1.b+f2*.3)],.6);
-  escreve($('.servicos>.grande'),.4);
-  // 3. frentes: círculo, ícone, nome e o fio até a próxima
-  const fs=$$('.frente');
-  fs.forEach((el,i)=>{const ic=$('.icone',el),b=cxs(ic),R=b.w*.47;
-    if(i){const a=cxs($('.icone',fs[i-1])),pr=cxs(fs[i-1]),x0=a.x,y0=a.y+R+3,x1=b.x,y1=b.y-R,yb=pr.b,v=y1-yb;
-      if(larga)linha([x0,y0, x0-5,mix(y0,yb,.45), x0+2,yb-10, mix(x0,x1,.13),yb+v*.33, mix(x0,x1,.5),yb+v*.42, mix(x0,x1,.87),yb+v*.52, x1,y1],.5);
-      else{const s=i%2?1:-1,my=mix(y0,y1,.52);linha([x0,y0, x0-6*s,mix(y0,y1,.24), x0+3*s,my-14, x0+13*s,my, x0+2*s,my+12, x0-9*s,my+1, x0+3*s,my-10, x0+8*s,mix(y0,y1,.78), x1,y1],.5)}}
-    icone(ic); escreve($('.nome',el),.5)});
-  pinta($('.cta-serv .bt'));
-  // 4. até "Meu trabalho começa antes de escrever"
-  const u=cxs($('.icone',fs[fs.length-1])),ub=cxs($('#cta-serv')).b,g3=gancho($('.metodo>.grande')),f3=g3.y-ub,cu=g3.l+D(70,60),uy=u.y+u.w*.47+3;
-  if(u.x>vw*.4)linha([u.x,uy, u.x-4,mix(uy,ub,.5), u.x-D(2,3),ub-4, mix(u.x,cu,D(.18,-.4)),ub+f3*D(.26,.2), mix(u.x,cu,D(.7,.4)),ub+f3*D(.40,.34), cu+D(20,60),ub+f3*D(.46,.36), cu-10,ub+f3*.56, cu+16,ub+f3*.62, cu+36,ub+f3*.52, cu+4,ub+f3*.45, g3.l-D(14,4),ub+f3*.60, ...chega(g3,ub+f3*.4)],.55);
-  else linha([u.x,uy, u.x-4,mix(uy,ub,.5), u.x-1,ub-6, u.x+16,ub+f3*.14, u.x+66,ub+f3*.25, u.x+118,ub+f3*.23, u.x+134,ub+f3*.13, u.x+108,ub+f3*.07, u.x+86,ub+f3*.17, u.x+70,ub+f3*.33, u.x+22,ub+f3*.44, g3.l-10,ub+f3*.55, ...chega(g3,ub+f3*.35)],.55);
-  escreve($('.metodo>.grande'),.4); sublinha(g3);
-  // 5. perguntas nos papéis
-  $$('.nota').forEach((el,i)=>{const b=cxs(el),i0=ops.length;camada=novo('g',{class:'cartao'});svg.append(camada);escreve($('.mao',el),.34);
-    notas.push({el,g:camada,x:b.x,y:b.y,r:parseFloat(el.style.getPropertyValue('--r'))||0,fim:ops[ops.length-1],i,f:0,s:null});camada=null});
-  // 6. um xis em cada "sem"
-  $$('.sem li').forEach(li=>{const q=linhas(li)[0],x=cxs(li).l+D(6,4),y=q.t+q.h*.5;linha([x,y-9, x+9,y, x+19,y+10],.9,2.6);linha([x+18,y-10, x+9,y+1, x-1,y+9],.9,2.6)});
-  // 7a. até "Toda máquina que escreve precisa de alguém por trás", os três motivos e o fecho
-  {const a=cxs($('.sem')),g=gancho($('.ia>.grande')),l=linhas($$('.sem li')[2]).pop(),f=g.y-a.b,x=Math.min(l.r+12,vw-18),y=l.t+l.h*.6,xd=D(vw-Math.max(40,(vw-1280)/2+50),vw-22),c=Math.max(xd-34,x+6);
-    linha([x,y, ...meia(c,y+2,a.b+f*.24,Math.max(9,xd-c)), mix(xd,g.l,.5),a.b+f*.33, mix(xd,g.l,.86),a.b+f*.44, g.l-D(26,13),a.b+f*.62, ...chega(g,a.b+f*.4)],.55);
-    escreve($('.ia>.grande'),.4); $$('.tres .mao').forEach(e=>escreve(e,.46));
-    // a jornada: a pena abre o caminho, faz uma parada em cada etapa e escreve o nome dela
-    escreve($('.jornada .sub'),.42); const nos=$$('.no').map(cxs).map(c=>[(c.l+c.r)/2,(c.t+c.b)/2]),deit=nos[1][0]>nos[0][0]+60,rn=9.5; let u=null;
-    $$('.passos .mao').forEach((e,i)=>{const[nx,ny]=nos[i],b0=deit?Math.PI:-Math.PI/2,pt=t=>[nx+rn*Math.cos(b0+t),ny+rn*Math.sin(b0+t)],bola=[];
-      if(u){const[ux,uy]=u,[ex,ey]=pt(0),o=i%2?1:-1; if(deit)linha([ux,uy, mix(ux,ex,.25),uy+7*o, mix(ux,ex,.55),mix(uy,ey,.5)+9*o, mix(ux,ex,.85),ey-3*o, ex,ey],.6,2.1);else linha([ux,uy, ux+6*o,mix(uy,ey,.3), ux-6*o,mix(uy,ey,.68), ex,ey],.6,2.1)}
-      for(let k=0;k<=10;k++)bola.push(...pt(k/10*Math.PI*2.04)); linha(bola,.8,2.2); u=deit?[nx+rn,ny]:[nx,ny+rn]; escreve(e,.5)});
-    pinta($('.cta-jornada .bt')); escreve($('#fecho-ia'),.44)}
-  // 7. até "Quem está por trás do trabalho?"
-  const sl=cxs($('#fecho-ia')),g4=gancho($('.quem .grande')),f4=larga?g4.y-sl.b:(cxs($('.retrato')).t-sl.b)*1.55,xq=D(vw-Math.max(40,(vw-1280)/2+50),vw-22),lx=linhas($('#fecho-ia')).pop();
-const x7=Math.min(lx.r+12,vw-18),y7=lx.t+lx.h*.6,c7=Math.max(xq-34,x7+6);
-  const volta7=[x7,y7, ...meia(c7,y7+2,sl.b+f4*.29,Math.max(9,xq-c7)), mix(xq,g4.l,.5),sl.b+f4*.36, mix(xq,g4.l,.86),sl.b+f4*.46, g4.l-D(26,13),sl.b+f4*.62];
-  if(larga)linha([...volta7,...chega(g4,sl.b+f4*.4)],.55);
-  else{const rt=cxs($('.retrato')),x8=g4.l-13;linha([...volta7, x8,rt.t+rt.h*.72],.55);const px8=rt.l+rt.w*.112,py8=rt.b-rt.w*.05;linha([px8,py8, px8-3,mix(py8,g4.y,.3), mix(px8,x8,.8),mix(py8,g4.y,.62), ...chega(g4,mix(py8,g4.y,.5))],.6)}
-  escreve($('.quem .grande'),.4);
-  // 8. assinatura
-  escreve($('#assina'),.5); laco($('#assina'),.55,1.8);
-  const fe=gancho($('#fecho')); escreve($('#fecho'),.45); sublinha(fe,D(-.09,-.16));
-  // 9. até o iceberg
-  const g5=gancho($('.vista>.grande')),y9=fe.ult.b+22,f5=g5.y-y9,xs=fe.ult.l-4,dir=D(Math.min(vw*.74,xs+520),vw-40),rec=D(40,8);
-  linha([xs,y9-2, ...meia(xs-rec*.4,y9+f5*.012,y9+f5*.17,-rec*.6), mix(xs,dir,.5),y9+f5*.178, ...meia(dir-14,y9+f5*.175,y9+f5*.34), mix(g5.l,dir,.55),y9+f5*.40, g5.l+D(30,14),y9+f5*.50, g5.l-D(26,13),y9+f5*.62, ...chega(g5,y9+f5*.4)],.5);
+  const bdir=D(vw-Math.max(40,(vw-1280)/2+50),vw-22);
+  // passa ao lado do botão, faz a volta larga e chega no próximo título
+  const aolado=(c,b,g)=>{const ax=c.l-D(24,15),f=g.y-b.b,vai=D(Math.min(vw-90,c.l+vw*.46),vw-46),gx=mix(g.l,vai,.5);
+    linha([ax,c.t+4, ax-2,mix(c.t,b.y,.6), ax,b.y-8, ax+9,b.y+3, ax+3,b.y+14, ax-8,b.y+5, ax-2,b.y-5, ax-D(10,4),b.b+6, ax-D(16,4),b.b+f*.12, ax+D(30,18),b.b+f*.30, mix(ax,vai,.5),b.b+f*.28, ...meia(vai-14,b.b+f*.19,b.b+f*.38), gx,b.b+f*.46, g.l+D(30,14),b.b+f*.57, g.l-D(26,13),b.b+f*.68, ...chega(g,b.b+f*.45)],.6)};
+  // 1c. da menina até o iceberg
+  const g5=gancho($('.vista>.grande')); {const [x0,y0]=ponta,cb=Math.max(cxs($('.cena')).b,y0),R=D(Math.min(vw-90,x0+vw*.38),vw-34),f=g5.y-cb;
+    linha([x0+10,y0+4, mix(x0,R,.5),cb+f*.06, ...meia(R-14,cb+f*.08,cb+f*.32), mix(R,g5.l,.5),cb+f*.40, mix(R,g5.l,.86),cb+f*.50, g5.l-D(26,13),cb+f*.66, ...chega(g5,cb+f*.45)],.55)}
   escreve($('.vista>.grande'),.4);
   // 9b. a ponta que aparece, o barco, a linha da água e a massa que sustenta
   {const G=cena($('.berg'),'berg'),F=G.w,yw=G.y+G.h*G.D.wl,ve=$$('.ve .mao'),su=$$('.sust p'),Y=f=>G.y+G.h*f;
@@ -707,10 +665,45 @@ const x7=Math.min(lx.r+12,vw-18),y7=lx.t+lx.h*.6,c7=Math.max(xq-34,x7+6);
     boiando($('.berg img'),g,yw,G.D.wl,D(5,3.4),D(.34,.3),.66,2,[gb,bx+55*bs,yw]);
     escreve($('.sus'),.42);
     su.forEach((el,i)=>{const b=cxs(el),d=linhas(el),l=Math.min(...d.map(q=>q.l)),r=Math.max(...d.map(q=>q.r));cota(l-4,r+4,b.b+D(16,11))});
-    // 9c. do fundo do iceberg até o contato
-    const g6=gancho($('.contato .grande')),x0=G.x+F*.57,y0=Y(1)-11,h=g6.y-y0,rx=D(Math.min(vw-120,x0+F*.55),vw-30);
-    linha([x0,y0, x0+8,y0+h*.10, mix(x0,rx,.5),y0+h*.18, ...meia(rx-14,y0+h*.17,y0+h*.42), mix(g6.l,rx,.55),y0+h*.47, g6.l+D(30,14),y0+h*.56, g6.l-D(26,13),y0+h*.68, ...chega(g6,y0+h*.45)],.5)}
+    // 9c. do fundo do iceberg até a foto de quem escreve
+    const g4=gancho($('.quem .grande')),x0=G.x+F*.57,y0=Y(1)-11;
+    if(larga){const h=g4.y-y0;linha([x0,y0, x0+8,y0+h*.12, mix(x0,bdir,.5),y0+h*.20, ...meia(bdir-34,y0+h*.18,y0+h*.44), mix(g4.l,bdir,.5),y0+h*.52, g4.l+20,y0+h*.60, g4.l-26,y0+h*.72, ...chega(g4,y0+h*.5)],.5)}
+    else{const rt=cxs($('.retrato')),h=(rt.t-y0)*1.35,x8=g4.l-13;linha([x0,y0, x0+8,y0+h*.12, mix(x0,bdir,.5),y0+h*.22, ...meia(bdir-20,y0+h*.20,y0+h*.48), mix(g4.l,bdir,.5),y0+h*.56, mix(g4.l,bdir,.14),y0+h*.66, x8,y0+h*.86, x8,rt.t+rt.h*.72],.55);
+      const px8=rt.l+rt.w*.112,py8=rt.b-rt.w*.05;linha([px8,py8, px8-3,mix(py8,g4.y,.3), mix(px8,x8,.8),mix(py8,g4.y,.62), ...chega(g4,mix(py8,g4.y,.5))],.6)}}
+  escreve($('.quem .grande'),.4); escreve($('#assina'),.5); laco($('#assina'),.55,1.8); pinta($('.quem .bt'));
+  // 4. ao lado do botão, até as quatro perguntas
+  const g3=gancho($('.metodo>.grande')); aolado(cxs($('.quem .guia')),cxs($('.quem .bt')),g3);
+  escreve($('.metodo>.grande'),.38);
+  // 5. perguntas nos papéis
+  $$('.nota').forEach((el,i)=>{const b=cxs(el),i0=ops.length;camada=novo('g',{class:'cartao'});svg.append(camada);escreve($('.mao',el),.34);
+    notas.push({el,g:camada,x:b.x,y:b.y,r:parseFloat(el.style.getPropertyValue('--r'))||0,fim:ops[ops.length-1],i,f:0,s:null});camada=null});
+  // 6. um xis em cada "sem"
+  $$('.sem li').forEach(li=>{const q=linhas(li)[0],x=cxs(li).l+D(6,4),y=q.t+q.h*.5;linha([x,y-9, x+9,y, x+19,y+10],.9,2.6);linha([x+18,y-10, x+9,y+1, x-1,y+9],.9,2.6)});
+  // 6b. até os serviços
+  const g2=gancho($('.servicos>.grande')); {const a=cxs($('.sem')),l=linhas($$('.sem li')[2]).pop(),f=g2.y-a.b,x=Math.min(l.r+12,vw-18),y=l.t+l.h*.6,c=Math.max(bdir-34,x+6);
+    linha([x,y, ...meia(c,y+2,a.b+f*.24,Math.max(9,bdir-c)), mix(bdir,g2.l,.5),a.b+f*.33, mix(bdir,g2.l,.86),a.b+f*.44, g2.l-D(26,13),a.b+f*.62, ...chega(g2,a.b+f*.4)],.55)}
+  escreve($('.servicos>.grande'),.4);
+  // 3. frentes: círculo, ícone, nome e o fio até a próxima
+  const fs=$$('.frente');
+  fs.forEach((el,i)=>{const ic=$('.icone',el),b=cxs(ic),R=b.w*.47;
+    if(i){const a=cxs($('.icone',fs[i-1])),pr=cxs(fs[i-1]),x0=a.x,y0=a.y+R+3,x1=b.x,y1=b.y-R,yb=pr.b,v=y1-yb;
+      if(larga)linha([x0,y0, x0-5,mix(y0,yb,.45), x0+2,yb-10, mix(x0,x1,.13),yb+v*.33, mix(x0,x1,.5),yb+v*.42, mix(x0,x1,.87),yb+v*.52, x1,y1],.5);
+      else{const s=i%2?1:-1,my=mix(y0,y1,.52);linha([x0,y0, x0-6*s,mix(y0,y1,.24), x0+3*s,my-14, x0+13*s,my, x0+2*s,my+12, x0-9*s,my+1, x0+3*s,my-10, x0+8*s,mix(y0,y1,.78), x1,y1],.5)}}
+    icone(ic); escreve($('.nome',el),.5)});
+  { // 7. até a máquina
+  const u=cxs($('.icone',fs[fs.length-1])),ub=cxs(fs[fs.length-1]).b+6,g3=gancho($('.ia>.grande')),f3=g3.y-ub,cu=g3.l+D(70,60),uy=u.y+u.w*.47+3;
+  if(u.x>vw*.4)linha([u.x,uy, u.x-4,mix(uy,ub,.5), u.x-D(2,3),ub-4, mix(u.x,cu,D(.18,-.4)),ub+f3*D(.26,.2), mix(u.x,cu,D(.7,.4)),ub+f3*D(.40,.34), cu+D(20,60),ub+f3*D(.46,.36), cu-10,ub+f3*.56, cu+16,ub+f3*.62, cu+36,ub+f3*.52, cu+4,ub+f3*.45, g3.l-D(14,4),ub+f3*.60, ...chega(g3,ub+f3*.4)],.55);
+  else linha([u.x,uy, u.x-4,mix(uy,ub,.5), u.x-1,ub-6, u.x+16,ub+f3*.14, u.x+66,ub+f3*.25, u.x+118,ub+f3*.23, u.x+134,ub+f3*.13, u.x+108,ub+f3*.07, u.x+86,ub+f3*.17, u.x+70,ub+f3*.33, u.x+22,ub+f3*.44, g3.l-10,ub+f3*.55, ...chega(g3,ub+f3*.35)],.55);}
+  {escreve($('.ia>.grande'),.4); $$('.tres .mao').forEach(e=>escreve(e,.46));
+    // a jornada: a pena abre o caminho, faz uma parada em cada etapa e escreve o nome dela
+    escreve($('.jornada .sub'),.42); const nos=$$('.no').map(cxs).map(c=>[(c.l+c.r)/2,(c.t+c.b)/2]),deit=nos[1][0]>nos[0][0]+60,rn=9.5; let u=null;
+    $$('.passos .mao').forEach((e,i)=>{const[nx,ny]=nos[i],b0=deit?Math.PI:-Math.PI/2,pt=t=>[nx+rn*Math.cos(b0+t),ny+rn*Math.sin(b0+t)],bola=[];
+      if(u){const[ux,uy]=u,[ex,ey]=pt(0),o=i%2?1:-1; if(deit)linha([ux,uy, mix(ux,ex,.25),uy+7*o, mix(ux,ex,.55),mix(uy,ey,.5)+9*o, mix(ux,ex,.85),ey-3*o, ex,ey],.6,2.1);else linha([ux,uy, ux+6*o,mix(uy,ey,.3), ux-6*o,mix(uy,ey,.68), ex,ey],.6,2.1)}
+      for(let k=0;k<=10;k++)bola.push(...pt(k/10*Math.PI*2.04)); linha(bola,.8,2.2); u=deit?[nx+rn,ny]:[nx,ny+rn]; escreve(e,.5)});
+    pinta($('.cta-jornada .bt'));}
+  const g6=gancho($('.contato .grande')); aolado(cxs($('.para')),cxs($('.cta-jornada .bt')),g6);
   escreve($('.contato .grande'),.4);
+
   // 10. volta no botão, selo
   pinta($('.contato .bt'));
   const bt=cxs($('.contato .bt')),z=linhas($('.contato .corpo')).pop(),px=bt.x+bt.w*.27,py=bt.t-11,ax2=Math.min(z.r+14,vw-20),zy=z.t+z.h*.5,dv=D(34,6);
@@ -836,6 +829,7 @@ pronta.then(()=>{
   if(scrollY>innerHeight*.4||calmo)aplica(alvo());
   const [x,y]=onde();px=fx=x;py=fy=y;caneta.classList.add('on');setTimeout(pronto,2600);
   requestAnimationFrame(t=>{ant=t;quadro(t)});
+  $$('.mais').forEach(d=>d.addEventListener('toggle',()=>remede()));
   let tm; addEventListener('resize',()=>{if(innerWidth===larg)return;clearTimeout(tm);tm=setTimeout(remede,160)});
 
   window.__folha={get p(){return p},get total(){return total},get alvo(){return alvo()},get n(){return ops.length},fimIntro:()=>fimIntro,parado:()=>parado}});
@@ -843,7 +837,7 @@ document.addEventListener('visibilitychange',()=>{ant=performance.now()});
 })();
 
 /* ---------- WhatsApp desenhado: aparece quando a rolagem para ---------- */
-{const z=document.querySelector('#zap');let tz;const chama=ms=>{clearTimeout(tz);tz=setTimeout(()=>z.classList.add('on'),ms)};
+{const z=document.querySelector('#zap');let tz;const chama=ms=>{clearTimeout(tz);tz=setTimeout(()=>{if(scrollY>60||innerHeight>700)z.classList.add('on')},ms)};
  addEventListener('scroll',()=>{z.classList.remove('on');chama(480)},{passive:true}); chama(scrollY>40?700:4200)}
 
 </script>
