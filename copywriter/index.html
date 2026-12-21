@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1eV1tTi7rrcDQcCuF2JozbY/YjOTyXl4VJ2yNhx2Nc8=' 'sha256-3XELNma4+XjKm+2+NXNpBCtg0/KJfifd8jrAz+/njac=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1eV1tTi7rrcDQcCuF2JozbY/YjOTyXl4VJ2yNhx2Nc8=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-CPrNQQ5U+e3ozObcMRSDvnVT7h85zzjlG1D/tPjxvxo=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-rnw4jM3lKRF9QJ+gePUqrvJSa16jcJSFV6yJuN5Yy8E='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -99,7 +99,7 @@ ol,ul{list-style:none}
 .corpo{color:var(--texto);font-size:17px;max-width:58ch;text-wrap:pretty}
 
 /* gravuras: já estão na página; a pena escreve em volta */
-.gravura{position:relative;display:block}.gravura img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.gravura{position:relative;display:block}.gravura img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:translate,rotate}
 
 /* a empresa é a materialização das ideias do dono */
 .ideias{padding-top:clamp(70px,11vh,120px)}
@@ -170,9 +170,15 @@ ol,ul{list-style:none}
 .quem .corpo{margin-top:16px}
 .fecho{font-size:clamp(39px,4vw,56px);margin-top:30px}
 
+/* tinteiro: a pena termina guardada aqui */
+.tinteiro{--ti:calc(var(--caneta)*1.35);--so:url(a/tinteiro-192ae6d9.webp);--pe:url(a/tinteiro-pena-8f1467f2.webp);position:absolute;left:calc(50% - var(--ti)*.36);bottom:4px;width:var(--ti);aspect-ratio:20/13;pointer-events:none}
+.tinteiro i{position:absolute;inset:0;background:var(--so) 0 0/100% 100% no-repeat}
+.tinteiro .p{background-image:var(--pe);opacity:var(--g,0)}
+.tinteiro .f{z-index:7;visibility:hidden;clip-path:polygon(23.92% 28.98%,25.12% 28.98%,25.14% 29.72%,25.31% 30.45%,25.62% 31.16%,26.07% 31.84%,26.66% 32.47%,27.38% 33.04%,28.20% 33.54%,29.13% 33.97%,30.14% 34.30%,31.21% 34.55%,32.33% 34.70%,33.47% 34.75%,34.62% 34.70%,35.75% 34.55%,36.85% 34.30%,37.89% 33.97%,38.86% 33.54%,39.73% 33.04%,40.50% 32.47%,41.15% 31.84%,41.67% 31.16%,42.05% 30.45%,42.29% 29.72%,42.38% 28.98%,43.58% 28.98%,43.58% 56.00%,23.92% 56.00%)}.tinteiro.dentro .f{visibility:visible}
+
 /* contato */
 .servicos{scroll-margin-top:calc(130px - clamp(200px,32vh,310px))}.metodo,.quem{scroll-margin-top:calc(130px - clamp(210px,34vh,320px))}.contato{scroll-margin-top:calc(130px - clamp(190px,30vh,290px))}
-.contato{padding-top:clamp(190px,30vh,290px);padding-bottom:clamp(110px,16vh,160px);text-align:center;position:relative}
+.contato{padding-top:clamp(190px,30vh,290px);padding-bottom:calc(var(--caneta)*1.27 + clamp(74px,7vw,104px));text-align:center;position:relative}
 .contato .grande{max-width:10.5em;margin-inline:auto}
 .contato .guia{margin:30px auto 0;max-width:23em;text-wrap:balance}
 .contato .corpo{margin:12px auto 0}
@@ -216,7 +222,7 @@ ol,ul{list-style:none}
   .retrato{z-index:4;left:max(-4vw,calc(50% - 380px));top:var(--rt);bottom:auto}
   .assina{font-size:min(16.6vw,110px)}
   .selo{width:176px;margin-top:0;top:calc(100% + 4px);left:calc(50% - 88px)}
-  .contato{padding-bottom:190px}.rumo{margin-top:250px;flex-direction:column;align-items:center}
+  .rumo{margin-top:250px;flex-direction:column;align-items:center}
 }
 @media (max-width:480px){.bt{min-height:56px;padding:0 47px 0 17px;font-size:15.2px;letter-spacing:0}.quem .bloco{margin-left:14px}}
 @media (max-width:385px){.razao .bt,.cta-serv .bt{white-space:normal;line-height:1.28;padding-block:10px;max-width:15.5em}}
@@ -320,6 +326,7 @@ ol,ul{list-style:none}
     <p class="corpo surge">Quero entender sua realidade antes de sugerir qualquer trabalho.</p>
     <div class="ac"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Conversar com Igor</span></a><img loading="lazy" class="selo" src="a/selo-e20819a2.webp" width="480" height="480" alt="Selo de cera com a marca IG"></div>
     <p class="rumo surge"><span>Conheça também a</span> <a class="ass" id="ass" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram"><svg aria-hidden="true" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><b>assessoria</b></a></p>
+    <div class="tinteiro" aria-hidden="true"><i></i><i class="p"></i><i class="f"></i><i class="f p"></i></div>
   </section>
 
   <svg id="tinta" aria-hidden="true"><defs><mask id="revela" maskUnits="userSpaceOnUse" x="-400" y="-1200" width="2200" height="2000"><g id="revela-g" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask></defs></svg>
@@ -476,7 +483,8 @@ function pintaLetra(L){
       h+=`<polyline points="${pt}" stroke-width="${s[0]}"/>`} maskG.innerHTML=h}}
 
 /* gravuras e botões já nascem prontos: a pena só escreve */
-let boias=[];
+let boias=[],mares=[];
+const grupo=()=>{const g=novo('g',{class:'cartao'});svg.append(g);return camada=g};
 const cena=(el,nome)=>{const b=cxs(el),D=GRAVURAS[nome];return{x:b.l,y:b.t,w:b.w,h:b.h,D}}; // gravura fixa: já está na página, aqui só a medida
 // botão: tecla de tinta com a lateral hachurada, pronta desde o começo
 function placa(w,h,lado,pr){ const S=2.6,M=4,c=document.createElement('canvas');c.width=(w+2*M)*S;c.height=(h+2*M)*S;const x=c.getContext('2d'),I='#17194F',P='#F5F4F0';x.scale(S,S);x.translate(M,M);x.lineCap=x.lineJoin='round';
@@ -497,7 +505,7 @@ function pinta(bt){
 // cota: |------|   seta: do dono para a empresa
 const cota=(x0,x1,y)=>{const a=.9;linha([x0,y-6,x0+.6,y+6],a,2);linha([x0,y,mix(x0,x1,.35),y+1.2,mix(x0,x1,.7),y-.6,x1,y+.4],a*.8,1.7);linha([x1,y-6,x1-.5,y+6.5],a,2)};
 // traço que já nasce pronto (água e barco)
-const fixo=(ctrl,l)=>{const p=curva(ctrl,4,-.2),n=p.length/2,w=new Float32Array(n);for(let i=0;i<n;i++)w[i]=l*(1+.16*Math.sin(i*.11+p[0])+.09*Math.sin(i*.29));const L=comp(p),el=novo('path',{class:'fixo'});svg.append(el);desenhaFita({p,w,L,el,len:L[n-1]},L[n-1])};
+const fixo=(ctrl,l)=>{const p=curva(ctrl,4,-.2),n=p.length/2,w=new Float32Array(n);for(let i=0;i<n;i++)w[i]=l*(1+.16*Math.sin(i*.11+p[0])+.09*Math.sin(i*.29));const L=comp(p),el=novo('path',{class:'fixo'});(camada||svg).append(el);desenhaFita({p,w,L,el,len:L[n-1]},L[n-1])};
 function agua(y,x0,x1,amp,l=1.8,fase=0){const o=[],n=Math.max(4,Math.round((x1-x0)/24));for(let i=0;i<=n;i++){const x=mix(x0,x1,i/n);o.push(x,y+amp*Math.sin(x*.052+fase)+amp*.55*Math.sin(x*.021+fase*2+1))}fixo(o,l)}
 const BARCO=[[4,66,12,80,30,85,66,85,84,79,93,61],[4,66,20,69,50,70,78,67,93,61],[9,74,40,78,88,71],[93,61,106,51],[30,69,30,14],[54,70,54,4],[76,66,76,19],
  [30,15,17,40,9,62],[9,62,19,65,30,62],[54,8,41,34,34,62],[34,62,44,65,54,62],[76,21,64,42,58,60],[58,60,67,63,76,60],[76,20,92,38,105,51],[105,51,90,57,78,59],[21,36,30,34],[46,28,54,27],[41,44,54,42],[16,50,30,48],[67,41,76,39],[54,4,61,5,66,2]];
@@ -527,7 +535,7 @@ function assina(el){const fs=parseFloat(getComputedStyle(el).fontSize),c=documen
 
 /* ---------- monta tudo na ordem da página ---------- */
 function montar(){
-  $$(':scope > path,:scope > .cartao',svg).forEach(e=>e.remove()); notas.forEach(n=>{n.el.style.translate='';n.el.style.rotate=''}); notas=[]; boias.forEach(n=>n.el.style.translate=''); boias=[]; ops=[];letras=[];total=0;maxY=0;ponta=null;
+  $$(':scope > path,:scope > .cartao',svg).forEach(e=>e.remove()); notas.forEach(n=>{n.el.style.translate='';n.el.style.rotate=''}); notas=[]; boias.forEach(n=>n.el.style.translate=''); boias=[]; mares=[]; ops=[];letras=[];total=0;maxY=0;ponta=null;
   const surge=$$('.surge');surge.forEach(e=>{e.style.transition='none';e.style.transform='none'});
   const vw=folha.clientWidth, larga=vw>820, F0=folha.getBoundingClientRect(), D=(a,b)=>larga?a:b;
   const linhas=el=>{const rg=document.createRange();rg.selectNodeContents(el);return[...rg.getClientRects()].map(r=>({l:r.left-F0.left,r:r.right-F0.left,t:r.top-F0.top,b:r.bottom-F0.top,h:r.height}))};
@@ -548,7 +556,8 @@ function montar(){
   // 1b. a pessoa na linha da água e os três donos
   {const G=cena($('.dono'),'dono'),yw=G.y+G.h*G.D.wl,ps=$$('.pares li');
     const n0=G.x+G.w*.27,n1=G.x+G.w*.73;
-    agua(yw,-4,vw+4,3.2,2.1); agua(yw+10,vw*.03,n0-10,2.4,1.5,2); if(vw-n1>60)agua(yw+10,n1+12,vw-14,2.4,1.5,4); agua(yw+20,vw*.10,n0-44,2,1.2,5);
+    const g=grupo(); agua(yw,-4,vw+4,3.2,2.1); agua(yw+10,vw*.03,n0-10,2.4,1.5,2); if(vw-n1>60)agua(yw+10,n1+12,vw-14,2.4,1.5,4); agua(yw+20,vw*.10,n0-44,2,1.2,5); camada=null;
+    boiando($('.dono img'),g,yw,G.D.wl,D(5,3.6),D(.75,.6),.92,0);
     const marcos=ps.map(li=>cxs(li));
     ps.forEach((li,i)=>{const m=marcos[i];
       escreve($('.mao',li),.42); const e=cxs($('.vem',li)),x=e.l+2,t=e.t,z=D(1.5,1); linha([x,t-3, x+1,t+7*z, x+8*z,t+12*z, x+20*z,t+11.5*z],.9,2);linha([x+14*z,t+6*z, x+21*z,t+11.5*z, x+14*z,t+17.5*z],.9,2);
@@ -598,12 +607,13 @@ const x7=Math.min(lx.r+12,vw-18),y7=lx.t+lx.h*.6,c7=Math.max(xq-34,x7+6);
     const rot=(el,x0,x1)=>{escreve(el,.5);const b=cxs(el);cota(x0??b.l-6,x1??b.r+6,b.b+D(10,7))};
     const marca=[[ve[1],G.x+F*.72,null],[ve[0],null,G.x+F*.40],[ve[3],G.x+F*.80,null],[ve[2],null,G.x+F*.27]];
     for(const [el,a,b] of marca)rot(el,a,b);
-    const bx=G.x+F*D(-.18,.02),bs=F*D(.0019,.00165),by=yw-83*bs;for(const c of BARCO)fixo(c.map((v,i)=>i%2?by+v*bs:bx+v*bs),D(1.6,1.25));
-    agua(yw,-4,vw+4,3,2.1); agua(yw+10,vw*.02,G.x+F*.12,2.2,1.5,2); agua(yw+10,G.x+F*.88,vw-8,2.2,1.5,4);
+    const bx=G.x+F*D(-.18,.02),bs=F*D(.0019,.00165),by=yw-83*bs;const gb=grupo();for(const c of BARCO)fixo(c.map((v,i)=>i%2?by+v*bs:bx+v*bs),D(1.6,1.25));
+    const g=grupo(); agua(yw,-4,vw+4,3,2.1); agua(yw+10,vw*.02,G.x+F*.12,2.2,1.5,2); agua(yw+10,G.x+F*.88,vw-8,2.2,1.5,4); camada=null;
+    boiando($('.berg img'),g,yw,G.D.wl,D(5,3.4),D(.34,.3),.66,2,[gb,bx+55*bs,yw]);
     escreve($('.sus'),.42);
     su.forEach((el,i)=>{const b=cxs(el),d=linhas(el),l=Math.min(...d.map(q=>q.l)),r=Math.max(...d.map(q=>q.r));cota(l-4,r+4,b.b+D(16,11))});
     // 9c. do fundo do iceberg até o contato
-    const g6=gancho($('.contato .grande')),x0=G.x+F*.57,y0=Y(1)-4,h=g6.y-y0,rx=D(Math.min(vw-120,x0+F*.55),vw-30);
+    const g6=gancho($('.contato .grande')),x0=G.x+F*.57,y0=Y(1)-11,h=g6.y-y0,rx=D(Math.min(vw-120,x0+F*.55),vw-30);
     linha([x0,y0, x0+8,y0+h*.10, mix(x0,rx,.5),y0+h*.18, ...meia(rx-14,y0+h*.17,y0+h*.42), mix(g6.l,rx,.55),y0+h*.47, g6.l+D(30,14),y0+h*.56, g6.l-D(26,13),y0+h*.68, ...chega(g6,y0+h*.45)],.5)}
   escreve($('.contato .grande'),.4);
   // 10. volta no botão, selo
@@ -620,7 +630,10 @@ const x7=Math.min(lx.r+12,vw-18),y7=lx.t+lx.h*.6,c7=Math.max(xq-34,x7+6);
   linha([ig.l-4,ig.b-1, mix(ig.l,ig.r,.35),ig.b+4, mix(ig.l,ig.r,.7),ig.b+1, ig.r+6,ig.b+3],.6,2.4);
   // 12. assina o rodapé
   escreve($('#fim'),.5);
-  if(larga)salto(bx+sw*1.0,by+sw*.86); else{salto(vw/2-88,ig.b+84);ops[ops.length-1].deita=60}
+  // 13. a pena é guardada no tinteiro: chega por cima da boca e desce no próprio eixo
+  const ti=cxs($('.tinteiro')),fx1=ti.l+ti.w*.30886,fy1=ti.t+ti.h*.48971,al=alturaCaneta()*.36,fx0=fx1+al*.34,fy0=fy1-al*.94,desce=[];
+  const [pa0,pb0]=ponta,vem=[]; for(let i=0;i<=16;i++){const t=i/16,e=t*t*(3-2*t);vem.push(mix(pa0,fx0,e)-Math.sin(Math.PI*t)*D(0,14),mix(pb0,fy0,1-(1-t)**2.2))} por({t:'salto',p:vem,k:1.9,alt:18});
+  for(let i=0;i<=10;i++){const t=i/10;desce.push(mix(fx0,fx1,t),mix(fy0,fy1,t))} por({t:'salto',p:desce,k:12,alt:0,guarda:1});
   surge.forEach(e=>{e.style.transition='';e.style.transform=''});
   void svg.offsetWidth; medePals();
 }
@@ -637,8 +650,13 @@ function acende(dt){ // luz = altura da página até onde o texto já chegou; pe
   if(!luzOk){luzOk=true;$$('.vem').forEach(e=>e.classList.add('pronto'))}}
 
 /* ---------- cartões: flutuam de leve e cada um acompanha a rolagem num passo; a letra vai junto ---------- */
+const boiando=(img,g,y,wl,a,r,v,f,barco)=>{img.style.transformOrigin=`50% ${(wl*100).toFixed(2)}%`;mares.push({img,g,y,a,r,v,f,barco,h:img.offsetHeight})};
 const FUNDO=[15,-11,-13,17];
 function flutua(ag,dt){ if(calmo)return; const H=innerHeight,t=ag/1000;
+  for(const m of mares){const o=m.y-scrollY; if(o>H*1.4||o+m.h<-H*.3)continue; // menina e iceberg: boiam com a água, presos na linha d'água
+    const dy=(m.a*(.78*Math.sin(t*m.v+m.f)+.22*Math.sin(t*m.v*1.73+m.f*2))).toFixed(2),a=m.r*(.8*Math.sin(t*m.v*.61+m.f+.8)+.2*Math.sin(t*m.v*1.31+m.f));
+    m.img.style.translate=`0 ${dy}px`;m.img.style.rotate=a.toFixed(3)+'deg';m.g.setAttribute('transform',`translate(0 ${dy})`);
+    if(m.barco){const[b,x,y]=m.barco;b.setAttribute('transform',`translate(${(2.2*Math.sin(t*.37)).toFixed(2)} ${(dy*1.0+1.1*Math.sin(t*1.15)).toFixed(2)}) rotate(${(2.1*Math.sin(t*.95+1)).toFixed(3)} ${x.toFixed(1)} ${y.toFixed(1)})`)}}
   for(const n of boias){const v=(n.y-scrollY)/H; if(v<-.3||v>1.3)continue; const o=Math.sin(t*1.25+n.i*1.9); // botões: sobem e descem de leve
     n.el.style.translate=`${(1.2*Math.sin(t*.6+n.i)).toFixed(2)}px ${(4.5*o).toFixed(2)}px`;n.el.style.setProperty('--alto',(.5-.5*o).toFixed(3))}
   for(const n of notas){const v=(n.y-scrollY)/H; if(v<-.5||v>1.5)continue;
@@ -669,6 +687,9 @@ function aplica(np){
   if(np>=fimIntro*.55)pronto();
 }
 let jaPronto=false; function pronto(){if(jaPronto)return;jaPronto=true;$$('[data-pronto]').forEach(e=>e.classList.add('on'))}
+const tinteiro=$('.tinteiro'); let guardada=-1;
+function guarda(q){ // frente da boca passa por cima do bico e a sombra da pena aparece no papel
+  if(q===guardada)return; guardada=q; tinteiro.classList.toggle('dentro',q>0); tinteiro.style.setProperty('--g',q.toFixed(3))}
 function onde(){const o=ops[cur],n=o.L.length;let m=0;while(m<n-1&&o.L[m+1]<=o.q)m++;const t=m<n-1?(o.q-o.L[m])/((o.L[m+1]-o.L[m])||1):0,j=Math.min(m+1,n-1);
   return[mix(o.p[2*m],o.p[2*j],t),mix(o.p[2*m+1],o.p[2*j+1],t),o.t==='salto'?Math.sin(Math.PI*clamp(o.q/o.len,0,1))*o.alt:0]}
 function quadro(ag){
@@ -689,10 +710,10 @@ function quadro(ag){
   else{fx=x;fy=y}
   ergue+=(h-ergue)*Math.min(1,dt*18);
   const vx=(x-px)/dt,vy=(y-py)/dt;px=x;py=y;
-  const gt=clamp(vx*.006+vy*-.002,-9,9)+Math.sin(ag/900)*(parado>.3&&!ops[cur].deita?.9:0)+(ops[cur].deita||0)*ops[cur].q/ops[cur].len; giro+=(gt-giro)*Math.min(1,dt*9);
+  let gt=clamp(vx*.006+vy*-.002,-9,9); const oc=ops[cur],gu=oc.guarda?oc.q/oc.len:0; guarda(gu); gt=(gt+Math.sin(ag/900)*(parado>.3?.9:0))*(1-gu); giro+=(gt-giro)*Math.min(1,dt*9);
   caneta.style.transform=`translate3d(${x.toFixed(1)}px,${(y-ergue).toFixed(1)}px,0)`;
   caneta.style.setProperty('--giro',giro.toFixed(2)+'deg');
-  caneta.style.setProperty('--sx',(5+ergue*.5).toFixed(1)+'px');caneta.style.setProperty('--sy',(4+ergue*1.35).toFixed(1)+'px');caneta.style.setProperty('--so',(1-Math.min(.45,ergue/90)).toFixed(2));
+  caneta.style.setProperty('--sx',(5+ergue*.5).toFixed(1)+'px');caneta.style.setProperty('--sy',(4+ergue*1.35).toFixed(1)+'px');caneta.style.setProperty('--so',((1-Math.min(.45,ergue/90))*(1-gu)).toFixed(2));
   if(!parar)requestAnimationFrame(quadro)}
 let parar=false,mexeu=false;
 
