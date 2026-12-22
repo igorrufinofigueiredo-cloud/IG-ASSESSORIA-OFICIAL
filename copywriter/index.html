@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-NaNdJ5ka5+mqqsdAgN/vowVBvZP2GchjkxzKoSHQtkQ=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-lX3nQDNSs2g/P3Ju2j0zGDM91u3Ax7qqeQ4nmpeFkO4=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://igassessoria.com.br; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-NaNdJ5ka5+mqqsdAgN/vowVBvZP2GchjkxzKoSHQtkQ=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-VBzVl3DIQ+iYKxesc0sjVJ1drjWgY8y1oLwSZL3KtxQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -345,7 +345,7 @@ ol,ul{list-style:none}
     <div class="chama"><h2 class="mao grande" data-escrita>Um cliente foi embora e você nem ficou sabendo.</h2>
     <p class="guia surge">Em um minuto, entenda por que ele não chamou.</p></div>
     <div class="sala">
-      <div class="tela" id="tela" data-vsl="vsl-91a529c8.mp4" data-previa="vsl-previa-a2c96b61.mp4">
+      <div class="tela" id="tela" data-vsl="vsl-91a529c8.mp4" data-leve="vsl-leve-3cf69220.mp4" data-previa="vsl-previa-a2c96b61.mp4">
         <img loading="lazy" src="a/vsl-capa-caa66b59.webp" width="720" height="1280" alt="" decoding="async">
         <video class="previa" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <video class="vsl" playsinline preload="none" aria-label="Vídeo de um minuto: por que o cliente vai embora sem chamar"></video>
@@ -902,18 +902,22 @@ document.addEventListener('visibilitychange',()=>{ant=performance.now()});
 /* VSL: prévia muda enquanto a dobra está na tela; o toque começa do zero e com som */
 (()=>{'use strict';
 const t=document.getElementById('tela'),pv=t.querySelector('.previa'),v=t.querySelector('.vsl'),b=t.querySelector('.toca'),av=t.querySelector('.aviso'),an=t.querySelector('.anda i'),H=document.documentElement;
-// no subdomínio o vídeo vem direto do domínio da IG: a ponte não repassa Range, e o iPhone exige
-const base=location.hostname==='copywriter.igassessoria.com.br'?'https://igassessoria.com.br/copywriter/a/':'a/';
-const liga=(m,n)=>{if(!m.src)m.src=/^(blob|data):/.test(n)?n:base+n};
+// a ponte do subdomínio não repassa Range, que o Safari exige: nele o vídeo desce inteiro (versão leve) e toca da memória
+const saf=/iP(hone|ad|od)/.test(navigator.userAgent)||/^((?!Chrom|Android|Edg|Firefox).)*Safari/.test(navigator.userAgent),pega={};
+const liga=(m,n)=>{if(m.src)return Promise.resolve();if(!saf){m.src='a/'+n;return Promise.resolve()}
+  return pega[n]=pega[n]||fetch('a/'+n).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(q=>{m.src=URL.createObjectURL(new Blob([q],{type:'video/mp4'}))}).catch(e=>{delete pega[n];throw e})};
+const filme=()=>liga(v,saf?t.dataset.leve:t.dataset.vsl);
 const diz=(x,l)=>{av.textContent=x;b.setAttribute('aria-label',l||x)};
 let visto=false;
-const quer=()=>{if(!visto||t.classList.contains('viu'))return;liga(pv,t.dataset.previa);const p=pv.play();if(p)p.catch(()=>{})};
+const quer=()=>{if(!visto||t.classList.contains('viu'))return;const vai=()=>{if(!visto||t.classList.contains('viu'))return;const p=pv.play();if(p)p.catch(()=>{})};if(pv.src)vai();else liga(pv,t.dataset.previa).then(vai).catch(()=>{});if(saf)filme().catch(()=>{})};
 pv.muted=true;pv.addEventListener('playing',()=>t.classList.add('corre'));
-new IntersectionObserver(e=>{const o=e[e.length-1].isIntersecting;if(o&&!v.src){liga(v,t.dataset.vsl);v.preload='metadata'}},{rootMargin:'300px 0px'}).observe(t);
+new IntersectionObserver(e=>{const o=e[e.length-1].isIntersecting;if(o&&!saf&&!v.src){filme();v.preload='metadata'}},{rootMargin:'300px 0px'}).observe(t);
 new IntersectionObserver(e=>{visto=e[e.length-1].intersectionRatio>=.25;if(visto)quer();else{pv.pause();if(!v.paused)v.pause()}},{threshold:[0,.25,.5]}).observe(t);
-b.addEventListener('click',()=>{liga(v,t.dataset.vsl);
-  if(!v.paused){v.pause();return}
-  t.classList.add('viu');pv.pause();v.muted=false;const p=v.play();if(p)p.catch(()=>{t.classList.remove('viu');quer()})});
+const toca=()=>{t.classList.add('viu');pv.pause();v.muted=false;const p=v.play();if(p)p.catch(()=>{if(v.paused){t.classList.remove('viu');diz('Assistir com som');quer()}})};
+let indo=false;
+b.addEventListener('click',()=>{if(!v.paused){v.pause();return}if(v.src){toca();return}
+  if(!saf){filme();toca();return}
+  if(indo)return;indo=true;diz('Carregando');filme().then(()=>{indo=false;diz('Assistir com som');toca()}).catch(()=>{indo=false;diz('Tentar de novo')})});
 v.addEventListener('play',()=>{t.classList.add('tocando');H.classList.add('vendo');b.setAttribute('aria-label','Pausar o vídeo');roda()});
 v.addEventListener('pause',()=>{t.classList.remove('tocando');H.classList.remove('vendo');if(!v.ended)diz('Continuar')});
 v.addEventListener('ended',()=>{t.classList.remove('viu','tocando');H.classList.remove('vendo');diz('Assistir de novo');an.style.transform='scaleX(0)';quer()});
