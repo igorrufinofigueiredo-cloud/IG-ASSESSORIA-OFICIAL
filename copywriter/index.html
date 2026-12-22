@@ -291,6 +291,8 @@ ol,ul{list-style:none}
 /* notebook com janela baixa: a abertura inteira cabe, sem o nome encostar no papel do topo */
 @media (min-width:821px) and (max-height:760px){.hero{padding:108px var(--pad) 22px}.hero .sub{margin-top:12px;font-size:16px}}
 @media (max-width:820px){.hero .titulo{font-size:min(14.2vw,92px)}.hero .sub{margin-top:26px}}
+.hero{align-items:flex-start;text-align:left}.hero>.oficio,.hero>.titulo,.hero>.sub,.hero>.ab{margin-left:clamp(14px,4vw,60px);margin-right:0}
+@media (max-width:820px){.hero>.oficio,.hero>.titulo,.hero>.sub,.hero>.ab{margin-left:14px}}
 </style>
 </head>
 <body>
