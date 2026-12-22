@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/YhtbZ9yM/CPQu8caFeumFbHgmYe1QsWyjQxR9eg0eM=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-EBR49oIGtjHl6WF/JiiaDgSHqIa7UvZXd49NtEmDaB4=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-NaNdJ5ka5+mqqsdAgN/vowVBvZP2GchjkxzKoSHQtkQ=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-lX3nQDNSs2g/P3Ju2j0zGDM91u3Ax7qqeQ4nmpeFkO4=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://igassessoria.com.br; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -102,7 +102,7 @@ ol,ul{list-style:none}
 .gravura{position:relative;display:block}.gravura img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:translate,rotate}
 
 /* a empresa é a materialização das ideias do dono */
-.ideias{padding-top:clamp(70px,11vh,120px)}
+.ideias{padding-top:clamp(190px,30vh,290px)}
 .ideias .grande{margin-left:clamp(20px,9vw,130px);max-width:9.4em}
 .cena{--fg:310px;position:relative;margin:clamp(40px,6vh,64px) 0 0 clamp(20px,9vw,130px);min-height:calc(var(--fg)*3.0144)}
 .dono{position:absolute;left:56%;top:0;width:var(--fg);height:calc(var(--fg)*3.0144)}
@@ -293,6 +293,32 @@ ol,ul{list-style:none}
 @media (max-width:820px){.hero .titulo{font-size:min(14.2vw,92px)}.hero .sub{margin-top:26px}}
 .hero{align-items:flex-start;text-align:left}.hero>.oficio,.hero>.titulo,.hero>.sub,.hero>.ab{margin-left:clamp(14px,4vw,60px);margin-right:0}
 @media (max-width:820px){.hero>.oficio,.hero>.titulo,.hero>.sub,.hero>.ab{margin-left:14px}}
+/* a VSL: logo depois da abertura; prévia muda rodando, com som só no toque */
+.filme{--tw:clamp(322px,calc((100svh - 190px)*.5624),350px);padding-top:clamp(90px,14vh,140px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,96px);align-items:center}
+.filme .chama{margin-left:clamp(20px,9vw,130px)}.filme .grande{max-width:7.6em}.filme .guia{margin-top:26px}
+.sala{width:var(--tw);margin-right:clamp(0px,4vw,60px)}
+.tela{position:relative;width:var(--tw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#F5F4F0;isolation:isolate}
+.tela img,.tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tela .vsl{opacity:0}.tela.viu .vsl{opacity:1}
+.tela .previa{opacity:0;transition:opacity .3s}.tela.corre .previa{opacity:1}
+.toca{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0;margin:0;background:none;color:#F5F4F0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.toca:focus-visible{outline:3px solid var(--tinta);outline-offset:-6px;border-radius:16px}
+.toca .bola{position:absolute;left:50%;top:47%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 2px #F5F4F0,0 12px 26px -8px rgba(11,11,13,.5);display:grid;place-items:center;transition:scale .25s cubic-bezier(.2,.7,.3,1)}
+.toca .bola::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--tinta);animation:chama-toca 2.4s ease-out infinite}
+.toca svg{width:42px;height:42px;fill:#F5F4F0}
+.toca .aviso{position:absolute;left:50%;bottom:5.2%;translate:-50% 0;white-space:nowrap;font:600 16px/1 Inter,Archivo,sans-serif;letter-spacing:-.01em;background:var(--tinta);padding:13px 18px;border-radius:9px}
+@media (hover:hover){.toca:hover .bola{scale:1.07}}.toca:active .bola{scale:.94}
+.tocando .toca .bola,.tocando .toca .aviso{visibility:hidden}.tocando .toca .bola::after{animation:none}
+.anda{position:absolute;z-index:3;left:0;right:0;bottom:0;height:5px;background:rgba(140,139,170,.35);opacity:0}.viu .anda{opacity:1}
+.anda i{display:block;height:100%;background:var(--tinta);box-shadow:0 0 0 1px rgba(245,244,240,.55);transform-origin:0 50%;transform:scaleX(0)}
+.filme .ab{margin-top:34px}@media (min-width:821px){.filme .bt{font-size:16px;padding:0 50px 0 17px}}
+.vendo .zap,.vendo #caneta{opacity:0!important;visibility:hidden!important}
+@keyframes chama-toca{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.55);opacity:0}}
+@media (max-width:820px){
+  .filme{--tw:min(calc(100vw - 80px),340px);display:block;padding-top:clamp(70px,10vh,96px)}
+  .filme .chama{margin-left:14px}.filme .grande{font-size:min(44px,11.4vw)}.filme .guia{margin-top:18px}
+  .sala{margin:34px 0 0 14px;width:auto;min-width:0}.ideias{padding-top:clamp(150px,21vh,190px)}
+}@media (max-width:385px){.filme .bt{font-size:14px;padding:0 42px 0 13px}}
 </style>
 </head>
 <body>
@@ -313,6 +339,21 @@ ol,ul{list-style:none}
     <h1 class="mao titulo" id="titulo" data-escrita>O que você faz é bom. <span class="fr" id="titulo2">Falta o cliente&nbsp;entender.</span></h1>
     <p class="sub surge" data-pronto style="--d:.08s">O cliente pergunta o preço, diz que vai pensar e some. Nem sempre achou caro. Às vezes, só não entendeu o que estava comprando.</p>
     <p class="ab surge" data-pronto style="--d:.16s"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20que%20as%20pessoas%20entendam%20o%20valor%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Quero que entendam meu valor</span></a></p>
+  </section>
+
+  <section class="dobra filme" id="filme">
+    <div class="chama"><h2 class="mao grande" data-escrita>Um cliente foi embora e você nem ficou sabendo.</h2>
+    <p class="guia surge">Em um minuto, entenda por que ele não chamou.</p></div>
+    <div class="sala">
+      <div class="tela" id="tela" data-vsl="vsl-91a529c8.mp4" data-previa="vsl-previa-a2c96b61.mp4">
+        <img loading="lazy" src="a/vsl-capa-caa66b59.webp" width="720" height="1280" alt="" decoding="async">
+        <video class="previa" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <video class="vsl" playsinline preload="none" aria-label="Vídeo de um minuto: por que o cliente vai embora sem chamar"></video>
+        <button class="toca" type="button" aria-label="Assistir ao vídeo com som, um minuto"><span class="bola"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13.5 8.2q-1.5-.9-1.5.9v21.800q0 1.800 1.500.9l18-10.800q1.500-1 0-1.900z"/></svg></span><span class="aviso">Assistir com som</span></button>
+        <span class="anda" aria-hidden="true"><i></i></span>
+      </div>
+      <p class="ab"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Assisti%20ao%20v%C3%ADdeo%20da%20sua%20p%C3%A1gina%20e%20quero%20contar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Quero contar sobre o meu negócio</span></a></p>
+    </div>
   </section>
 
   <section class="dobra ideias" id="ideias">
@@ -641,9 +682,22 @@ function montar(){
   // hero: headline escrita pela pena e risco embaixo
   ponta=[T.l-30,T.t-20]; escreve($('#titulo'),.5); const uh=linhas($('#titulo2')).pop(),uy=uh.b-uh.h*D(.1,.08); linha([uh.r-2,uy-2, mix(uh.l,uh.r,.7),uy+1, mix(uh.l,uh.r,.35),uy+2, uh.l+4,uy+5],.55,D(2.4,1.9)); const [ix,iy]=ponta; fimIntro=total; pinta($('.hero .bt'));
 
+  const bdir=D(vw-Math.max(40,(vw-1280)/2+50),vw-22);
+  // passa ao lado do botão, faz a volta larga e chega no próximo título
+  const aolado=(c,b,g)=>{const ax=c.l-D(24,15),f=g.y-b.b,vai=D(Math.min(vw-90,c.l+vw*.46),vw-46),gx=mix(g.l,vai,.5);
+    linha([ax,c.t+4, ax-2,mix(c.t,b.y,.6), ax,b.y-8, ax+9,b.y+3, ax+3,b.y+14, ax-8,b.y+5, ax-2,b.y-5, ax-D(10,4),b.b+6, ax-D(16,4),b.b+f*.12, ax+D(30,18),b.b+f*.30, mix(ax,vai,.5),b.b+f*.28, ...meia(vai-14,b.b+f*.19,b.b+f*.38), gx,b.b+f*.46, g.l+D(30,14),b.b+f*.57, g.l-D(26,13),b.b+f*.68, ...chega(g,b.b+f*.45)],.6)};
   // 1. da hero até "Uma empresa é a materialização das ideias do dono"
-  const g1=gancho($('.ideias .grande')),xl=larga?Math.max(20,T.l-vw*.09):13,ym=larga?mix(iy,hero.b,.55):cxs($('.hero .ab')).b+30,e1=D(g1.l-46,g1.l-17);
+  const g1=gancho($('.filme .grande')),xl=larga?Math.max(20,T.l-vw*.09):13,ym=larga?mix(iy,hero.b,.55):cxs($('.hero .ab')).b+30,e1=D(g1.l-46,g1.l-17);
   linha([ix,iy, mix(ix,xl,D(.45,.8)),mix(iy,ym,D(.3,.14)), mix(ix,xl,.86),mix(iy,ym,.68), xl,ym, xl+9,ym+13, xl+20,ym+2, xl+11,ym-10, xl-1,ym+3, xl+4,ym+40, mix(xl,e1,.5),mix(ym,g1.y,.45), mix(xl,e1,.86),mix(ym,g1.y,.72), ...chega(g1,mix(ym,g1.y,.3))],.62);
+  escreve($('.filme .grande'),.42);
+  // 1a. a VSL: moldura à mão já pronta e uma seta que leva o olho até o vídeo
+  {const v=cxs($('.tela')),gu=linhas($('.filme .guia')).pop(),m=5,r=19,o=[],L=v.l-m,R=v.r+m,A=v.t-m,B=v.b+m;
+    const lado=(x0,y0,x1,y1)=>{const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/46));for(let i=0;i<=n;i++){const t=i/n,q=(i&&i<n)?.9*Math.sin(i*2.1+x0*.7):0;o.push(mix(x0,x1,t)+(x0===x1?q:0),mix(y0,y1,t)+(y0===y1?q:0))}};
+    const canto=(cx,cy,a)=>{for(let k=1;k<4;k++){const t=(a+k*22.5)*Math.PI/180;o.push(cx+r*Math.cos(t),cy+r*Math.sin(t))}};
+    lado(L+r,A,R-r,A);canto(R-r,A+r,-90);lado(R,A+r,R,B-r);canto(R-r,B-r,0);lado(R-r,B,L+r,B);canto(L+r,B-r,90);lado(L,B-r,L,A+r);canto(L+r,A+r,180);o.push(L+r+8,A-1);fixo(o,2.3);
+    if(larga){const x0=gu.l+6,y0=gu.b+30,x1=L-20,y1=Math.min(y0+8,v.b-52);linha([x0,y0, mix(x0,x1,.16),y0+22, mix(x0,x1,.42),y0+40, mix(x0,x1,.72),y0+35, mix(x0,x1,.9),y1+10, x1,y1],.6,2.2);linha([x1-17,y1-2, x1,y1, x1-7,y1+16],.9,2.2)}
+    pinta($('.filme .bt'));
+    const b=cxs($('.filme .bt')),gi=gancho($('.ideias .grande'));aolado({l:L+2,t:B+4},b,gi)}
   escreve($('.ideias .grande'),.42);
   // 1b. a pessoa na linha da água e os três donos
   {const G=cena($('.dono'),'dono'),yw=G.y+G.h*G.D.wl,ps=$$('.pares li');
@@ -654,10 +708,6 @@ function montar(){
     ps.forEach((li,i)=>{const m=marcos[i];
       escreve($('.mao',li),.42); const e=cxs($('.vem',li)),x=e.l+2,t=e.t,z=D(1.5,1); linha([x,t-3, x+1,t+7*z, x+8*z,t+12*z, x+20*z,t+11.5*z],.9,2);linha([x+14*z,t+6*z, x+21*z,t+11.5*z, x+14*z,t+17.5*z],.9,2);
       const d=linhas($('.vem',li)); cota(m.l,Math.min(m.r-4,Math.max(...d.map(q=>q.r))+6),m.b-6)})}
-  const bdir=D(vw-Math.max(40,(vw-1280)/2+50),vw-22);
-  // passa ao lado do botão, faz a volta larga e chega no próximo título
-  const aolado=(c,b,g)=>{const ax=c.l-D(24,15),f=g.y-b.b,vai=D(Math.min(vw-90,c.l+vw*.46),vw-46),gx=mix(g.l,vai,.5);
-    linha([ax,c.t+4, ax-2,mix(c.t,b.y,.6), ax,b.y-8, ax+9,b.y+3, ax+3,b.y+14, ax-8,b.y+5, ax-2,b.y-5, ax-D(10,4),b.b+6, ax-D(16,4),b.b+f*.12, ax+D(30,18),b.b+f*.30, mix(ax,vai,.5),b.b+f*.28, ...meia(vai-14,b.b+f*.19,b.b+f*.38), gx,b.b+f*.46, g.l+D(30,14),b.b+f*.57, g.l-D(26,13),b.b+f*.68, ...chega(g,b.b+f*.45)],.6)};
   // 1c. da menina até o iceberg
   const g5=gancho($('.vista>.grande')); {const [x0,y0]=ponta,cb=Math.max(cxs($('.cena')).b,y0),R=D(Math.min(vw-90,x0+vw*.38),vw-34),f=g5.y-cb;
     linha([x0+10,y0+4, mix(x0,R,.5),cb+f*.06, ...meia(R-14,cb+f*.08,cb+f*.32), mix(R,g5.l,.5),cb+f*.40, mix(R,g5.l,.86),cb+f*.50, g5.l-D(26,13),cb+f*.66, ...chega(g5,cb+f*.45)],.55)}
@@ -847,6 +897,29 @@ document.addEventListener('visibilitychange',()=>{ant=performance.now()});
 {const z=document.querySelector('#zap');let tz;const chama=ms=>{clearTimeout(tz);tz=setTimeout(()=>{if(scrollY>60||innerHeight>700)z.classList.add('on')},ms)};
  addEventListener('scroll',()=>{z.classList.remove('on');chama(480)},{passive:true}); chama(scrollY>40?700:4200)}
 
+</script>
+<script>
+/* VSL: prévia muda enquanto a dobra está na tela; o toque começa do zero e com som */
+(()=>{'use strict';
+const t=document.getElementById('tela'),pv=t.querySelector('.previa'),v=t.querySelector('.vsl'),b=t.querySelector('.toca'),av=t.querySelector('.aviso'),an=t.querySelector('.anda i'),H=document.documentElement;
+// no subdomínio o vídeo vem direto do domínio da IG: a ponte não repassa Range, e o iPhone exige
+const base=location.hostname==='copywriter.igassessoria.com.br'?'https://igassessoria.com.br/copywriter/a/':'a/';
+const liga=(m,n)=>{if(!m.src)m.src=/^(blob|data):/.test(n)?n:base+n};
+const diz=(x,l)=>{av.textContent=x;b.setAttribute('aria-label',l||x)};
+let visto=false;
+const quer=()=>{if(!visto||t.classList.contains('viu'))return;liga(pv,t.dataset.previa);const p=pv.play();if(p)p.catch(()=>{})};
+pv.muted=true;pv.addEventListener('playing',()=>t.classList.add('corre'));
+new IntersectionObserver(e=>{const o=e[e.length-1].isIntersecting;if(o&&!v.src){liga(v,t.dataset.vsl);v.preload='metadata'}},{rootMargin:'300px 0px'}).observe(t);
+new IntersectionObserver(e=>{visto=e[e.length-1].intersectionRatio>=.25;if(visto)quer();else{pv.pause();if(!v.paused)v.pause()}},{threshold:[0,.25,.5]}).observe(t);
+b.addEventListener('click',()=>{liga(v,t.dataset.vsl);
+  if(!v.paused){v.pause();return}
+  t.classList.add('viu');pv.pause();v.muted=false;const p=v.play();if(p)p.catch(()=>{t.classList.remove('viu');quer()})});
+v.addEventListener('play',()=>{t.classList.add('tocando');H.classList.add('vendo');b.setAttribute('aria-label','Pausar o vídeo');roda()});
+v.addEventListener('pause',()=>{t.classList.remove('tocando');H.classList.remove('vendo');if(!v.ended)diz('Continuar')});
+v.addEventListener('ended',()=>{t.classList.remove('viu','tocando');H.classList.remove('vendo');diz('Assistir de novo');an.style.transform='scaleX(0)';quer()});
+v.addEventListener('error',()=>{t.classList.remove('viu','tocando');H.classList.remove('vendo')});
+function roda(){if(v.duration)an.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')';if(!v.paused)requestAnimationFrame(roda)}
+})();
 </script>
 <style id="ig-consentimento-css">/* Consentimento de privacidade da IG: preto e branco, sem cor de destaque. */
 .igc{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;box-sizing:border-box;padding:20px 20px 16px;background:#0b0b0b;color:#f2f2f2;border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:inherit;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
