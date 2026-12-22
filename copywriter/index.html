@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-EBR49oIGtjHl6WF/JiiaDgSHqIa7UvZXd49NtEmDaB4=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-IvmYkM9F0geccia2Ydg7AHsBcVX6QxEV6gW+AY2Jrdg=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/YhtbZ9yM/CPQu8caFeumFbHgmYe1QsWyjQxR9eg0eM=' 'sha256-944K1WKbfeYLsVSe3xk2OHLCnMDFBpq8v7kPtsW0fec=' 'sha256-EBR49oIGtjHl6WF/JiiaDgSHqIa7UvZXd49NtEmDaB4=' 'sha256-Gj2MpTM7qYIGn0fRSm0GJtPx8jKIkaszi14G1CV3pcs=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-ou8fdArM0hDSc41mW224YA8GdajKctBuBuUXf5Ka3fs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -86,10 +86,9 @@ ol,ul{list-style:none}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:92px var(--pad) 56px;position:relative}
-.titulo{font-size:min(17.2vw,228px,35svh);line-height:1;white-space:nowrap;margin:0 .3em .17em 0}
-.oficio{font-size:clamp(28px,3.1vw,44px);margin:clamp(8px,1.6vh,16px) 0 clamp(34px,5.4vh,52px)}
-.hero h1{font:300 clamp(30px,3.5vw,50px)/1.18 Inter,Archivo,sans-serif;letter-spacing:-.022em;text-wrap:balance;max-width:19em}
-.inicial{font-size:1.5em;line-height:0;margin-right:.095em}
+.hero .titulo{font-size:min(7.4vw,112px,15svh);font-weight:400;line-height:1.16;margin:0;text-wrap:balance}
+.hero .titulo .fr{display:block}
+.oficio{font:300 clamp(17px,1.5vw,21px)/1.3 Inter,Archivo,sans-serif;letter-spacing:-.01em;color:var(--texto);margin:0 0 clamp(14px,2.4vh,24px)}
 .hero .sub{color:var(--texto);font-size:17px;max-width:56ch;margin:16px auto 0;text-wrap:pretty}
 #rabisco{position:absolute;inset:0;z-index:0}
 @media (hover:hover) and (pointer:fine){.desenha .hero{cursor:none}.desenha .hero a{cursor:pointer}}
@@ -194,7 +193,6 @@ ol,ul{list-style:none}
 .assina{font-size:min(7.2vw,92px);line-height:1;white-space:nowrap;margin:30px 0 40px}
 .quem .corpo{margin-top:16px}
 .feito{margin-top:28px;max-width:30em;font:300 18px/1.5 Inter,Archivo,sans-serif;letter-spacing:-.01em;text-wrap:pretty}.feito h3{font:600 18px/1.35 Inter,Archivo,sans-serif;letter-spacing:-.01em;color:var(--tinta);margin:0 0 6px}.feito ul{list-style:none;margin:0;padding:0}.feito li{padding:10px 0;border-bottom:1px solid rgba(23,25,79,.22)}.feito p{margin:16px 0 0}
-.hero h1 .fr{display:inline-block}
 .fecho{font-size:clamp(39px,4vw,56px);margin-top:30px}
 
 /* WhatsApp desenhado: some enquanto a página rola e volta, chamando, quando a pessoa para */
@@ -291,7 +289,7 @@ ol,ul{list-style:none}
 @media (max-width:480px){.tampo .tudo{left:11.2305%;width:73.7305%}.bt{min-height:56px;padding:0 47px 0 17px;font-size:15.2px;letter-spacing:0}.quem .bloco{margin-left:14px}}
 @media (max-width:385px){.razao .bt,.cta-serv .bt,.cta-jornada .bt{white-space:normal;line-height:1.28;padding-block:10px;max-width:15.5em}}
 /* notebook com janela baixa: a abertura inteira cabe, sem o nome encostar no papel do topo */
-@media (min-width:821px) and (max-height:760px){.hero{padding:108px var(--pad) 22px}.titulo{font-size:min(15vw,25svh)}.oficio{font-size:clamp(27px,5.4svh,40px);margin:2px 0 clamp(24px,4.6svh,34px)}.hero h1{font-size:clamp(28px,6svh,44px)}.hero .sub{margin-top:12px;font-size:16px}}
+@media (min-width:821px) and (max-height:760px){.hero{padding:108px var(--pad) 22px}.hero .sub{margin-top:12px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -308,9 +306,8 @@ ol,ul{list-style:none}
 <main id="folha">
   <section class="hero" id="inicio">
     <svg id="rabisco" width="100%" height="100%" fill="#17194F" aria-hidden="true"></svg>
-    <p class="mao titulo" id="titulo" data-escrita>Igor Rufino</p>
-    <p class="mao oficio" data-escrita id="oficio">Estratégia e comunicação comercial</p>
-    <h1 class="surge" data-pronto aria-label="O que você faz é bom. Falta o cliente entender."><span class="mao inicial" data-escrita id="inicial">O</span> que você faz é bom. <span class="fr">Falta o cliente entender.</span></h1>
+    <p class="oficio surge" data-pronto>Estratégia e comunicação comercial</p>
+    <h1 class="mao titulo" id="titulo" data-escrita>O que você faz é bom. <span class="fr" id="titulo2">Falta o cliente&nbsp;entender.</span></h1>
     <p class="sub surge" data-pronto style="--d:.08s">O cliente pergunta o preço, diz que vai pensar e some. Nem sempre achou caro. Às vezes, só não entendeu o que estava comprando.</p>
     <p class="ab surge" data-pronto style="--d:.16s"><a class="bt" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20que%20as%20pessoas%20entendam%20o%20valor%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="t">Quero que entendam meu valor</span></a></p>
   </section>
@@ -638,12 +635,12 @@ function montar(){
   const meia=(x,y0,y1,rx=(y1-y0)/2)=>{const c=(y0+y1)/2,r=(y1-y0)/2,o=[];for(const a of[-90,-55,-20,20,55,90])o.push(x+rx*Math.cos(a*Math.PI/180),c+r*Math.sin(a*Math.PI/180));return o}; // meia volta redonda
   const T=cxs($('#titulo')),hero=cxs($('#inicio'));
 
-  // hero: nome, risco, ofício
-  ponta=[T.l-30,T.t-20]; escreve($('#titulo'),.5); laco($('#titulo'),.55,larga?2.4:1.9); const [ix,iy]=ponta; escreve($('#oficio'),.5); escreve($('#inicial'),.5); fimIntro=total; pinta($('.hero .bt'));
+  // hero: headline escrita pela pena e risco embaixo
+  ponta=[T.l-30,T.t-20]; escreve($('#titulo'),.5); const uh=linhas($('#titulo2')).pop(),uy=uh.b-uh.h*D(.1,.08); linha([uh.r-2,uy-2, mix(uh.l,uh.r,.7),uy+1, mix(uh.l,uh.r,.35),uy+2, uh.l+4,uy+5],.55,D(2.4,1.9)); const [ix,iy]=ponta; fimIntro=total; pinta($('.hero .bt'));
 
   // 1. da hero até "Uma empresa é a materialização das ideias do dono"
   const g1=gancho($('.ideias .grande')),xl=larga?Math.max(20,T.l-vw*.09):13,ym=larga?mix(iy,hero.b,.55):cxs($('.hero .ab')).b+30,e1=D(g1.l-46,g1.l-17);
-  linha([ix,iy, mix(ix,xl,.45),mix(iy,ym,.3), mix(ix,xl,.86),mix(iy,ym,.68), xl,ym, xl+9,ym+13, xl+20,ym+2, xl+11,ym-10, xl-1,ym+3, xl+4,ym+40, mix(xl,e1,.5),mix(ym,g1.y,.45), mix(xl,e1,.86),mix(ym,g1.y,.72), ...chega(g1,mix(ym,g1.y,.3))],.62);
+  linha([ix,iy, mix(ix,xl,D(.45,.8)),mix(iy,ym,D(.3,.14)), mix(ix,xl,.86),mix(iy,ym,.68), xl,ym, xl+9,ym+13, xl+20,ym+2, xl+11,ym-10, xl-1,ym+3, xl+4,ym+40, mix(xl,e1,.5),mix(ym,g1.y,.45), mix(xl,e1,.86),mix(ym,g1.y,.72), ...chega(g1,mix(ym,g1.y,.3))],.62);
   escreve($('.ideias .grande'),.42);
   // 1b. a pessoa na linha da água e os três donos
   {const G=cena($('.dono'),'dono'),yw=G.y+G.h*G.D.wl,ps=$$('.pares li');
@@ -887,7 +884,7 @@ label.igc__item{cursor:pointer}
 .igc--simples{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;padding:9px 9px 9px 16px}.igc--simples .igc__texto{margin:0;font-size:15px;line-height:1.25}.igc--simples .igc__acoes{display:flex;flex-wrap:nowrap;gap:7px}.igc--simples .igc__acoes .igc__btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:14px}
 @media (max-width:520px){.igc .igc__acoes a.igc__link:first-of-type{grid-column:1/-1}}
 @media (min-width:821px){.igc--simples{left:20px;right:auto;bottom:20px;margin:0}}
-@media (max-width:385px){.hero h1{font-size:27px}}
+@media (max-width:820px){.hero .titulo{font-size:min(14.2vw,92px)}.hero .sub{margin-top:26px}}
 </style>
 <script id="ig-consentimento" data-projeto="igor-rufino-copywriter">/* Consentimento de privacidade da IG (LGPD). Mesmo componente nas páginas da IG.
    Nada de medição antes do aceite. A escolha fica no navegador e é registrada no banco (sem dado pessoal).
