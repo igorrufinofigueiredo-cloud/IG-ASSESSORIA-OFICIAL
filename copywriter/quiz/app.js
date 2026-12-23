@@ -1,5 +1,5 @@
 (()=>{const D=window.DADOS,N=D.Q.length,$=i=>document.getElementById(i),cx=$('qz'),K='venda-quiz',ZAP='558398728515';let S={r:{},t:{},i:0,fim:false},dl=null,volta=false;
-try{const z=JSON.parse(localStorage.getItem(K));if(z?.r&&z.t)S={...S,...z}}catch(_){}
+try{const z=JSON.parse(localStorage.getItem(K));if(z&&typeof z==='object'){for(const q of D.Q){const v=z.r?.[q.k],t=z.t?.[q.k];if(q.o.some(o=>o[0]===v))S.r[q.k]=v;if(q.campo&&typeof t==='string')S.t[q.k]=t.slice(0,60)}S.i=Number.isInteger(z.i)&&z.i>=0&&z.i<N?z.i:0;S.fim=z.fim===true&&D.Q.every(q=>S.r[q.k])}}catch(_){}
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}};
 const el=(t,p={},...f)=>{const n=document.createElement(t);for(const k in p)k==='on'?n.addEventListener('click',p[k]):k in n?n[k]=p[k]:n.setAttribute(k,p[k]);n.append(...f.filter(x=>x!=null));return n};
 const auto=()=>undefined;
