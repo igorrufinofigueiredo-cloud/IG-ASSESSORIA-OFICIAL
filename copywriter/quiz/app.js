@@ -1,10 +1,11 @@
 (()=>{const D=window.DADOS,N=D.Q.length,$=i=>document.getElementById(i),cx=$('qz'),K='venda-quiz-2',ZAP='558398728515';const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join(''),novoId=()=>{const h=hex(16);return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20)},zero=()=>({r:{},t:{},i:0,fim:false,id:novoId(),ch:hex(16)});let S=zero(),dl=null,volta=false;
 try{const z=JSON.parse(localStorage.getItem(K));if(z&&typeof z==='object'){for(const q of D.Q){const v=z.r?.[q.k],t=z.t?.[q.k];if(q.o.some(o=>o[0]===v))S.r[q.k]=v;if(q.campo&&typeof t==='string')S.t[q.k]=t.slice(0,60)}if(/^[0-9a-f-]{36}$/.test(z.id)&&/^[0-9a-f]{32}$/.test(z.ch)){S.id=z.id;S.ch=z.ch}S.i=Number.isInteger(z.i)&&z.i>=0&&z.i<N?z.i:0;S.fim=z.fim===true&&D.Q.every(q=>S.r[q.k])}}catch(_){}
 try{localStorage.removeItem('venda-quiz')}catch(_){}
+/* exportar todas as respostas: rpc/quiz_exportar (interno) */
 /* envio ao Igor: a pessoa e avisada na primeira pergunta. So no site publicado. */
 const B='https://mkgmvupvmadvrtoqrycz.supabase.co',PK='sb_publishable_hlqLSgv8iO0Uw-uUYuObtg_9Gc11s2a',NOAR=location.hostname==='copywriter.igassessoria.com.br';let tm=0,fila=Promise.resolve(),pend=false;
 const chama=(f,c,k)=>fetch(B+'/rest/v1/rpc/'+f,{method:'POST',keepalive:!!k,headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify(c)}).then(x=>x.ok?x.json():false).catch(()=>false);
-const corpo=p=>({p_id:S.id,p_chave:S.ch,p_nome:(S.t.mom||'').trim(),p_respostas:S.r,p_fim:S.fim===true,p_pdf:!!p});
+const corpo=p=>({p_id:S.id,p_chave:S.ch,p_nome:(S.t.mom||'').trim(),p_respostas:S.r,p_fim:S.fim===true,p_pdf:!!p,p_sinal:(navigator.webdriver?1:0)|($('empresa_site')?.value?2:0)});
 function manda(p,k){clearTimeout(tm);pend=false;if(!NOAR||!Object.keys(S.r).length)return Promise.resolve(false);const c=corpo(p);return k?chama('quiz_salvar',c,1):fila=fila.then(()=>chama('quiz_salvar',c))}
 addEventListener('pagehide',()=>{if(pend)manda(false,true)});
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}pend=true;clearTimeout(tm);tm=setTimeout(()=>manda(),700)};
