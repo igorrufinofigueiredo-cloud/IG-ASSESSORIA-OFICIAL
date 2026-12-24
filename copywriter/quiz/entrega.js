@@ -3,7 +3,7 @@
 const png=(u,w)=>new Promise(ok=>{const i=new Image;i.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*i.naturalHeight/i.naturalWidth);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok({d:c.toDataURL('image/png'),r:c.height/w})}catch(_){ok(null)}};i.onerror=()=>ok(null);i.src=u});
 const L=[['estrada','estrada_g',950],['maquina','maquina_g',620],['lupa','lupa_g',400],['conversa','conversa_g',520],['berg','berg_g',430],['acordo','acordo_g',520],['igor','igor_g',500]];let ims=null;
 const nome=(q,r)=>q.o.find(o=>o[0]===r[q.k])?.[1]||'';
-const doc=(r,t,im)=>window.PlanoPDF({...D,neg:(t.mom||'').trim(),im,res:window.decide(Object.fromEntries(D.Q.map(q=>[q.k,r[q.k]]))),resp:D.Q.map(q=>[q.c,nome(q,r)])});
+const doc=(r,t,im)=>window.PlanoPDF({...D,neg:(t.mom||'').trim(),im,res:window.decide(Object.fromEntries(D.Q.map(q=>[q.k,r[q.k]])),(t.area||'').trim(),window.frase(t)),resp:D.Q.map(q=>[q.c,nome(q,r)])});
 async function montar(r,t,base='a/'){ims=ims||Object.fromEntries(await Promise.all(L.map(async([k,f,w])=>[k,await png(base+f+'.webp',w)])));const d=doc(r,t,ims);return{blob:d.output('blob'),pg:d.getNumberOfPages()}}
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/i.test(ua);
 const arq=(b,n)=>new File([b],n,{type:'application/pdf'});
