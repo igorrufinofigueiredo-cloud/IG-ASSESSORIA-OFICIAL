@@ -239,13 +239,8 @@ label.igc__item{cursor:pointer}
 .semana{margin-top:clamp(40px,6vh,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
 .semana li{border-top:1.5px solid var(--tinta);padding-top:20px}.semana h3{font-size:clamp(42px,4.4vw,64px);margin-bottom:12px}
 .semana p{font-size:clamp(19px,1.55vw,22px);line-height:1.42;text-wrap:pretty}
-.longe{margin-top:clamp(56px,8vh,88px)}.longe svg{display:block;width:100%;height:auto;overflow:visible}.longe .c{display:none}
-.longe path{fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.longe p{display:flex;justify-content:space-between;gap:24px;margin-top:14px;font-weight:600;font-size:15px}
-.js .longe svg{clip-path:inset(-10% 101% -10% -2%);transition:clip-path 2s cubic-bezier(.6,0,.2,1) .2s}.js .longe.on svg{clip-path:inset(-10% -2% -10% -2%)}
-.ponte{margin-top:clamp(34px,5vh,52px);font-size:clamp(34px,3.9vw,56px);max-width:17em}#semana .nota{color:var(--texto);max-width:39em;font-size:17px}
-@media(max-width:820px){.semana{grid-template-columns:minmax(0,1fr);gap:30px}.semana li{padding-top:16px}.semana h3{margin-bottom:6px}.longe .r{display:none}.longe .c{display:block}}
-@media(prefers-reduced-motion:reduce){.js .longe svg{clip-path:none}}
+.ponte{margin-top:clamp(52px,8vh,84px);font-size:clamp(34px,3.9vw,56px);max-width:20em}.ponte .fr{display:block}#semana .nota{color:var(--texto);max-width:39em;font-size:17px}
+@media(max-width:820px){.semana{grid-template-columns:minmax(0,1fr);gap:30px}.semana li{padding-top:16px}.semana h3{margin-bottom:6px}}
 </style>
 <section class="dobra" id="semana">
   <h2 class="mao grande" data-escrita>E se a cliente já chegasse entendendo?</h2>
@@ -254,12 +249,7 @@ label.igc__item{cursor:pointer}
     <li class="surge" style="--d:.12s"><h3 class="mao">Quarta</h3><p>Quem atende é outra pessoa da equipe. A explicação é a mesma que a sua.</p></li>
     <li class="surge" style="--d:.24s"><h3 class="mao">Sexta</h3><p>Ela pergunta o preço e já sabe o que vem junto.</p></li>
   </ul>
-  <div class="longe surge">
-    <svg class="r" viewBox="0 0 1104 110" aria-hidden="true"><path d="M4 66C22 18 84 10 92 54C99 96 40 108 36 70C32 28 104 2 132 42C156 78 112 108 86 86C56 58 112 14 160 34C204 54 198 104 160 98C126 92 134 46 184 42C250 37 292 78 372 70C560 54 780 66 1096 60M1080 49L1097 60L1081 72"/></svg>
-    <svg class="c" viewBox="0 0 342 84" aria-hidden="true"><path d="M3 50C14 14 60 8 66 42C71 74 28 82 25 54C22 22 74 2 95 32C113 60 80 82 61 65C40 44 80 11 115 26C146 41 142 78 115 74C91 70 97 36 132 33C176 30 196 56 240 50C276 46 306 50 336 48M324 39L337 48L325 58"/></svg>
-    <p><span>A sua semana hoje</span><span>Ela já entende</span></p>
-  </div>
-  <p class="mao ponte" data-escrita>É para atravessar essa distância que a Jornada existe.</p>
+  <p class="mao ponte" data-escrita><span class="fr">Essa semana está longe da sua?</span> <span class="fr">É para atravessar essa distância que a Jornada existe.</span></p>
   <p class="nota surge">Esta semana é um exemplo, e quem decide a compra é ela. O que eu entrego é clareza no ar, e você confere antes de pagar o restante.</p>
 </section>
 
