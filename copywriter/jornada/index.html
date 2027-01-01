@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-Gy4/5WGvUnQ3PRS5zqVXLOaVAK5crFdR4RCncMgfP3s=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-3xRE7C7h4BOtpsiRtbt8KVjTau+xX/2bvL5jQ09aCXY=' 'sha256-8RYE3QoCUCTb1Ozoo48BAdTCNJXwFKPdLlNFdkPXeEk=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-Zdn1SIsQOoRZ510Knx39FRsxaYH6bQh+yIgJ2xzExms='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rc2R/5g62StsDgAlvCApjB2lP6oEiRyh8YhTSDb3cUQ=' 'sha256-Gy4/5WGvUnQ3PRS5zqVXLOaVAK5crFdR4RCncMgfP3s=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-k5JpwjV+S+dLgOv4u4NCVsKHi/1j6BxtKoOCZSYR1fM=' 'sha256-8RYE3QoCUCTb1Ozoo48BAdTCNJXwFKPdLlNFdkPXeEk=' 'sha256-doFRYNEd/t+EzIaYTCt3+ncWPgOZ94U52ILX5KFaVpM=' 'sha256-Zdn1SIsQOoRZ510Knx39FRsxaYH6bQh+yIgJ2xzExms='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://mkgmvupvmadvrtoqrycz.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <style id="ig-antiquadro">html{display:none!important}</style>
 <noscript><style>html{display:block!important}</style></noscript>
 <script>(function(){if(window.self===window.top){var q=document.getElementById('ig-antiquadro');if(q)q.parentNode.removeChild(q)}else{try{window.top.location=window.self.location.href}catch(e){}}})();</script>
@@ -25,7 +25,7 @@
 @font-face{font-family:Playball;font-display:block;src:url(../a/playball-9600dcda.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(../a/inter300-10ce5bfc.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../a/inter600-2b740188.woff2) format("woff2")}
-:root{color-scheme:light;--papel:#F5F4F0;--tinta:#0E0E10;--texto:#55534F;--linha:rgba(14,14,16,.2);--pad:clamp(24px,6vw,88px);--sai:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:light;--papel:#F5F4F0;--tinta:#0E0E10;--verde:#08755A;--texto:#55534F;--linha:rgba(14,14,16,.2);--pad:clamp(24px,6vw,88px);--sai:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--papel)}
 body{margin:0;position:relative;background:none;color:var(--tinta);font:300 18px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -41,8 +41,12 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img{displ
 .js .on .pal,.js .pal.on,.js .surge.on{opacity:1;transform:none}
 #malha{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 #folha{position:relative;overflow-x:clip}
-.bt{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:62px;padding:0 74px 0 28px;border-radius:9px;background:var(--tinta);color:#F5F4F0;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:transform .35s var(--sai)}
-.bt.pronto{background:none}.bico{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 10px 12px rgba(14,14,16,.26))}
+.bt{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:62px;padding:0 74px 0 28px;border-radius:9px;background:var(--verde);color:#F5F4F0;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:transform .35s var(--sai)}
+.bt.pronto{background:none}.bico{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 10px 12px rgba(3,62,46,.3))}
+/* luz suave que atravessa o botão: só transform, recortada na forma do bico */
+.luz{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.bt .luz::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:46%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28) 50%,rgba(255,255,255,0));transform:translateX(-140%) skewX(-18deg);animation:luz 5s cubic-bezier(.45,.05,.35,1) var(--l,0s) infinite!important}
+@keyframes luz{0%{transform:translateX(-140%) skewX(-18deg)}40%,100%{transform:translateX(260%) skewX(-18deg)}}
 @media(max-width:480px){.bt,.card .bt{font-size:15.5px;padding:0 58px 0 19px}}
 @media(max-width:379px){.bt,.card .bt{font-size:14.5px;padding:0 48px 0 15px;max-width:100%;white-space:normal}}
 @media(hover:hover){.bt:hover{transform:translateX(5px)}}.bt:active{transform:translateX(2px) scale(.985)}
@@ -372,7 +376,7 @@ label.igc__item{cursor:pointer}
 .card .valor{margin-top:auto;font-size:clamp(46px,4.3vw,64px);line-height:1;margin-bottom:22px;white-space:nowrap}
 .card .bt{align-self:flex-start;min-height:56px;font-size:16px;padding:0 64px 0 22px}
 .card.melhor{background:var(--tinta) url(../a/tecido-45991427.webp) 50% 0/192px 192px;padding-block:clamp(54px,4.6vw,66px) clamp(40px,3.8vw,54px);box-shadow:0 30px 60px -28px rgba(14,14,16,.6)}
-.melhor ul,.melhor li{border-color:rgba(245,244,240,.28)}.melhor h3{font-size:clamp(42px,4vw,58px)}.melhor .valor{font-size:clamp(54px,5.2vw,76px)}.melhor .bt{color:var(--tinta);background:#F5F4F0}.melhor .bt.pronto{background:none}
+.melhor ul,.melhor li{border-color:rgba(245,244,240,.28)}.melhor h3{font-size:clamp(42px,4vw,58px)}.melhor .valor{font-size:clamp(54px,5.2vw,76px)}
 .selo{position:absolute;left:50%;top:-25px;width:216px;height:58px;margin-left:-108px;display:grid;place-items:center;background:url(../a/fita1-e95f238d.webp) 50%/100% 100% no-repeat;color:var(--tinta);rotate:-2deg;font-size:27px;line-height:1;padding-bottom:3px}
 @media(max-width:980px){.tres{grid-template-columns:minmax(0,1fr);max-width:560px;gap:22px}.card .para{min-height:0}.card.melhor{margin-block:26px 6px;margin-inline:calc(var(--pad)*-.42)}}
 /* cards de vidro sobre o papel */
@@ -397,7 +401,7 @@ label.igc__item{cursor:pointer}
       <p class="mao valor">R$ 2.900</p><p class="parte">Entrada a combinar.</p><a class="bt" data-nome="jornada" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20a%20Jornada." target="_blank" rel="noopener">Quero a Jornada</a></article>
     <article class="card melhor surge" style="--d:.2s"><p class="selo mao">Recomendado</p><h3 class="mao">Jornada Completa</h3><p class="para">Para quem cresceu e ainda vende a oferta antiga.</p>
       <ul><li>Tudo da Jornada</li><li>Releitura da sua oferta: o que entra, por quanto e por que comprar</li><li>Regra da IA: a sua empresa salva no Claude, para a equipe pedir texto sem explicar tudo de novo. Eu corrijo os 5&nbsp;primeiros textos</li><li>Símbolo, cores, letras e manual da marca</li><li>Site novo no ar, até 5&nbsp;páginas, contando a principal</li><li>Um roteiro de VSL, o&nbsp;vídeo&nbsp;que vende por você</li><li class="pz">30 dias úteis, com 3&nbsp;rodadas de ajuste</li></ul>
-      <p class="mao valor">R$ 6.900</p><p class="parte">Entrada a combinar.</p><a class="bt" data-nome="jornada-completa" data-claro href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20a%20Jornada%20Completa." target="_blank" rel="noopener">Quero a Completa</a></article>
+      <p class="mao valor">R$ 6.900</p><p class="parte">Entrada a combinar.</p><a class="bt" data-nome="jornada-completa" href="https://wa.me/558398728515?text=Ol%C3%A1%2C%20Igor.%20Vi%20a%20sua%20p%C3%A1gina%20e%20quero%20a%20Jornada%20Completa." target="_blank" rel="noopener">Quero a Completa</a></article>
   </div>
   <article class="so surge" id="so">
     <div class="so-topo"><div><h3 class="mao">Quero só uma parte</h3><p>Você não precisa de tudo. Escolha o que falta no seu negócio. O valor e o prazo a gente combina quando você escolher.</p></div>
@@ -473,8 +477,8 @@ $$('[data-escrita]').forEach(e=>{let i=0;const b=parseFloat(e.style.getPropertyV
 const ve=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');ve.unobserve(x.target)}}),{rootMargin:'0px 0px -9% 0px'});
 $$('.surge,[data-escrita]').forEach(e=>ve.observe(e));
 // botão: a mesma tecla de tinta do site
-const pinta=(b,i)=>{const c='claro' in b.dataset,A=c?'#FFFEFB':'#2C2C30',B=c?'#E4E2DB':'#0A0A0C',K=c?'#0E0E10':'#F5F4F0',w=b.offsetWidth,h=b.offsetHeight,T=h*.86,r=9,m=h/2,f=v=>v.toFixed(1);$$('.bico',b).forEach(c=>c.remove());
- b.insertAdjacentHTML('beforeend',`<svg class="bico" viewBox="0 0 ${f(w)} ${f(h)}" aria-hidden="true"><defs><linearGradient id="tb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A}"/><stop offset="1" stop-color="${B}"/></linearGradient></defs><path fill="url(#tb${i})" d="M${r} 0H${f(w-T)}C${f(w-T*.56)} 0 ${f(w-T*.46)} ${f(h*.33)} ${f(w)} ${f(m)}C${f(w-T*.46)} ${f(h*.67)} ${f(w-T*.56)} ${f(h)} ${f(w-T)} ${f(h)}H${r}Q0 ${f(h)} 0 ${f(h-r)}V${r}Q0 0 ${r} 0Z"/><path fill="none" stroke="${K}" stroke-width="1.3" stroke-linecap="round" d="M${f(w-T*.7)} ${f(m)}H${f(w-T*.1)}"/><circle cx="${f(w-T*.77)}" cy="${f(m)}" r="${f(h*.052)}" fill="none" stroke="${K}" stroke-width="1.3"/></svg>`);b.classList.add('pronto')};
+const pinta=(b,i)=>{const w=b.offsetWidth,h=b.offsetHeight,T=h*.86,r=9,m=h/2,f=v=>v.toFixed(1),forma=`M${r} 0H${f(w-T)}C${f(w-T*.56)} 0 ${f(w-T*.46)} ${f(h*.33)} ${f(w)} ${f(m)}C${f(w-T*.46)} ${f(h*.67)} ${f(w-T*.56)} ${f(h)} ${f(w-T)} ${f(h)}H${r}Q0 ${f(h)} 0 ${f(h-r)}V${r}Q0 0 ${r} 0Z`;$$('.bico,.luz',b).forEach(c=>c.remove());
+ b.insertAdjacentHTML('beforeend',`<svg class="bico" viewBox="0 0 ${f(w)} ${f(h)}" aria-hidden="true"><defs><linearGradient id="tb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B8460"/><stop offset=".45" stop-color="#08755A"/><stop offset="1" stop-color="#03543F"/></linearGradient></defs><path fill="url(#tb${i})" d="${forma}"/><path fill="none" stroke="#F5F4F0" stroke-width="1.3" stroke-linecap="round" d="M${f(w-T*.7)} ${f(m)}H${f(w-T*.1)}"/><circle cx="${f(w-T*.77)}" cy="${f(m)}" r="${f(h*.052)}" fill="none" stroke="#F5F4F0" stroke-width="1.3"/></svg><i class="luz" aria-hidden="true"></i>`);const z=b.lastElementChild;z.style.clipPath=`path('${forma}')`;z.style.setProperty('--l',i%4*.6+'s');b.classList.add('pronto')};
 // tecido: fios soltos nas bordas
 const franja=()=>$$('.franja').forEach(s=>{const w=s.clientWidth,h=s.clientHeight,f=v=>v.toFixed(1),fio=(y,d,a)=>{let k='';for(let x=1;x<w;x+=3.1){const n=Math.sin(x*12.9)*Math.sin(x*.37),c=a*(.62+.38*Math.sin(x*4.7+d))+1.6*Math.sin(x*.05);k+=`M${f(x)} ${f(y-d*2)}q${f(n*1.6)} ${f(d*c*.6)} ${f(n*3.4)} ${f(d*c)}`}return k};s.innerHTML=`<path fill="none" stroke="#0E0E10" stroke-width="1.3" stroke-linecap="round" d="${fio(0,-1,6)+fio(h,1,13)}"/>`});
 const medir=()=>{$$('.bt').forEach(pinta);franja()};medir();document.fonts&&document.fonts.ready.then(medir);let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(medir,150)});
